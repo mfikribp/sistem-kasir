@@ -60,4 +60,3 @@ Skrip yang akan tersedia setelah T-002 sampai T-009:
 
 1. Baca [CONTRIBUTING.md](CONTRIBUTING.md) dan [TASKS.md](TASKS.md).
 2. Ambil satu tugas sesuai track Anda, buat branch `feat/T-xxx-singkat`, buka PR kecil.
-3. Jumlah orang yang disarankan: **3 (maksimal 4)**.
