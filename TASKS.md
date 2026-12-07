@@ -70,7 +70,7 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
   - Berkas: struktur `src/lib/features|shared|supabase`, ESLint, Prettier, Vitest, hook pre-commit.
   - Selesai jika: struktur sesuai ARCHITECTURE bagian 4; `npm run lint`, `npm run check`, `npm run test` ada dan lulus; alias impor `$features`, `$shared`.
 
-- [ ] **T-004 — Project Supabase** · S · Butuh: T-001
+- [x] **T-004 — Project Supabase** · S · Butuh: T-001
   - Berkas: `supabase/config.toml` (hasil `supabase init`), catatan di README.
   - Selesai jika: project dibuat di region **Singapore (Southeast Asia)**; `supabase link` berhasil; URL dan kunci anon dibagikan ke tim lewat jalur aman (bukan di-commit); disarankan project terpisah untuk dev dan prod.
 
