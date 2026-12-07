@@ -78,7 +78,7 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
   - Berkas: `src/lib/supabase/client.ts`, `src/lib/shared/auth/*`, `src/routes/login/*`.
   - Selesai jika: login memakai **username** (dipetakan ke email internal), sesi bertahan setelah aplikasi ditutup, tombol keluar berfungsi, semua route selain `/login` dialihkan bila belum login.
 
-- [ ] **T-006 — Shell aplikasi dan route kosong** · S · Butuh: T-005
+- [x] **T-006 — Shell aplikasi dan route kosong** · S · Butuh: T-005
   - Berkas: `src/routes/+layout.svelte`, `+layout.ts`, dan halaman placeholder `kasir/`, `riwayat/`, `produk/`, `laporan/`.
   - Selesai jika: navigasi bawah 4 menu (Kasir, Riwayat, Produk, Laporan) berfungsi di layar 360 px; tiap route sudah ada sehingga **track lain tidak perlu menyentuh layout**.
 

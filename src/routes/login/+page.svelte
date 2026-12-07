@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
   import { auth, emailToUsername, signIn, signOut } from '$shared/auth';
 
   let username = $state('');
@@ -27,7 +29,10 @@
     if (!result.ok) {
       errorMessage = result.message;
       password = '';
+      return;
     }
+
+    await goto(resolve('/kasir'));
   }
 
   async function handleSignOut() {
