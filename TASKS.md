@@ -74,7 +74,7 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
   - Berkas: `supabase/config.toml` (hasil `supabase init`), catatan di README.
   - Selesai jika: project dibuat di region **Singapore (Southeast Asia)**; `supabase link` berhasil; URL dan kunci anon dibagikan ke tim lewat jalur aman (bukan di-commit); disarankan project terpisah untuk dev dan prod.
 
-- [ ] **T-005 — Klien Supabase, sesi, dan login** · M · Butuh: T-003, T-004 (dan satu akun dev manual)
+- [x] **T-005 — Klien Supabase, sesi, dan login** · M · Butuh: T-003, T-004 (dan satu akun dev manual)
   - Berkas: `src/lib/supabase/client.ts`, `src/lib/shared/auth/*`, `src/routes/login/*`.
   - Selesai jika: login memakai **username** (dipetakan ke email internal), sesi bertahan setelah aplikasi ditutup, tombol keluar berfungsi, semua route selain `/login` dialihkan bila belum login.
 
