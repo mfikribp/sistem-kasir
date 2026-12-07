@@ -62,11 +62,11 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
   - Berkas: `.gitignore`, `.env.example`, `.github/pull_request_template.md`, `.github/CODEOWNERS`, salinan dokumen ini.
   - Selesai jika: repo GitHub **privat** dibuat; branch `main` terlindungi (bila paket mendukung, lihat CONTRIBUTING bagian 10); semua anggota diundang; `.env`, `.env.admin`, `*.keystore` ada di `.gitignore`.
 
-- [~] **T-002 — Scaffold proyek** · M · Butuh: T-001
+- [x] **T-002 — Scaffold proyek** · M · Butuh: T-001
   - Berkas: `package.json`, `svelte.config.js`, `vite.config.ts`, `tsconfig.json`, `tailwind` config.
   - Selesai jika: SvelteKit + Svelte 5 + TypeScript strict + Tailwind; `adapter-static` dengan `ssr = false` (mode SPA, fallback `index.html`); `npm run dev` dan `npm run build` berjalan.
 
-- [~] **T-003 — Struktur folder dan kualitas kode** · S · Butuh: T-002
+- [x] **T-003 — Struktur folder dan kualitas kode** · S · Butuh: T-002
   - Berkas: struktur `src/lib/features|shared|supabase`, ESLint, Prettier, Vitest, hook pre-commit.
   - Selesai jika: struktur sesuai ARCHITECTURE bagian 4; `npm run lint`, `npm run check`, `npm run test` ada dan lulus; alias impor `$features`, `$shared`.
 
@@ -90,7 +90,7 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
   - Berkas: `src/lib/shared/utils/money.ts`, `qty.ts`, `date.ts`, `errors.ts` + tes.
   - Selesai jika: format `Rp12.500`; parsing `0,4` → 0.4; hitung subtotal pratinjau dengan bilangan bulat (`floor((harga × qtyPerSeribu + 500) / 1000)`); pemetaan kode error ke pesan Indonesia sesuai DATABASE.md bagian 5; tes mencakup `13333 × 0,4 = 5333` dan `5 × 0,1 = 1`.
 
-- [~] **T-009 — CI** · S · Butuh: T-003
+- [x] **T-009 — CI** · S · Butuh: T-003
   - Berkas: `.github/workflows/ci.yml`.
   - Selesai jika: pada setiap PR berjalan `npm ci`, lint, `svelte-check`, tes, build; wajib hijau sebelum merge.
 
