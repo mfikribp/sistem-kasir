@@ -1,0 +1,19 @@
+# TODO (T-001): ganti @track-a ... @integrator dengan nama pengguna GitHub asli.
+# Selama masih placeholder, GitHub menandai berkas ini "unknown owner" dan mengabaikannya.
+
+/supabase/                          @track-a
+/docs/DATABASE.md                   @track-a
+/src/routes/kasir/                  @track-b
+/src/routes/riwayat/                @track-b
+/src/lib/features/kasir/            @track-b
+/src/routes/produk/                 @track-c
+/src/lib/features/produk/           @track-c
+/src/routes/laporan/                @track-d
+/src/lib/features/laporan/          @track-d
+/.github/                           @track-d
+/android/                           @track-d
+/docs/RUNBOOK.md                    @track-d
+/src/lib/shared/                    @integrator
+/src/routes/+layout.svelte          @integrator
+/src/routes/+layout.ts              @integrator
+/src/routes/login/                  @integrator

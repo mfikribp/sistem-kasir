@@ -1,0 +1,30 @@
+# dependensi dan hasil build
+node_modules/
+.svelte-kit/
+build/
+.vercel/
+coverage/
+
+# RAHASIA: jangan pernah di-commit (lihat docs/SECURITY.md)
+.env
+.env.*
+!.env.example
+!.env.admin.example
+*.keystore
+*.jks
+*.dump
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# Android / Capacitor
+android/local.properties
+android/app/build/
+android/.gradle/
+android/build/
+
+# editor dan sistem
+.DS_Store
+.idea/
+*.log

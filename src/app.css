@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Performa dulu: tanpa web font, pakai font sistem HP. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-ink: #14201b;
+  --color-muted: #55635c;
+  --color-paper: #f5f6f4;
+  --color-line: #d8ddd9;
+  --color-brand: #0b6e4f;
+  --color-brand-soft: #ddefe7;
+  --color-danger: #b42318;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* 16px mencegah zoom otomatis di iOS saat input difokuskan */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
