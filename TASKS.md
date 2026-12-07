@@ -86,7 +86,7 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
   - Berkas: `src/lib/shared/ui/*` (Button, Input, **InputAngka**, Modal/BottomSheet, Toast, Spinner, EmptyState, ErrorState, Badge).
   - Selesai jika: komponen ramah sentuh (target ≥ 44 px), `InputAngka` memakai keyboard numerik dan menerima koma desimal.
 
-- [ ] **T-008 — Utilitas uang, jumlah, tanggal, error** · M · Butuh: T-003
+- [x] **T-008 — Utilitas uang, jumlah, tanggal, error** · M · Butuh: T-003
   - Berkas: `src/lib/shared/utils/money.ts`, `qty.ts`, `date.ts`, `errors.ts` + tes.
   - Selesai jika: format `Rp12.500`; parsing `0,4` → 0.4; hitung subtotal pratinjau dengan bilangan bulat (`floor((harga × qtyPerSeribu + 500) / 1000)`); pemetaan kode error ke pesan Indonesia sesuai DATABASE.md bagian 5; tes mencakup `13333 × 0,4 = 5333` dan `5 × 0,1 = 1`.
 
