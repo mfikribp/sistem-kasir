@@ -5,3 +5,4 @@ android/
 coverage/
 package-lock.json
 *.md
+supabase/config.jsonc
