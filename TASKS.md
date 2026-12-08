@@ -82,7 +82,7 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
   - Berkas: `src/routes/+layout.svelte`, `+layout.ts`, dan halaman placeholder `kasir/`, `riwayat/`, `produk/`, `laporan/`.
   - Selesai jika: navigasi bawah 4 menu (Kasir, Riwayat, Produk, Laporan) berfungsi di layar 360 px; tiap route sudah ada sehingga **track lain tidak perlu menyentuh layout**.
 
-- [ ] **T-007 — Komponen UI dasar** · M · Butuh: T-003
+- [x] **T-007 — Komponen UI dasar** · M · Butuh: T-003
   - Berkas: `src/lib/shared/ui/*` (Button, Input, **InputAngka**, Modal/BottomSheet, Toast, Spinner, EmptyState, ErrorState, Badge).
   - Selesai jika: komponen ramah sentuh (target ≥ 44 px), `InputAngka` memakai keyboard numerik dan menerima koma desimal.
 
