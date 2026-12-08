@@ -1,0 +1,81 @@
+import { toMilli } from '$shared/utils/qty';
+import type { KasirProduct, ProductUnit } from '../types';
+
+type Seed = [name: string, sku: string, unit: ProductUnit, price: number, stock: number];
+
+// 60 barang contoh: campur pcs/meter, 6 stok 0, 1 stok tipis, 1 nama sangat panjang.
+const SEEDS: Seed[] = [
+  ['Beras Premium 5 kg', 'BRS-001', 'pcs', 72500, 25],
+  ['Gula Pasir 1 kg', 'GLA-001', 'pcs', 17500, 40],
+  ['Minyak Goreng 2 liter', 'MYK-001', 'pcs', 38000, 18],
+  ['Telur Ayam 1 kg', 'TLR-001', 'pcs', 29000, 0],
+  ['Kopi Bubuk Hitam 200 g', 'KPI-001', 'pcs', 15500, 32],
+  ['Teh Celup isi 25', 'TEH-001', 'pcs', 8500, 60],
+  ['Mi Instan Goreng', 'MIE-001', 'pcs', 3500, 200],
+  ['Sabun Mandi Batang', 'SBN-001', 'pcs', 4500, 75],
+  ['Sampo Sachet', 'SMP-001', 'pcs', 1000, 300],
+  ['Detergen Bubuk 800 g', 'DTG-001', 'pcs', 21000, 22],
+  ['Pasta Gigi 120 g', 'PST-001', 'pcs', 12500, 0],
+  ['Tisu Gulung isi 4', 'TSU-001', 'pcs', 9500, 48],
+  ['Baterai AA isi 4', 'BAT-001', 'pcs', 22000, 36],
+  ['Lampu LED 9 Watt', 'LED-009', 'pcs', 18500, 54],
+  ['Lampu LED 15 Watt', 'LED-015', 'pcs', 28500, 3],
+  ['Stop Kontak 4 Lubang', 'STK-004', 'pcs', 45000, 12],
+  ['Saklar Tunggal', 'SKL-001', 'pcs', 15000, 27],
+  ['Fitting Lampu Gantung', 'FIT-001', 'pcs', 6500, 41],
+  ['Isolasi Listrik Hitam', 'ISO-001', 'pcs', 5000, 90],
+  ['Obeng Plus Sedang', 'OBG-001', 'pcs', 14000, 16],
+  ['Obeng Min Sedang', 'OBG-002', 'pcs', 14000, 0],
+  ['Tang Kombinasi 8 inci', 'TNG-008', 'pcs', 48000, 9],
+  ['Palu Besi 500 g', 'PLU-005', 'pcs', 39000, 11],
+  ['Meteran Gulung 5 m', 'MTR-005', 'pcs', 26000, 14],
+  ['Paku Beton 2 inci 1 kg', 'PKU-002', 'pcs', 32000, 20],
+  ['Paku Kayu 3 inci 1 kg', 'PKU-003', 'pcs', 24000, 17],
+  ['Sekrup Gipsum 1 inci isi 100', 'SKR-001', 'pcs', 12000, 38],
+  ['Engsel Pintu 3 inci', 'ENG-003', 'pcs', 9000, 26],
+  ['Gembok Kecil 30 mm', 'GMB-030', 'pcs', 17500, 0],
+  ['Kunci Pas 10 mm', 'KNC-010', 'pcs', 11500, 13],
+  ['Amplas Kasar No. 100', 'AMP-100', 'pcs', 3000, 120],
+  ['Lem Kayu 500 g', 'LEM-005', 'pcs', 19500, 23],
+  ['Lem Pipa PVC 100 g', 'LEM-006', 'pcs', 12500, 31],
+  ['Pipa PVC 3/4 inci 4 m', 'PVC-034', 'pcs', 36000, 19],
+  ['Sambungan Pipa 3/4 inci', 'PVC-035', 'pcs', 3500, 85],
+  ['Kran Air Plastik 1/2 inci', 'KRN-012', 'pcs', 14500, 44],
+  ['Ember Plastik 12 liter', 'EMB-012', 'pcs', 21500, 15],
+  ['Gayung Plastik', 'GYG-001', 'pcs', 5500, 29],
+  ['Sapu Lidi', 'SPU-001', 'pcs', 8000, 21],
+  ['Pel Lantai Microfiber', 'PEL-001', 'pcs', 34000, 8],
+  ['Kain Lap Serbaguna', 'KLP-001', 'pcs', 6000, 66],
+  ['Sarung Tangan Kain', 'SRT-001', 'pcs', 4000, 100],
+  ['Masker Medis isi 50', 'MSK-050', 'pcs', 27000, 0],
+  ['Plastik Sampah Besar isi 10', 'PLS-010', 'pcs', 9500, 52],
+  ['Lakban Bening 48 mm', 'LKB-048', 'pcs', 8500, 47],
+  ['Gunting Serbaguna', 'GNT-001', 'pcs', 16500, 24],
+  ['Cutter Besar', 'CUT-001', 'pcs', 9500, 37],
+  ['Pensil 2B isi 12', 'PNS-012', 'pcs', 18000, 33],
+  ['Cat Tembok Interior Anti Jamur Warna Putih Gading Galon 5 kg', 'CAT-050', 'pcs', 235000, 6],
+  ['Kuas Cat 3 inci', 'KUS-003', 'pcs', 12500, 40],
+  ['Kabel NYM 2x1,5 mm', 'KBL-NYM15', 'meter', 13333, 120.4],
+  ['Kabel NYA 1,5 mm Hitam', 'KBL-NYA15', 'meter', 6500, 85.25],
+  ['Kabel Serabut 2x0,75 mm', 'KBL-SRB75', 'meter', 5000, 0],
+  ['Selang Air 1/2 inci', 'SLG-012', 'meter', 4500, 60.5],
+  ['Selang Gas Regulator', 'SLG-GAS', 'meter', 12000, 18],
+  ['Tali Rafia', 'TLI-RFA', 'meter', 800, 250],
+  ['Terpal Plastik Biru', 'TRP-BIR', 'meter', 15000, 40.75],
+  ['Kawat Bendrat', 'KWT-BDR', 'meter', 9000, 33.3],
+  ['Rantai Besi 4 mm', 'RNT-004', 'meter', 18500, 22.5],
+  ['Karet Pintu Silikon', 'KRT-PTU', 'meter', 7500, 70]
+];
+
+export const FIXTURE_PRODUCTS: KasirProduct[] = SEEDS.map(
+  ([name, sku, unit, price, stock], index) => ({
+    id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+    name,
+    sku,
+    unit,
+    allowDecimal: unit === 'meter',
+    price,
+    stockMilli: toMilli(stock),
+    thumbUrl: null
+  })
+);
