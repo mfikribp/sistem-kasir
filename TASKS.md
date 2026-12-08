@@ -168,7 +168,7 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
 
 Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir/**`, `src/lib/shared/**`.
 
-- [ ] **T-201 — Halaman kasir: daftar barang dan pencarian** · L · Butuh: T-006, T-007, T-101 (atau mock)
+- [x] **T-201 — Halaman kasir: daftar barang dan pencarian** · L · Butuh: T-006, T-007, T-101 (atau mock)
   - Berkas: `src/routes/kasir/+page.svelte`, `src/lib/features/kasir/components/ProductGrid.svelte`, `api.ts`.
   - Selesai jika: barang aktif tampil dengan thumbnail (lazy), harga, stok; pencarian dengan jeda ±250 ms; infinite scroll 30 baris; barang stok 0 ditandai dan tidak bisa ditambah.
 
