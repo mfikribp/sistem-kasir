@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { auth, emailToUsername, isLoginPath, signOut } from '$shared/auth';
+  import ToastHost from '$shared/ui/ToastHost.svelte';
   import '../app.css';
 
   let { children } = $props();
@@ -100,3 +101,4 @@
 {:else}
   {@render children()}
 {/if}
+<ToastHost />
