@@ -124,7 +124,7 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
   - Berkas: `supabase/seed.sql`, `supabase/seed_perf.sql`.
   - Selesai jika: ±60 barang contoh (termasuk ±10 barang meter dengan stok desimal); skrip 10.000 barang untuk uji performa (dengan peringatan jangan dijalankan di produksi).
 
-- [ ] **T-113 — Tipe database** · S · Butuh: T-102
+- [x] **T-113 — Tipe database** · S · Butuh: T-102
   - Berkas: `src/lib/supabase/database.types.ts`, skrip `npm run db:types`.
   - Selesai jika: tipe dihasilkan otomatis dan di-commit; tim diberi tahu untuk `rebase`.
 
