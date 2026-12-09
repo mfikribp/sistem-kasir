@@ -104,23 +104,23 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
 
 **Gelombang 1 (kerjakan lebih dulu, membuka jalan Track B/C):**
 
-- [ ] **T-101 — Migrasi tabel inti** · M · Butuh: T-001, T-004
+- [x] **T-101 — Migrasi tabel inti** · M · Butuh: T-001, T-004
   - Berkas: `supabase/migrations/*_core_tables.sql`.
   - Selesai jika: `pg_trgm`, `profiles` (+ trigger dari `auth.users`), `products` (+ constraint dan index nama trigram) sesuai DATABASE.md bagian 2.
 
-- [ ] **T-102 — Migrasi transaksi dan stok** · M · Butuh: T-101
+- [x] **T-102 — Migrasi transaksi dan stok** · M · Butuh: T-101
   - Berkas: `supabase/migrations/*_transactions.sql`.
   - Selesai jika: `transactions`, `transaction_items`, `stock_movements` dengan constraint tunai/non tunai dan void, serta index.
 
-- [ ] **T-103 — RLS dan hak akses** · M · Butuh: T-102
+- [x] **T-103 — RLS dan hak akses** · M · Butuh: T-102
   - Berkas: `supabase/migrations/*_rls.sql`.
   - Selesai jika: RLS aktif di semua tabel; hak tingkat kolom sesuai DATABASE.md bagian 3; klien tidak bisa mengubah `stock` atau menulis ke tabel transaksi; query periksa RLS di SECURITY.md tidak mengembalikan baris. **Wajib 2 reviewer.**
 
-- [ ] **T-110 — Storage gambar** · S · Butuh: T-101
+- [x] **T-110 — Storage gambar** · S · Butuh: T-101
   - Berkas: `supabase/migrations/*_storage.sql`.
   - Selesai jika: bucket `product-images`, batas ukuran/tipe, policy tulis hanya untuk pengguna login, baca publik.
 
-- [ ] **T-111 — Data contoh** · S · Butuh: T-101
+- [x] **T-111 — Data contoh** · S · Butuh: T-101
   - Berkas: `supabase/seed.sql`, `supabase/seed_perf.sql`.
   - Selesai jika: ±60 barang contoh (termasuk ±10 barang meter dengan stok desimal); skrip 10.000 barang untuk uji performa (dengan peringatan jangan dijalankan di produksi).
 
@@ -154,7 +154,7 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
   - Berkas: `supabase/migrations/*_daily_report.sql`.
   - Selesai jika: sesuai kontrak 4.5, rentang hari WIB memakai index, void tidak masuk omzet.
 
-- [ ] **T-109 — RPC `keepalive`** · S · Butuh: T-101
+- [x] **T-109 — RPC `keepalive`** · S · Butuh: T-101
   - Berkas: `supabase/migrations/*_keepalive.sql`.
   - Selesai jika: dapat dipanggil `anon`, mengembalikan `true`, tidak membuka data; hak `anon` pada fungsi lain tetap dicabut.
 
