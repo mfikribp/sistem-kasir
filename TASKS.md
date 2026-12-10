@@ -58,7 +58,7 @@ Track A boleh mulai begitu T-001 dan T-004 selesai, tanpa menunggu seluruh Fase 
 
 ## Fase 0 — Fondasi (Integrator; harus selesai sebelum track lain membuat UI)
 
-- [~] **T-001 — Repositori dan aturan dasar** · S · Butuh: —
+- [x] **T-001 — Repositori dan aturan dasar** · S · Butuh: —
   - Berkas: `.gitignore`, `.env.example`, `.github/pull_request_template.md`, `.github/CODEOWNERS`, salinan dokumen ini.
   - Selesai jika: repo GitHub **privat** dibuat; branch `main` terlindungi (bila paket mendukung, lihat CONTRIBUTING bagian 10); semua anggota diundang; `.env`, `.env.admin`, `*.keystore` ada di `.gitignore`.
 
