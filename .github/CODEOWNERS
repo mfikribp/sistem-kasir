@@ -1,19 +1,19 @@
-# TODO (T-001): ganti @track-a ... @integrator dengan nama pengguna GitHub asli.
-# Selama masih placeholder, GitHub menandai berkas ini "unknown owner" dan mengabaikannya.
+# Pemilik kode. Saat ini proyek dikerjakan satu orang, jadi semua area dipegang @mfikribp.
+# Saat ada anggota tim baru, ganti per baris sesuai track (lihat CONTRIBUTING.md bagian 3).
 
-/supabase/                          @track-a
-/docs/DATABASE.md                   @track-a
-/src/routes/kasir/                  @track-b
-/src/routes/riwayat/                @track-b
-/src/lib/features/kasir/            @track-b
-/src/routes/produk/                 @track-c
-/src/lib/features/produk/           @track-c
-/src/routes/laporan/                @track-d
-/src/lib/features/laporan/          @track-d
-/.github/                           @track-d
-/android/                           @track-d
-/docs/RUNBOOK.md                    @track-d
-/src/lib/shared/                    @integrator
-/src/routes/+layout.svelte          @integrator
-/src/routes/+layout.ts              @integrator
-/src/routes/login/                  @integrator
+/supabase/                          @mfikribp
+/docs/DATABASE.md                   @mfikribp
+/src/routes/kasir/                  @mfikribp
+/src/routes/riwayat/                @mfikribp
+/src/lib/features/kasir/            @mfikribp
+/src/routes/produk/                 @mfikribp
+/src/lib/features/produk/           @mfikribp
+/src/routes/laporan/                @mfikribp
+/src/lib/features/laporan/          @mfikribp
+/.github/                           @mfikribp
+/android/                           @mfikribp
+/docs/RUNBOOK.md                    @mfikribp
+/src/lib/shared/                    @mfikribp
+/src/routes/+layout.svelte          @mfikribp
+/src/routes/+layout.ts              @mfikribp
+/src/routes/login/                  @mfikribp
