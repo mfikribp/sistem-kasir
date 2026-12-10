@@ -172,7 +172,7 @@ Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir
   - Berkas: `src/routes/kasir/+page.svelte`, `src/lib/features/kasir/components/ProductGrid.svelte`, `api.ts`.
   - Selesai jika: barang aktif tampil dengan thumbnail (lazy), harga, stok; pencarian dengan jeda ±250 ms; infinite scroll 30 baris; barang stok 0 ditandai dan tidak bisa ditambah.
 
-- [ ] **T-202 — State keranjang** · M · Butuh: T-008
+- [x] **T-202 — State keranjang** · M · Butuh: T-008
   - Berkas: `src/lib/features/kasir/stores/cart.ts` + tes.
   - Selesai jika: tambah, ubah jumlah, hapus; aturan satuan (pcs bulat, meter ≤ 3 desimal); tidak melebihi stok; pratinjau subtotal dan total memakai util T-008.
 
