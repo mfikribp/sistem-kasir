@@ -1,6 +1,6 @@
 -- T-112 — Skenario 10, 11, 12: void_transaction, adjust_stock, import_products.
 begin;
-select plan(16);
+select plan(21);
 
 insert into auth.users (id, email, raw_user_meta_data)
 values ('11111111-1111-1111-1111-111111111111', 'kasir1@kasir.local', '{"display_name":"Andi"}');
@@ -47,6 +47,33 @@ select throws_ok(
 select throws_ok(
   $$select public.adjust_stock('aaaaaaaa-0000-0000-0000-000000000001', 1, 'hadiah')$$,
   'P0001', 'INVALID_REASON', '11e. alasan tidak dikenal ditolak');
+
+select results_eq(
+  $$select delta, stock_after, reason, note, created_by
+      from public.stock_movements
+     where product_id = 'aaaaaaaa-0000-0000-0000-000000000001' and reason = 'restock'$$,
+  $$values (5.000::numeric, 15.000::numeric, 'restock'::text, 'kulakan'::text,
+            '11111111-1111-1111-1111-111111111111'::uuid)$$,
+  '11f. tambah stok mencatat 1 baris stock_movements yang benar');
+
+select is(public.adjust_stock('aaaaaaaa-0000-0000-0000-000000000001', -2, 'damaged_lost'),
+  13.000::numeric, '11g. kurangi stok mengembalikan stok baru');
+
+select results_eq(
+  $$select delta, stock_after, reason, note, created_by
+      from public.stock_movements
+     where product_id = 'aaaaaaaa-0000-0000-0000-000000000001' and reason = 'damaged_lost'$$,
+  $$values (-2.000::numeric, 13.000::numeric, 'damaged_lost'::text, null::text,
+            '11111111-1111-1111-1111-111111111111'::uuid)$$,
+  '11h. kurangi stok mencatat 1 baris stock_movements yang benar');
+
+select throws_ok(
+  $$select public.adjust_stock('aaaaaaaa-0000-0000-0000-000000000001', 0, 'restock')$$,
+  'P0001', 'INVALID_QTY', '11i. delta nol ditolak');
+
+select throws_ok(
+  $$select public.adjust_stock('aaaaaaaa-0000-0000-0000-00000000ffff', 1, 'restock')$$,
+  'P0001', 'PRODUCT_NOT_FOUND', '11j. barang tidak ada ditolak');
 
 -- ===== 12. import_products =====
 create temp table imp1 as
