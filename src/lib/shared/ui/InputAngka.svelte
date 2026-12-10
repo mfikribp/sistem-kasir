@@ -71,7 +71,7 @@
     const next =
       mode === 'rupiah'
         ? normalizeRupiahInput(element.value, value)
-        : normalizeQtyInput(element.value, value, { allowDecimal });
+        : normalizeQtyInput(element.value, value);
     // Wajib: kalau ketikan ditolak, `value` tidak berubah dan Svelte tidak menyentuh DOM.
     element.value = next;
     value = next;
