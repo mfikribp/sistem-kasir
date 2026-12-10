@@ -31,7 +31,7 @@ set local role authenticated;
 select set_config('request.jwt.claims',
   '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
 
-select is((select count(*) from public.products), 1::bigint,
+select is((select count(*) from public.products where sku = 'T1'), 1::bigint,
   '5. pengguna login bisa membaca products');
 
 select throws_ok($$update public.products set stock = 999$$, '42501', null,
