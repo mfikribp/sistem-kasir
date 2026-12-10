@@ -16,13 +16,10 @@ export const MAX_RUPIAH_DIGITS = 12;
 /**
  * Bersihkan ketikan jumlah. Titik otomatis menjadi koma.
  * "0.4" -> "0,4" ; "007" -> "7" ; ",5" -> "0,5" ; "0,4567" -> previous.
- * Bila `allowDecimal` false (satuan pcs), koma ditolak.
+ * Koma juga dibiarkan untuk pcs, karena membuangnya mengubah "0,5" menjadi "5".
+ * Desimal pada pcs ditolak oleh parseQty.
  */
-export function normalizeQtyInput(
-  raw: string,
-  previous: string,
-  options: { allowDecimal: boolean }
-): string {
+export function normalizeQtyInput(raw: string, previous: string): string {
   const text = raw.replace(/\./g, ',').replace(/[^\d,]/g, '');
   const parts = text.split(',');
 
@@ -32,7 +29,6 @@ export function normalizeQtyInput(
   const decPart = parts[1] ?? '';
   const hasComma = parts.length === 2;
 
-  if (hasComma && !options.allowDecimal) return previous;
   if (intRaw.length > MAX_QTY_INT_DIGITS || decPart.length > MAX_QTY_DECIMALS) return previous;
 
   const intPart = intRaw.replace(/^0+(?=\d)/, '');
