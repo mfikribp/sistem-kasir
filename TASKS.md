@@ -142,15 +142,15 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
   - Berkas: `supabase/migrations/*_checkout.sql`.
   - Selesai jika: sesuai kontrak 4.1 (atomik, penguncian baris berurut `id`, pembulatan, validasi tunai/non tunai, kode error lengkap). **Wajib 2 reviewer.**
 
-- [ ] **T-106 — RPC `void_transaction`** · M · Butuh: T-105
+- [x] **T-106 — RPC `void_transaction`** · M · Butuh: T-105
   - Berkas: `supabase/migrations/*_void_transaction.sql`.
   - Selesai jika: sesuai kontrak 4.2; stok kembali; tidak bisa void dua kali.
 
-- [ ] **T-107 — RPC `import_products`** · M · Butuh: T-103
+- [x] **T-107 — RPC `import_products`** · M · Butuh: T-103
   - Berkas: `supabase/migrations/*_import_products.sql`.
   - Selesai jika: sesuai kontrak 4.4 (semua-atau-tidak, error per baris, stok awal tercatat).
 
-- [ ] **T-108 — RPC `daily_report`** · M · Butuh: T-105
+- [x] **T-108 — RPC `daily_report`** · M · Butuh: T-105
   - Berkas: `supabase/migrations/*_daily_report.sql`.
   - Selesai jika: sesuai kontrak 4.5, rentang hari WIB memakai index, void tidak masuk omzet.
 
@@ -158,7 +158,7 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
   - Berkas: `supabase/migrations/*_keepalive.sql`.
   - Selesai jika: dapat dipanggil `anon`, mengembalikan `true`, tidak membuka data; hak `anon` pada fungsi lain tetap dicabut.
 
-- [ ] **T-112 — Tes pgTAP** · L · Butuh: T-104, T-105, T-106, T-107, T-108
+- [x] **T-112 — Tes pgTAP** · L · Butuh: T-104, T-105, T-106, T-107, T-108
   - Berkas: `supabase/tests/*.sql`.
   - Selesai jika: 13 skenario di DATABASE.md bagian 8 lulus lewat `supabase test db`; ditambahkan ke CI bila memungkinkan.
 
