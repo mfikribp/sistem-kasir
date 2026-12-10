@@ -134,7 +134,7 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
 
 **Gelombang 2 (fungsi RPC; kontrak di DATABASE.md bagian 4):**
 
-- [ ] **T-104 — RPC `adjust_stock`** · M · Butuh: T-103
+- [x] **T-104 — RPC `adjust_stock`** · M · Butuh: T-103
   - Berkas: `supabase/migrations/*_adjust_stock.sql`.
   - Selesai jika: sesuai kontrak 4.3, stok tidak pernah negatif, tercatat di `stock_movements`.
 
