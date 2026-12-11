@@ -1,6 +1,10 @@
 <script lang="ts">
   import { listProducts } from '$lib/features/kasir/api';
+  import CartBar from '$lib/features/kasir/components/CartBar.svelte';
+  import CartSheet from '$lib/features/kasir/components/CartSheet.svelte';
   import ProductGrid from '$lib/features/kasir/components/ProductGrid.svelte';
+  import { cartErrorMessage } from '$lib/features/kasir/stores/cart';
+  import { cart } from '$lib/features/kasir/stores/cart.svelte';
   import type { KasirProduct } from '$lib/features/kasir/types';
   import Button from '$shared/ui/Button.svelte';
   import EmptyState from '$shared/ui/EmptyState.svelte';
@@ -22,6 +26,7 @@
   let error = $state('');
   let moreError = $state('');
   let sentinel = $state<HTMLElement | null>(null);
+  let cartOpen = $state(false);
 
   // Penanda permintaan terbaru: hasil permintaan lama dibuang bila kata kunci sudah berganti.
   let generation = 0;
@@ -80,8 +85,8 @@
   }
 
   function handleSelect(product: KasirProduct) {
-    // Sementara: keranjang belum ada (T-202 dan T-203).
-    showToast(`${product.name}: keranjang menyusul (T-202 dan T-203)`, 'info');
+    const error = cart.add(product, '1');
+    if (error) showToast(cartErrorMessage(error), 'error');
   }
 
   // Jeda ±250 ms: satu permintaan setelah berhenti mengetik, bukan per ketukan.
@@ -140,7 +145,7 @@
   </div>
 </div>
 
-<section aria-label="Daftar barang" aria-busy={loading}>
+<section aria-label="Daftar barang" aria-busy={loading} class={cart.count > 0 ? 'pb-20' : ''}>
   {#if loading && items.length === 0}
     <div class="flex justify-center py-16">
       <Spinner size={28} label="Memuat barang" />
@@ -187,3 +192,6 @@
     {/if}
   {/if}
 </section>
+
+<CartBar count={cart.count} total={cart.total} onopen={() => (cartOpen = true)} />
+<CartSheet bind:open={cartOpen} />
