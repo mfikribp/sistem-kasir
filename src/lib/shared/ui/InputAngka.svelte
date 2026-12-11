@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from 'svelte/elements';
   import { parseQty, qtyErrorMessage } from '../utils/qty';
-  import { normalizeQtyInput, normalizeRupiahInput } from './angka-input';
+  import { normalizeQtyInput, normalizeRupiahInput, rupiahErrorMessage } from './angka-input';
   import { createId } from './ids';
 
   interface Props extends Omit<
@@ -43,9 +43,14 @@
 
   let touched = $state(false);
 
-  // Pesan dari qty.ts, tampil setelah kolom ditinggalkan (supaya "0," tidak langsung error).
+  // Pesan error qty (setelah kolom ditinggalkan) dan rupiah (segera tampil jika ada koma).
   const parsedError = $derived.by(() => {
-    if (!touched || mode !== 'qty' || value === '') return '';
+    if (value === '') return '';
+    if (mode === 'rupiah') {
+      if (!touched && !value.includes(',')) return '';
+      return rupiahErrorMessage(value);
+    }
+    if (!touched) return '';
     const result = parseQty(value, { allowDecimal });
     return result.ok ? '' : qtyErrorMessage(result.error);
   });
