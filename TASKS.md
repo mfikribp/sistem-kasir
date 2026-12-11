@@ -180,7 +180,7 @@ Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir
   - Berkas: `src/lib/features/kasir/components/Cart*.svelte`.
   - Selesai jika: panel keranjang (bottom sheet) menampilkan item, ubah jumlah dengan keyboard numerik dan koma, total selalu terlihat.
 
-- [ ] **T-204 — Panel pembayaran** · M · Butuh: T-203
+- [x] **T-204 — Panel pembayaran** · M · Butuh: T-203
   - Berkas: `src/lib/features/kasir/components/Payment*.svelte`.
   - Selesai jika: pilih tunai/non tunai; tunai menampilkan input uang diterima, kembalian, dan tombol nominal cepat (uang pas, 50.000, 100.000); non tunai menyembunyikan input; tombol Selesai nonaktif bila uang kurang.
 

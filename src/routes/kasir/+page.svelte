@@ -2,6 +2,7 @@
   import { listProducts } from '$lib/features/kasir/api';
   import CartBar from '$lib/features/kasir/components/CartBar.svelte';
   import CartSheet from '$lib/features/kasir/components/CartSheet.svelte';
+  import PaymentSheet from '$lib/features/kasir/components/PaymentSheet.svelte';
   import ProductGrid from '$lib/features/kasir/components/ProductGrid.svelte';
   import { cartErrorMessage } from '$lib/features/kasir/stores/cart';
   import { cart } from '$lib/features/kasir/stores/cart.svelte';
@@ -13,7 +14,7 @@
   import Spinner from '$shared/ui/Spinner.svelte';
   import { showToast } from '$shared/ui/toast.svelte';
   import { getErrorMessage, MSG_NETWORK, MSG_UNKNOWN } from '$shared/utils/errors';
-  import { untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
 
   const SEARCH_DELAY_MS = 250;
 
@@ -27,6 +28,7 @@
   let moreError = $state('');
   let sentinel = $state<HTMLElement | null>(null);
   let cartOpen = $state(false);
+  let paymentOpen = $state(false);
 
   // Penanda permintaan terbaru: hasil permintaan lama dibuang bila kata kunci sudah berganti.
   let generation = 0;
@@ -87,6 +89,17 @@
   function handleSelect(product: KasirProduct) {
     const error = cart.add(product, '1');
     if (error) showToast(cartErrorMessage(error), 'error');
+  }
+
+  async function openPayment() {
+    cartOpen = false;
+    await tick();
+    paymentOpen = true;
+  }
+
+  function handlePaymentConfirm() {
+    paymentOpen = false;
+    showToast('Pembayaran siap (checkout belum tersedia, tunggu T-205)', 'info');
   }
 
   // Jeda ±250 ms: satu permintaan setelah berhenti mengetik, bukan per ketukan.
@@ -194,4 +207,5 @@
 </section>
 
 <CartBar count={cart.count} total={cart.total} onopen={() => (cartOpen = true)} />
-<CartSheet bind:open={cartOpen} />
+<CartSheet bind:open={cartOpen} onpay={openPayment} />
+<PaymentSheet bind:open={paymentOpen} total={cart.total} onconfirm={handlePaymentConfirm} />
