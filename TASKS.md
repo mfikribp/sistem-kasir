@@ -176,7 +176,7 @@ Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir
   - Berkas: `src/lib/features/kasir/stores/cart.ts` + tes.
   - Selesai jika: tambah, ubah jumlah, hapus; aturan satuan (pcs bulat, meter ≤ 3 desimal); tidak melebihi stok; pratinjau subtotal dan total memakai util T-008.
 
-- [ ] **T-203 — UI keranjang** · M · Butuh: T-202, T-007
+- [x] **T-203 — UI keranjang** · M · Butuh: T-202, T-007
   - Berkas: `src/lib/features/kasir/components/Cart*.svelte`.
   - Selesai jika: panel keranjang (bottom sheet) menampilkan item, ubah jumlah dengan keyboard numerik dan koma, total selalu terlihat.
 
