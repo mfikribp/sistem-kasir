@@ -188,7 +188,7 @@ Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir
   - Berkas: `src/lib/features/kasir/api.ts` (fungsi `checkout`), layar sukses.
   - Selesai jika: memanggil RPC `checkout`; sukses menampilkan nomor, total, kembalian dan mengosongkan keranjang; gagal menampilkan pesan Indonesia sesuai kode error dan **keranjang tetap ada**; tombol dikunci selama proses (cegah klik ganda).
 
-- [ ] **T-206 — Riwayat transaksi dan void** · M · Butuh: T-102, T-106 (atau mock)
+- [x] **T-206 — Riwayat transaksi dan void** · M · Butuh: T-102, T-106 (atau mock)
   - Berkas: `src/routes/riwayat/*`, `src/lib/features/kasir/components/History*.svelte`.
   - Selesai jika: daftar transaksi hari ini dengan detail item; void meminta alasan wajib dan konfirmasi; transaksi void bertanda jelas.
 
