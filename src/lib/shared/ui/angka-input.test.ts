@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { parseRupiah } from '../utils/money';
 import { parseQty } from '../utils/qty';
-import { normalizeQtyInput, normalizeRupiahInput } from './angka-input';
+import { normalizeQtyInput, normalizeRupiahInput, rupiahErrorMessage } from './angka-input';
 
 describe('normalizeQtyInput', () => {
   it('menerima koma sebagai desimal', () => {
@@ -50,6 +51,33 @@ describe('normalizeQtyInput', () => {
     expect(parseQty(typed, { allowDecimal: false })).toEqual({ ok: false, error: 'NOT_INTEGER' });
   });
 
+  it('regresi PR #16: pcs 0,5 dan 1,5 ditolak, pcs 3 diterima, meter 0,4 diterima dan 0,4567 ditolak', () => {
+    const pcsHalf = normalizeQtyInput('0,5', '0,');
+    expect(pcsHalf).toBe('0,5');
+    expect(parseQty(pcsHalf, { allowDecimal: false })).toEqual({ ok: false, error: 'NOT_INTEGER' });
+
+    const pcsOneHalf = normalizeQtyInput('1,5', '1,');
+    expect(pcsOneHalf).toBe('1,5');
+    expect(parseQty(pcsOneHalf, { allowDecimal: false })).toEqual({
+      ok: false,
+      error: 'NOT_INTEGER'
+    });
+
+    const pcsThree = normalizeQtyInput('3', '');
+    expect(pcsThree).toBe('3');
+    expect(parseQty(pcsThree, { allowDecimal: false })).toEqual({ ok: true, milli: 3000 });
+
+    const meterValid = normalizeQtyInput('0,4', '');
+    expect(meterValid).toBe('0,4');
+    expect(parseQty(meterValid, { allowDecimal: true })).toEqual({ ok: true, milli: 400 });
+
+    expect(normalizeQtyInput('0,4567', '0,456')).toBe('0,456');
+    expect(parseQty('0,4567', { allowDecimal: true })).toEqual({
+      ok: false,
+      error: 'TOO_MANY_DECIMALS'
+    });
+  });
+
   it('teks kosong tetap kosong', () => {
     expect(normalizeQtyInput('', '5')).toBe('');
   });
@@ -78,15 +106,40 @@ describe('normalizeRupiahInput', () => {
     expect(normalizeRupiahInput('0', '')).toBe('0');
   });
 
-  it('menolak koma (tidak ada desimal pada rupiah)', () => {
-    expect(normalizeRupiahInput('12,5', '12')).toBe('12');
+  it('mempertahankan koma agar tidak diam-diam jadi ratusan dan ditolak parseRupiah', () => {
+    expect(normalizeRupiahInput('12,', '12')).toBe('12,');
+    const typed = normalizeRupiahInput('12,5', '12,');
+    expect(typed).toBe('12,5');
+    expect(parseRupiah(typed)).toBeNull();
+
+    expect(normalizeRupiahInput(',5', '')).toBe('0,5');
+    expect(parseRupiah('0,5')).toBeNull();
+
+    expect(normalizeRupiahInput('12.500,5', '12.500,')).toBe('12.500,5');
+    expect(parseRupiah('12.500,5')).toBeNull();
+  });
+
+  it('menolak koma kedua pada rupiah', () => {
+    expect(normalizeRupiahInput('12,5,', '12,5')).toBe('12,5');
   });
 
   it('menolak lebih dari 12 digit', () => {
     expect(normalizeRupiahInput('1234567890123', '123.456.789.012')).toBe('123.456.789.012');
+    expect(normalizeRupiahInput('123456789012,5', '123.456.789.012,')).toBe('123.456.789.012,');
   });
 
   it('teks kosong tetap kosong', () => {
     expect(normalizeRupiahInput('', '5')).toBe('');
+  });
+});
+
+describe('rupiahErrorMessage', () => {
+  it('mengembalikan pesan error hanya untuk teks rupiah tidak valid', () => {
+    expect(rupiahErrorMessage('')).toBe('');
+    expect(rupiahErrorMessage('0')).toBe('');
+    expect(rupiahErrorMessage('12.500')).toBe('');
+    expect(rupiahErrorMessage('12,')).toBe('Nominal rupiah harus bilangan bulat (tanpa koma)');
+    expect(rupiahErrorMessage('12,5')).toBe('Nominal rupiah harus bilangan bulat (tanpa koma)');
+    expect(rupiahErrorMessage('abc')).toBe('Nominal rupiah tidak valid');
   });
 });
