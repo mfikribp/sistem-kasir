@@ -37,3 +37,32 @@ export interface ProductPage {
   items: KasirProduct[];
   hasMore: boolean;
 }
+
+export type TransactionStatus = 'completed' | 'voided';
+export type TransactionPaymentMethod = 'cash' | 'non_cash';
+
+export interface TransactionItemRecord {
+  id: string;
+  productId: string;
+  productName: string;
+  unit: ProductUnit;
+  qtyMilli: number;
+  unitPrice: number;
+  subtotal: number;
+}
+
+export interface TransactionRecord {
+  id: string;
+  trxNo: number;
+  createdAt: string;
+  cashierName: string;
+  paymentMethod: TransactionPaymentMethod;
+  total: number;
+  amountReceived: number | null;
+  changeAmount: number | null;
+  status: TransactionStatus;
+  voidedAt: string | null;
+  voidedByName: string | null;
+  voidReason: string | null;
+  items: TransactionItemRecord[];
+}
