@@ -1,13 +1,24 @@
 import { env } from '$env/dynamic/public';
 import { supabase } from '$lib/supabase/client';
-import { getErrorMessage } from '$shared/utils/errors';
+import { ERROR_MESSAGES, getErrorMessage } from '$shared/utils/errors';
+import type { TransactionRow } from './history';
+import { mapTransactionRow, todayWibRange, validateVoidReason } from './history';
 import { buildSearchFilter, mapProductRow } from './search';
-import type { ListProductsParams, ProductPage, ProductRow } from './types';
+import type { ListProductsParams, ProductPage, ProductRow, TransactionRecord } from './types';
 
 export const DEFAULT_PAGE_SIZE = 30;
 const MAX_PAGE_SIZE = 100;
 const MOCK_DELAY_MS = 200;
 const PRODUCT_COLUMNS = 'id, name, sku, unit, allow_decimal, price, stock, thumb_path';
+const TRANSACTION_COLUMNS = `
+  id, trx_no, created_at, payment_method, total, amount_received, change_amount,
+  status, voided_at, void_reason,
+  cashier:profiles!transactions_cashier_id_fkey(display_name),
+  voider:profiles!transactions_voided_by_fkey(display_name),
+  transaction_items(id, product_id, product_name, unit, qty, unit_price, subtotal)
+`;
+
+let mockTransactionsCache: TransactionRecord[] | null = null;
 
 /** Dibaca saat dipanggil, bukan saat modul dimuat. Tanpa variabel = data asli. */
 function isMockMode(): boolean {
@@ -64,4 +75,67 @@ export async function listProducts(params: ListProductsParams = {}): Promise<Pro
   const offset = Math.max(0, Math.floor(params.offset ?? 0));
   const limit = Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(params.limit ?? DEFAULT_PAGE_SIZE)));
   return isMockMode() ? listMock(search, offset, limit) : listRemote(search, offset, limit);
+}
+
+async function getMockTransactions(): Promise<TransactionRecord[]> {
+  if (!mockTransactionsCache) {
+    const { FIXTURE_TRANSACTIONS } = await import('./__fixtures__/transactions');
+    mockTransactionsCache = FIXTURE_TRANSACTIONS.map((trx) => ({
+      ...trx,
+      items: trx.items.map((item) => ({ ...item }))
+    }));
+  }
+  await new Promise((resolve) => setTimeout(resolve, MOCK_DELAY_MS));
+  return mockTransactionsCache.map((trx) => ({
+    ...trx,
+    items: trx.items.map((item) => ({ ...item }))
+  }));
+}
+
+/** Daftar transaksi hari ini (WIB), urut terbaru di atas. */
+export async function listTodayTransactions(): Promise<TransactionRecord[]> {
+  if (isMockMode()) return getMockTransactions();
+
+  const { startIso, endIso } = todayWibRange();
+  const { data, error } = await supabase
+    .from('transactions')
+    .select(TRANSACTION_COLUMNS)
+    .gte('created_at', startIso)
+    .lt('created_at', endIso)
+    .order('created_at', { ascending: false })
+    .order('trx_no', { ascending: false });
+
+  if (error) throw new Error(getErrorMessage(error));
+  const rows = (data ?? []) as unknown as TransactionRow[];
+  return rows.map(mapTransactionRow);
+}
+
+/** Batalkan transaksi dan kembalikan stok lewat RPC `void_transaction` (BR-07). */
+export async function voidTransaction(transactionId: string, rawReason: string): Promise<void> {
+  const checked = validateVoidReason(rawReason);
+  if (!checked.ok) throw new Error(checked.error);
+
+  if (isMockMode()) {
+    const list = await getMockTransactions();
+    const index = list.findIndex((trx) => trx.id === transactionId);
+    if (index === -1) throw new Error(ERROR_MESSAGES.TRANSACTION_NOT_FOUND);
+    const target = list[index];
+    if (!target || target.status === 'voided') throw new Error(ERROR_MESSAGES.ALREADY_VOIDED);
+    if (mockTransactionsCache) {
+      mockTransactionsCache[index] = {
+        ...target,
+        status: 'voided',
+        voidedAt: new Date().toISOString(),
+        voidedByName: 'Kasir Uji',
+        voidReason: checked.reason
+      };
+    }
+    return;
+  }
+
+  const { error } = await supabase.rpc('void_transaction', {
+    p_transaction_id: transactionId,
+    p_reason: checked.reason
+  });
+  if (error) throw new Error(getErrorMessage(error));
 }
