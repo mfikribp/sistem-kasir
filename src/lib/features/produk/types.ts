@@ -1,0 +1,42 @@
+export type ProductUnit = 'pcs' | 'meter';
+
+/** Filter daftar kelola: barang aktif atau barang yang diarsipkan. */
+export type ProductStatus = 'active' | 'archived';
+
+/** Satu barang di halaman kelola. Uang = rupiah bulat; stok = per-seribu (lihat qty.ts). */
+export interface ProdukItem {
+  id: string;
+  name: string;
+  sku: string | null;
+  unit: ProductUnit;
+  allowDecimal: boolean;
+  price: number;
+  stockMilli: number;
+  thumbUrl: string | null;
+  isActive: boolean;
+}
+
+/** Baris mentah tabel `products` (hanya kolom yang dipilih). */
+export interface ProdukRow {
+  id: string;
+  name: string;
+  sku: string | null;
+  unit: string;
+  allow_decimal: boolean;
+  price: number | string;
+  stock: number | string;
+  thumb_path: string | null;
+  is_active: boolean;
+}
+
+export interface ListProdukParams {
+  search?: string;
+  status?: ProductStatus;
+  offset?: number;
+  limit?: number;
+}
+
+export interface ProdukPage {
+  items: ProdukItem[];
+  hasMore: boolean;
+}
