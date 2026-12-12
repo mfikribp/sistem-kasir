@@ -202,7 +202,7 @@ Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir
 
 Wilayah: `src/routes/produk/**`, `src/lib/features/produk/**`.
 
-- [ ] **T-301 — Daftar barang (kelola)** · M · Butuh: T-006, T-101 (atau mock)
+- [x] **T-301 — Daftar barang (kelola)** · M · Butuh: T-006, T-101 (atau mock)
   - Berkas: `src/routes/produk/+page.svelte`, `src/lib/features/produk/components/ProductList.svelte`, `api.ts`.
   - Selesai jika: pencarian nama/SKU, filter aktif/arsip, infinite scroll, menampilkan stok dan satuan.
 
