@@ -40,3 +40,20 @@ export interface ProdukPage {
   items: ProdukItem[];
   hasMore: boolean;
 }
+
+/** Isian form barang: semua berupa teks mentah dari input. Harga memakai titik ribuan ("12.500"). */
+export interface ProdukFormValues {
+  name: string;
+  sku: string;
+  unit: ProductUnit;
+  price: string;
+}
+
+/** Kolom yang boleh dikirim klien saat tambah atau ubah barang (DATABASE.md bagian 3). Tanpa stock. */
+export interface ProdukPayload {
+  name: string;
+  sku: string | null;
+  unit: ProductUnit;
+  allow_decimal: boolean;
+  price: number;
+}
