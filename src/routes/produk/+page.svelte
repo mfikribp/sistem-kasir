@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import { listProduk } from '$lib/features/produk/api';
   import ProductList from '$lib/features/produk/components/ProductList.svelte';
   import type { ProductStatus, ProdukItem } from '$lib/features/produk/types';
@@ -139,19 +140,27 @@
     {/if}
   </div>
 
-  <div class="mt-3 flex gap-2" role="group" aria-label="Filter status barang">
-    {#each STATUS_OPTIONS as option (option.value)}
-      <button
-        type="button"
-        aria-pressed={status === option.value}
-        onclick={() => (status = option.value)}
-        class="min-h-11 flex-1 rounded-xl border text-sm font-medium {status === option.value
-          ? 'bg-brand border-brand text-white'
-          : 'border-line text-ink bg-white'}"
-      >
-        {option.label}
-      </button>
-    {/each}
+  <div class="mt-3 flex items-center gap-2">
+    <div class="flex min-w-0 flex-1 gap-2" role="group" aria-label="Filter status barang">
+      {#each STATUS_OPTIONS as option (option.value)}
+        <button
+          type="button"
+          aria-pressed={status === option.value}
+          onclick={() => (status = option.value)}
+          class="min-h-11 flex-1 rounded-xl border text-sm font-medium {status === option.value
+            ? 'bg-brand border-brand text-white'
+            : 'border-line text-ink bg-white'}"
+        >
+          {option.label}
+        </button>
+      {/each}
+    </div>
+    <a
+      href={resolve('/produk/baru')}
+      class="bg-brand text-paper hover:bg-brand/90 inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-4 text-sm font-medium"
+    >
+      + Tambah
+    </a>
   </div>
 </div>
 
@@ -182,7 +191,19 @@
         description="Barang yang diarsipkan tampil di sini."
       />
     {:else}
-      <EmptyState title="Belum ada barang" description="Fitur tambah barang segera hadir." />
+      <EmptyState
+        title="Belum ada barang"
+        description="Tambahkan barang pertama untuk mulai berjualan."
+      >
+        {#snippet action()}
+          <a
+            href={resolve('/produk/baru')}
+            class="bg-brand text-paper hover:bg-brand/90 inline-flex min-h-12 items-center justify-center rounded-lg px-4 text-base font-medium"
+          >
+            Tambah barang
+          </a>
+        {/snippet}
+      </EmptyState>
     {/if}
   {:else}
     <div class={loading ? 'opacity-60' : ''}>
