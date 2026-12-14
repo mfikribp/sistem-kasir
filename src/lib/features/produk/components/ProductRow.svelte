@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import Badge from '$shared/ui/Badge.svelte';
   import { formatRupiah } from '$shared/utils/money';
   import { formatQty } from '$shared/utils/qty';
@@ -18,7 +19,12 @@
   const initial = $derived([...product.name][0]?.toUpperCase() ?? '?');
 </script>
 
-<div class="flex min-h-16 items-center gap-3 px-4 py-3 {product.isActive ? '' : 'opacity-70'}">
+<a
+  href={resolve('/produk/[id]', { id: product.id })}
+  class="hover:bg-brand-soft/40 active:bg-brand-soft/60 flex min-h-16 items-center gap-3 px-4 py-3 {product.isActive
+    ? ''
+    : 'opacity-70'}"
+>
   <div
     class="bg-brand-soft flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg"
   >
@@ -55,4 +61,4 @@
       <Badge tone="danger">Habis</Badge>
     {/if}
   </div>
-</div>
+</a>
