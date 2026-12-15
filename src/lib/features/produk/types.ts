@@ -12,7 +12,10 @@ export interface ProdukItem {
   allowDecimal: boolean;
   price: number;
   stockMilli: number;
+  thumbPath: string | null;
+  imagePath: string | null;
   thumbUrl: string | null;
+  imageUrl: string | null;
   isActive: boolean;
 }
 
@@ -26,6 +29,7 @@ export interface ProdukRow {
   price: number | string;
   stock: number | string;
   thumb_path: string | null;
+  image_path: string | null;
   is_active: boolean;
 }
 

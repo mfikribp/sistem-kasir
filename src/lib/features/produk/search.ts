@@ -26,8 +26,8 @@ export function buildSearchFilter(input: string): string | null {
   return `name.ilike.%${term}%,sku.ilike.%${term}%`;
 }
 
-/** Ubah baris database ke ProdukItem. `thumbUrlFor` disuntik supaya fungsi ini tetap murni. */
-export function mapProdukRow(row: ProdukRow, thumbUrlFor: (path: string) => string): ProdukItem {
+/** Ubah baris database ke ProdukItem. `publicUrlFor` disuntik supaya fungsi ini tetap murni. */
+export function mapProdukRow(row: ProdukRow, publicUrlFor: (path: string) => string): ProdukItem {
   return {
     id: row.id,
     name: row.name,
@@ -36,7 +36,10 @@ export function mapProdukRow(row: ProdukRow, thumbUrlFor: (path: string) => stri
     allowDecimal: row.allow_decimal,
     price: Number(row.price),
     stockMilli: toMilli(row.stock),
-    thumbUrl: row.thumb_path ? thumbUrlFor(row.thumb_path) : null,
+    thumbPath: row.thumb_path,
+    imagePath: row.image_path,
+    thumbUrl: row.thumb_path ? publicUrlFor(row.thumb_path) : null,
+    imageUrl: row.image_path ? publicUrlFor(row.image_path) : null,
     isActive: row.is_active
   };
 }

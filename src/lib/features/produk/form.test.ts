@@ -22,7 +22,10 @@ function makeItem(overrides: Partial<ProdukItem> = {}): ProdukItem {
     allowDecimal: true,
     price: 13333,
     stockMilli: 0,
+    thumbPath: null,
+    imagePath: null,
     thumbUrl: null,
+    imageUrl: null,
     isActive: true,
     ...overrides
   };

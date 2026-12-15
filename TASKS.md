@@ -138,7 +138,7 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
   - Berkas: `supabase/migrations/*_adjust_stock.sql`.
   - Selesai jika: sesuai kontrak 4.3, stok tidak pernah negatif, tercatat di `stock_movements`.
 
-- [ ] **T-105 — RPC `checkout`** · L · Butuh: T-103
+- [x] **T-105 — RPC `checkout`** · L · Butuh: T-103
   - Berkas: `supabase/migrations/*_checkout.sql`.
   - Selesai jika: sesuai kontrak 4.1 (atomik, penguncian baris berurut `id`, pembulatan, validasi tunai/non tunai, kode error lengkap). **Wajib 2 reviewer.**
 
@@ -184,7 +184,7 @@ Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir
   - Berkas: `src/lib/features/kasir/components/Payment*.svelte`.
   - Selesai jika: pilih tunai/non tunai; tunai menampilkan input uang diterima, kembalian, dan tombol nominal cepat (uang pas, 50.000, 100.000); non tunai menyembunyikan input; tombol Selesai nonaktif bila uang kurang.
 
-- [ ] **T-205 — Integrasi checkout** · M · Butuh: T-204, T-105
+- [x] **T-205 — Integrasi checkout** · M · Butuh: T-204, T-105
   - Berkas: `src/lib/features/kasir/api.ts` (fungsi `checkout`), layar sukses.
   - Selesai jika: memanggil RPC `checkout`; sukses menampilkan nomor, total, kembalian dan mengosongkan keranjang; gagal menampilkan pesan Indonesia sesuai kode error dan **keranjang tetap ada**; tombol dikunci selama proses (cegah klik ganda).
 
@@ -210,7 +210,7 @@ Wilayah: `src/routes/produk/**`, `src/lib/features/produk/**`.
   - Berkas: `src/routes/produk/baru/*`, `src/routes/produk/[id]/*`.
   - Selesai jika: nama, SKU opsional, satuan (pcs/meter, desimal otomatis untuk meter), harga; validasi sisi klien selaras constraint database; pesan error SKU ganda jelas.
 
-- [ ] **T-303 — Gambar barang** · L · Butuh: T-302, T-110
+- [x] **T-303 — Gambar barang** · L · Butuh: T-302, T-110
   - Berkas: `src/lib/features/produk/image.ts`, komponen unggah.
   - Selesai jika: ambil dari kamera/galeri; HP membuat thumbnail ±200 px (≤ 30 KB) dan versi sedang ±800 px (≤ 150 KB) berformat WebP/JPEG; unggah dengan nama berversi `thumb-{epoch}`/`medium-{epoch}`; mengganti gambar menghapus berkas lama; ada pratinjau dan indikator progres.
 
@@ -218,15 +218,15 @@ Wilayah: `src/routes/produk/**`, `src/lib/features/produk/**`.
   - Berkas: `src/lib/features/produk/components/StockDialog.svelte`.
   - Selesai jika: dialog tambah/kurangi dengan alasan (restock, koreksi, rusak/hilang) dan catatan; desimal hanya untuk barang meter; menolak hasil negatif; stok awal saat membuat barang tercatat lewat `adjust_stock`.
 
-- [ ] **T-305 — Riwayat pergerakan stok** · S · Butuh: T-304, T-102
+- [x] **T-305 — Riwayat pergerakan stok** · S · Butuh: T-304, T-102
   - Berkas: `src/routes/produk/[id]/stok/*`.
   - Selesai jika: daftar pergerakan (waktu, perubahan, stok setelah, alasan, siapa) per barang dengan pagination.
 
-- [ ] **T-306 — Arsipkan dan aktifkan barang** · S · Butuh: T-301
+- [x] **T-306 — Arsipkan dan aktifkan barang** · S · Butuh: T-301
   - Berkas: komponen Track C.
   - Selesai jika: tombol arsip dengan konfirmasi; barang arsip tidak muncul di kasir; tidak ada tombol hapus permanen.
 
-- [ ] **T-307 — Impor CSV** · L · Butuh: T-302, T-107
+- [x] **T-307 — Impor CSV** · L · Butuh: T-302, T-107
   - Berkas: `src/routes/produk/impor/*`, `src/lib/features/produk/import.ts` + tes.
   - Selesai jika: unduh template CSV; unggah dan parse (papaparse, menerima koma desimal); validasi seluruh file dengan pratinjau dan daftar error per baris; kirim per batch ≤ 500 baris; menampilkan hasil; file Excel `.xlsx` cukup diekspor ke CSV oleh pengguna (dijelaskan di halaman).
 
@@ -236,11 +236,11 @@ Wilayah: `src/routes/produk/**`, `src/lib/features/produk/**`.
 
 Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workflows/**`, `android/**`, `static/` (ikon/manifest), `docs/RUNBOOK.md`.
 
-- [ ] **T-401 — Halaman laporan harian** · L · Butuh: T-006, T-108 (atau mock)
+- [x] **T-401 — Halaman laporan harian** · L · Butuh: T-006, T-108 (atau mock)
   - Berkas: `src/routes/laporan/+page.svelte`, `src/lib/features/laporan/*`.
   - Selesai jika: pilih tanggal (default hari ini); ringkasan (jumlah transaksi, omzet, tunai, non tunai); daftar seluruh transaksi dengan detail item; rekap per barang; transaksi void tampil bertanda dan tidak dihitung.
 
-- [ ] **T-402 — Ekspor CSV dan bagikan** · M · Butuh: T-401
+- [x] **T-402 — Ekspor CSV dan bagikan** · M · Butuh: T-401
   - Berkas: `src/lib/features/laporan/export-csv.ts` + tes.
   - Selesai jika: kolom dan nama berkas sesuai DATABASE.md bagian 4.5; UTF-8 dengan BOM; sel berawalan `=`, `+`, `-`, `@` diamankan; tombol Bagikan memakai Web Share API (dan plugin Share di APK) agar bisa disimpan ke Google Drive.
 
@@ -248,7 +248,7 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
   - Berkas: `.github/workflows/keepalive.yml`, bagian terkait di `docs/RUNBOOK.md`.
   - Selesai jika: workflow terjadwal harian + `workflow_dispatch`; secrets terisi; run manual hijau dan terlihat aktivitasnya; notifikasi kegagalan aktif.
 
-- [ ] **T-404 — PWA** · M · Butuh: T-006
+- [x] **T-404 — PWA** · M · Butuh: T-006
   - Berkas: `static/manifest.webmanifest`, ikon, konfigurasi `@vite-pwa/sveltekit`.
   - Selesai jika: bisa dipasang ke layar utama; app shell dan thumbnail di-cache; pembaruan versi tidak membuat halaman macet pada versi lama.
 
