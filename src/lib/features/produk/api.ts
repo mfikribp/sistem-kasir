@@ -1,8 +1,10 @@
 import { env } from '$env/dynamic/public';
 import { supabase } from '$lib/supabase/client';
 import { ERROR_MESSAGES, getErrorMessage } from '$shared/utils/errors';
+import { MAX_QTY_MILLI, fromMilli, toMilli } from '$shared/utils/qty';
 import { buildSearchFilter, mapProdukRow } from './search';
 import type {
+  AdjustStockParams,
   ListProdukParams,
   ProductStatus,
   ProdukItem,
@@ -200,4 +202,46 @@ export async function updateProduk(id: string, payload: ProdukPayload): Promise<
   const { data, error } = await supabase.from('products').update(body).eq('id', id).select('id');
   if (error) throw new Error(getErrorMessage(error));
   if (!data || data.length === 0) throw new Error(ERROR_MESSAGES.PRODUCT_NOT_FOUND);
+}
+
+const VALID_STOCK_REASONS = new Set(['restock', 'correction', 'damaged_lost', 'initial_import']);
+
+/** Ubah stok barang lewat RPC `adjust_stock`. Mengembalikan stok terbaru (dalam per-seribu). */
+export async function adjustStock(params: AdjustStockParams): Promise<number> {
+  if (isMockMode()) {
+    const items = await getMockItems();
+    const index = items.findIndex((p) => p.id === params.productId);
+    if (index === -1) throw new Error(ERROR_MESSAGES.PRODUCT_NOT_FOUND);
+
+    if (!Number.isSafeInteger(params.deltaMilli) || params.deltaMilli === 0) {
+      throw new Error(ERROR_MESSAGES.INVALID_QTY);
+    }
+    if (!VALID_STOCK_REASONS.has(params.reason)) {
+      throw new Error(ERROR_MESSAGES.INVALID_REASON);
+    }
+
+    const current = items[index];
+    if (!current) throw new Error(ERROR_MESSAGES.PRODUCT_NOT_FOUND);
+    if (!current.allowDecimal && params.deltaMilli % 1000 !== 0) {
+      throw new Error(ERROR_MESSAGES.QTY_NOT_INTEGER);
+    }
+
+    const nextMilli = current.stockMilli + params.deltaMilli;
+    if (nextMilli < 0) throw new Error(ERROR_MESSAGES.STOCK_NEGATIVE);
+    if (nextMilli > MAX_QTY_MILLI) throw new Error(ERROR_MESSAGES.INVALID_QTY);
+
+    items[index] = { ...current, stockMilli: nextMilli };
+    return nextMilli;
+  }
+
+  if (!UUID_RE.test(params.productId)) throw new Error(ERROR_MESSAGES.PRODUCT_NOT_FOUND);
+
+  const { data, error } = await supabase.rpc('adjust_stock', {
+    p_product_id: params.productId,
+    p_delta: fromMilli(params.deltaMilli),
+    p_reason: params.reason,
+    p_note: params.note
+  });
+  if (error) throw new Error(getErrorMessage(error));
+  return toMilli(data);
 }
