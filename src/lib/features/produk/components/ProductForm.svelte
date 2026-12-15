@@ -11,13 +11,22 @@
     type ProdukFormErrors,
     type ProdukFormField
   } from '../form';
+  import type { ProdukImageAction } from '../image';
   import type { ProductUnit, ProdukFormValues, ProdukPayload } from '../types';
+  import ProductImagePicker from './ProductImagePicker.svelte';
+
+  export type UploadProgressFn = (percent: number, label: string) => void;
 
   interface Props {
     initialValues: ProdukFormValues;
+    initialImageUrl?: string | null;
     unitLockedTo?: ProductUnit;
     submitLabel?: string;
-    onsubmit: (payload: ProdukPayload) => Promise<void>;
+    onsubmit: (
+      payload: ProdukPayload,
+      imageAction: ProdukImageAction,
+      onProgress: UploadProgressFn
+    ) => Promise<void>;
   }
 
   const UNIT_OPTIONS: { value: ProductUnit; label: string }[] = [
@@ -25,12 +34,21 @@
     { value: 'meter', label: 'Meter' }
   ];
 
-  let { initialValues, unitLockedTo, submitLabel = 'Simpan', onsubmit }: Props = $props();
+  let {
+    initialValues,
+    initialImageUrl = null,
+    unitLockedTo,
+    submitLabel = 'Simpan',
+    onsubmit
+  }: Props = $props();
 
   let name = $state(untrack(() => initialValues.name));
   let sku = $state(untrack(() => initialValues.sku));
   let unit = $state<ProductUnit>(untrack(() => initialValues.unit));
   let price = $state(untrack(() => initialValues.price));
+  let imageAction = $state<ProdukImageAction>({ type: 'none' });
+  let uploadProgress = $state<number | null>(null);
+  let uploadLabel = $state('');
 
   let errors = $state<ProdukFormErrors>({});
   let lastInvalidPrice = $state<string | null>(null);
@@ -67,8 +85,13 @@
     errors = {};
     lastInvalidPrice = null;
     submitting = true;
+    uploadProgress = null;
+    uploadLabel = '';
     try {
-      await onsubmit(result.payload);
+      await onsubmit(result.payload, imageAction, (percent, label) => {
+        uploadProgress = percent;
+        uploadLabel = label;
+      });
     } catch (err) {
       const info = mapSaveError(err);
       if (info.field === 'sku') {
@@ -78,6 +101,8 @@
       }
     } finally {
       submitting = false;
+      uploadProgress = null;
+      uploadLabel = '';
     }
   }
 </script>
@@ -137,6 +162,14 @@
     bind:value={price}
     error={priceError}
     placeholder="0"
+  />
+
+  <ProductImagePicker
+    initialUrl={initialImageUrl}
+    disabled={submitting}
+    {uploadProgress}
+    {uploadLabel}
+    onchange={(action) => (imageAction = action)}
   />
 
   {#if saveError}

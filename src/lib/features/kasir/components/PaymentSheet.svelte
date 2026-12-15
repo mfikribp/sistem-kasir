@@ -15,10 +15,20 @@
   interface Props {
     open?: boolean;
     total: number;
+    submitting?: boolean;
+    error?: string;
     onconfirm?: (payload: PaymentConfirmPayload) => void;
+    onclearerror?: () => void;
   }
 
-  let { open = $bindable(false), total, onconfirm }: Props = $props();
+  let {
+    open = $bindable(false),
+    total,
+    submitting = false,
+    error = '',
+    onconfirm,
+    onclearerror
+  }: Props = $props();
 
   let method = $state<PaymentMethod>('cash');
   let receivedText = $state('');
@@ -39,18 +49,27 @@
   );
   const exactCashText = $derived(formatQuickCashInput(total));
 
+  function selectMethod(next: PaymentMethod) {
+    if (submitting) return;
+    method = next;
+    onclearerror?.();
+  }
+
   function selectQuickCash(amount: number) {
+    if (submitting) return;
     receivedText = formatQuickCashInput(amount);
+    onclearerror?.();
   }
 
   function handleConfirm() {
+    if (submitting) return;
     const payload = buildPaymentConfirm(total, method, receivedText);
     if (!payload) return;
     onconfirm?.(payload);
   }
 </script>
 
-<BottomSheet bind:open title="Pembayaran">
+<BottomSheet bind:open title="Pembayaran" dismissible={!submitting}>
   <div class="flex flex-col gap-4">
     <div class="border-line flex items-center justify-between rounded-lg border bg-white px-4 py-3">
       <span class="text-muted text-sm font-medium">Total belanja</span>
@@ -61,22 +80,24 @@
       <button
         type="button"
         aria-pressed={method === 'cash'}
-        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors {method ===
+        disabled={submitting}
+        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors disabled:opacity-50 {method ===
         'cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'cash')}
+        onclick={() => selectMethod('cash')}
       >
         Tunai
       </button>
       <button
         type="button"
         aria-pressed={method === 'non_cash'}
-        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors {method ===
+        disabled={submitting}
+        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors disabled:opacity-50 {method ===
         'non_cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'non_cash')}
+        onclick={() => selectMethod('non_cash')}
       >
         Non tunai
       </button>
@@ -88,7 +109,7 @@
         <div class="grid grid-cols-3 gap-2">
           <button
             type="button"
-            disabled={total <= 0}
+            disabled={total <= 0 || submitting}
             class="min-h-11 rounded-lg border px-2 text-sm font-medium transition-colors disabled:opacity-50 {receivedText !==
               '' && receivedText === exactCashText
               ? 'border-brand bg-brand-soft text-brand'
@@ -101,7 +122,8 @@
             {@const quickText = formatQuickCashInput(amount)}
             <button
               type="button"
-              class="min-h-11 rounded-lg border px-2 text-sm font-medium tabular-nums transition-colors {receivedText ===
+              disabled={submitting}
+              class="min-h-11 rounded-lg border px-2 text-sm font-medium tabular-nums transition-colors disabled:opacity-50 {receivedText ===
               quickText
                 ? 'border-brand bg-brand-soft text-brand'
                 : 'border-line text-ink bg-white'}"
@@ -118,6 +140,7 @@
         mode="rupiah"
         bind:value={receivedText}
         error={amountError}
+        disabled={submitting}
         placeholder="0"
         enterkeyhint="done"
       />
@@ -143,9 +166,20 @@
         {paymentErrorMessage('EMPTY_CART')}
       </p>
     {/if}
+
+    {#if error}
+      <div
+        role="alert"
+        class="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2.5 text-sm font-medium"
+      >
+        {error}
+      </div>
+    {/if}
   </div>
 
   <div class="border-line bg-paper sticky bottom-0 -mx-4 mt-4 border-t px-4 pt-3 pb-1">
-    <Button fullWidth disabled={!summary.canSubmit} onclick={handleConfirm}>Selesai</Button>
+    <Button fullWidth loading={submitting} disabled={!summary.canSubmit} onclick={handleConfirm}>
+      Selesai
+    </Button>
   </div>
 </BottomSheet>

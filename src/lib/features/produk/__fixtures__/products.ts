@@ -52,7 +52,10 @@ export const FIXTURE_PRODUK: ProdukItem[] = [...HAND_SEEDS, ...GENERATED].map(
     allowDecimal: unit === 'meter',
     price,
     stockMilli: toMilli(stock),
+    thumbPath: null,
+    imagePath: null,
     thumbUrl: null,
+    imageUrl: null,
     isActive: active
   })
 );

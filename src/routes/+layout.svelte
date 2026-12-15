@@ -1,12 +1,62 @@
 <script lang="ts">
+  import { browser } from '$app/environment';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { auth, emailToUsername, isLoginPath, signOut } from '$shared/auth';
   import ToastHost from '$shared/ui/ToastHost.svelte';
+  import { onMount } from 'svelte';
   import '../app.css';
 
   let { children } = $props();
+
+  // Daftarkan service worker untuk PWA (bukan di WebView APK Capacitor) dan segarkan saat ada versi baru.
+  onMount(() => {
+    if (!browser) return;
+    let disposed = false;
+
+    void (async () => {
+      try {
+        const { Capacitor } = await import('@capacitor/core');
+        if (Capacitor.isNativePlatform() || disposed) return;
+      } catch {
+        // Bukan lingkungan Capacitor; lanjut daftar service worker.
+      }
+
+      if (!('serviceWorker' in navigator)) return;
+
+      let refreshing = false;
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      const onControllerChange = () => {
+        if (!hadController || refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      };
+      navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
+
+      try {
+        const { registerSW } = await import('virtual:pwa-register');
+        registerSW({
+          immediate: true,
+          onRegisteredSW(_swUrl, registration) {
+            if (!registration) return;
+            window.setInterval(
+              () => {
+                void registration.update();
+              },
+              60 * 60 * 1000
+            );
+          }
+        });
+      } catch {
+        // Mode dev tanpa SW atau browser tidak mendukung.
+      }
+    })();
+
+    return () => {
+      disposed = true;
+    };
+  });
 
   // Ikon: SVG inline sederhana (tanpa pustaka ikon).
   const tabs = [
