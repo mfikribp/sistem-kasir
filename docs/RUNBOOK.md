@@ -78,6 +78,8 @@ Dari komputer admin yang sudah memasang klien PostgreSQL (`pg_dump`). Ambil conn
 
 ```bash
 # DB_URL = connection string database (jangan di-commit, simpan di .env.admin)
+./scripts/backup.sh
+# atau langsung:
 pg_dump "$DB_URL" --schema=public --format=custom --no-owner \
   --file="kasir-$(date +%F).dump"
 ```
@@ -122,8 +124,18 @@ Lakukan bila kunci diduga bocor, ada orang keluar dari tim, atau setiap 6–12 b
 
 ## 6. Merilis versi baru
 
-**Web/PWA:** merge ke `main` (CI hijau) → deploy otomatis oleh hosting → buka di HP, muat ulang, cek versi.
-**APK:** `npm run build` → `npx cap sync android` → build rilis bertanda tangan di Android Studio → uji di 1 HP → bagikan ke staf. Naikkan `versionCode` tiap rilis.
+**Web/PWA:**
+- Hubungkan repositori ke hosting statis (Cloudflare Pages atau Netlify) dengan branch produksi `main`, perintah build `npm run build`, dan direktori output `build`.
+- Isi variabel lingkungan di dashboard hosting: `PUBLIC_SUPABASE_URL` dan `PUBLIC_SUPABASE_ANON_KEY` (jangan pernah mengisi `service_role`).
+- Header keamanan (`static/_headers`) dan Content Security Policy (`svelte.config.js`) otomatis ikut terpasang; setiap merge ke `main` memicu deploy otomatis lewat HTTPS.
+
+**APK (Capacitor Android):**
+- Build debug untuk uji di HP: `npm run build && npx cap sync android`, lalu jalankan dari Android Studio atau `cd android && ./gradlew assembleDebug`.
+- Build rilis bertanda tangan:
+  1. Buat keystore sekali di luar repositori (misalnya `~/kasir-keys/kasir-release.jks` dengan `keytool -genkey -v -keystore ...`) dan cadangkan ke tempat terpisah; **jangan pernah commit `*.jks`/`*.keystore`**.
+  2. Di Android Studio pilih **Build → Generate Signed Bundle / APK**, pilih APK dan arahkan ke keystore tersebut (atau pakai konfigurasi `signingConfig` lokal di luar git), naikkan `versionCode` dan `versionName` di `android/app/build.gradle`.
+  3. Uji APK rilis di 1 HP terlebih dahulu (login, transaksi, kamera, bagikan CSV), lalu bagikan langsung ke 3 staf (jangan publikasikan ke store umum).
+
 **Database:** setelah PR migrasi di-merge, pemilik Track A menjalankan `supabase db push` ke project produksi **setelah** membuat dump. Migrasi yang sudah dijalankan tidak diedit; koreksi dibuat sebagai migrasi baru.
 
 ## 7. Masalah umum

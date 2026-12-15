@@ -11,6 +11,7 @@ const baseRow: ProdukRow = {
   price: 13333,
   stock: 2.5,
   thumb_path: null,
+  image_path: null,
   is_active: true
 };
 

@@ -1,9 +1,16 @@
 <script lang="ts">
-  import { listProducts } from '$lib/features/kasir/api';
+  import { checkout, listProducts } from '$lib/features/kasir/api';
+  import {
+    shouldRefreshProducts,
+    toCheckoutError,
+    type CheckoutReceipt
+  } from '$lib/features/kasir/checkout';
   import CartBar from '$lib/features/kasir/components/CartBar.svelte';
   import CartSheet from '$lib/features/kasir/components/CartSheet.svelte';
+  import CheckoutSuccessSheet from '$lib/features/kasir/components/CheckoutSuccessSheet.svelte';
   import PaymentSheet from '$lib/features/kasir/components/PaymentSheet.svelte';
   import ProductGrid from '$lib/features/kasir/components/ProductGrid.svelte';
+  import type { PaymentConfirmPayload } from '$lib/features/kasir/payment';
   import { cartErrorMessage } from '$lib/features/kasir/stores/cart';
   import { cart } from '$lib/features/kasir/stores/cart.svelte';
   import type { KasirProduct } from '$lib/features/kasir/types';
@@ -29,6 +36,10 @@
   let sentinel = $state<HTMLElement | null>(null);
   let cartOpen = $state(false);
   let paymentOpen = $state(false);
+  let checkoutSubmitting = $state(false);
+  let checkoutError = $state('');
+  let receipt = $state<CheckoutReceipt | null>(null);
+  let successOpen = $state(false);
 
   // Penanda permintaan terbaru: hasil permintaan lama dibuang bila kata kunci sudah berganti.
   let generation = 0;
@@ -92,14 +103,36 @@
   }
 
   async function openPayment() {
+    checkoutError = '';
     cartOpen = false;
     await tick();
     paymentOpen = true;
   }
 
-  function handlePaymentConfirm() {
-    paymentOpen = false;
-    showToast('Pembayaran siap (checkout belum tersedia, tunggu T-205)', 'info');
+  async function handlePaymentConfirm(payload: PaymentConfirmPayload) {
+    if (checkoutSubmitting) return;
+    checkoutSubmitting = true;
+    checkoutError = '';
+    try {
+      const result = await checkout({
+        items: cart.items,
+        paymentMethod: payload.method,
+        amountReceived: payload.amountReceived
+      });
+      cart.clear();
+      paymentOpen = false;
+      receipt = result;
+      successOpen = true;
+      void loadFirst(query);
+    } catch (err) {
+      const mapped = toCheckoutError(err);
+      checkoutError = mapped.message;
+      if (shouldRefreshProducts(mapped)) {
+        void loadFirst(query);
+      }
+    } finally {
+      checkoutSubmitting = false;
+    }
   }
 
   // Jeda ±250 ms: satu permintaan setelah berhenti mengetik, bukan per ketukan.
@@ -158,7 +191,7 @@
   </div>
 </div>
 
-<section aria-label="Daftar barang" aria-busy={loading} class={cart.count > 0 ? 'pb-20' : ''}>
+<section aria-label="Daftar barang" aria-busy={loading} class={cart.count > 0 ? 'pb-24' : ''}>
   {#if loading && items.length === 0}
     <div class="flex justify-center py-16">
       <Spinner size={28} label="Memuat barang" />
@@ -208,4 +241,12 @@
 
 <CartBar count={cart.count} total={cart.total} onopen={() => (cartOpen = true)} />
 <CartSheet bind:open={cartOpen} onpay={openPayment} />
-<PaymentSheet bind:open={paymentOpen} total={cart.total} onconfirm={handlePaymentConfirm} />
+<PaymentSheet
+  bind:open={paymentOpen}
+  total={cart.total}
+  submitting={checkoutSubmitting}
+  error={checkoutError}
+  onclearerror={() => (checkoutError = '')}
+  onconfirm={handlePaymentConfirm}
+/>
+<CheckoutSuccessSheet bind:open={successOpen} {receipt} />

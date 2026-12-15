@@ -18,6 +18,16 @@
   // Teks yang diketik. Ikut berubah bila jumlah di keranjang berubah.
   let text = $derived(formatQty(item.qtyMilli));
 
+  const wholeStep = 1000;
+  const canDecrement = $derived(!item.allowDecimal && item.qtyMilli > wholeStep);
+  const canIncrement = $derived(!item.allowDecimal && item.qtyMilli + wholeStep <= item.stockMilli);
+
+  function stepQty(deltaMilli: number) {
+    const nextMilli = item.qtyMilli + deltaMilli;
+    if (nextMilli <= 0) return;
+    onqty(item.productId, formatQty(nextMilli));
+  }
+
   // Dikomit saat kolom ditinggalkan atau Enter. Sesudahnya tampilkan nilai resmi di keranjang:
   // bila ditolak, otomatis kembali ke jumlah lama (pesan error tampil sebagai toast oleh pemanggil).
   async function commit() {
@@ -40,6 +50,17 @@
   </div>
 
   <div class="flex items-end gap-2">
+    {#if !item.allowDecimal}
+      <button
+        type="button"
+        disabled={!canDecrement}
+        aria-label={`Kurangi ${item.name}`}
+        onclick={() => stepQty(-wholeStep)}
+        class="border-line text-ink hover:bg-brand-soft/40 flex h-12 w-11 shrink-0 items-center justify-center rounded-lg border bg-white text-lg font-semibold disabled:opacity-40"
+      >
+        −
+      </button>
+    {/if}
     <div class="min-w-0 flex-1">
       <InputAngka
         label="Jumlah"
@@ -55,6 +76,17 @@
         }}
       />
     </div>
+    {#if !item.allowDecimal}
+      <button
+        type="button"
+        disabled={!canIncrement}
+        aria-label={`Tambah ${item.name}`}
+        onclick={() => stepQty(wholeStep)}
+        class="border-line text-ink hover:bg-brand-soft/40 flex h-12 w-11 shrink-0 items-center justify-center rounded-lg border bg-white text-lg font-semibold disabled:opacity-40"
+      >
+        +
+      </button>
+    {/if}
     <Button
       variant="secondary"
       aria-label={`Hapus ${item.name}`}

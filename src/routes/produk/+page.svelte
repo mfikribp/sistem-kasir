@@ -156,6 +156,12 @@
       {/each}
     </div>
     <a
+      href={resolve('/produk/impor')}
+      class="border-line text-ink hover:bg-brand-soft/40 inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border bg-white px-3 text-sm font-medium"
+    >
+      Impor CSV
+    </a>
+    <a
       href={resolve('/produk/baru')}
       class="bg-brand text-paper hover:bg-brand/90 inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-4 text-sm font-medium"
     >

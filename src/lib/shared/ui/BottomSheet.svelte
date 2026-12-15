@@ -7,11 +7,12 @@
   interface Props {
     open?: boolean;
     title: string;
+    dismissible?: boolean;
     onclose?: () => void;
     children: Snippet;
   }
 
-  let { open = $bindable(false), title, onclose, children }: Props = $props();
+  let { open = $bindable(false), title, dismissible = true, onclose, children }: Props = $props();
 
   const titleId = createId('sheet-title');
   const FOCUSABLE =
@@ -21,6 +22,7 @@
   let panelEl: HTMLElement | null = null;
 
   function close() {
+    if (!dismissible) return;
     open = false;
     onclose?.();
   }
@@ -102,7 +104,8 @@
         <h2 id={titleId} class="text-lg font-semibold text-ink">{title}</h2>
         <button
           type="button"
-          class="h-11 min-w-11 rounded-lg px-3 text-base font-medium text-brand"
+          disabled={!dismissible}
+          class="text-brand h-11 min-w-11 rounded-lg px-3 text-base font-medium disabled:opacity-50"
           onclick={close}
         >
           Tutup
