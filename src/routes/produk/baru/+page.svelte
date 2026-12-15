@@ -8,9 +8,9 @@
   import { showToast } from '$shared/ui/toast.svelte';
 
   async function handleSubmit(payload: ProdukPayload) {
-    await createProduk(payload);
-    showToast('Barang disimpan', 'success');
-    await goto(resolve('/produk'));
+    const id = await createProduk(payload);
+    showToast('Barang disimpan. Tekan Ubah stok untuk isi stok awal.', 'success');
+    await goto(resolve('/produk/[id]', { id }));
   }
 </script>
 
