@@ -57,3 +57,15 @@ export interface ProdukPayload {
   allow_decimal: boolean;
   price: number;
 }
+
+export type StockDirection = 'add' | 'subtract';
+
+/** Alasan perubahan stok yang diizinkan oleh RPC `adjust_stock` (DATABASE.md bagian 4.3). */
+export type StockAdjustReason = 'restock' | 'correction' | 'damaged_lost' | 'initial_import';
+
+export interface AdjustStockParams {
+  productId: string;
+  deltaMilli: number;
+  reason: StockAdjustReason;
+  note?: string;
+}
