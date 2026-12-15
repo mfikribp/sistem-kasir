@@ -214,7 +214,7 @@ Wilayah: `src/routes/produk/**`, `src/lib/features/produk/**`.
   - Berkas: `src/lib/features/produk/image.ts`, komponen unggah.
   - Selesai jika: ambil dari kamera/galeri; HP membuat thumbnail ±200 px (≤ 30 KB) dan versi sedang ±800 px (≤ 150 KB) berformat WebP/JPEG; unggah dengan nama berversi `thumb-{epoch}`/`medium-{epoch}`; mengganti gambar menghapus berkas lama; ada pratinjau dan indikator progres.
 
-- [ ] **T-304 — Tambah dan kurangi stok** · M · Butuh: T-301, T-104
+- [x] **T-304 — Tambah dan kurangi stok** · M · Butuh: T-301, T-104
   - Berkas: `src/lib/features/produk/components/StockDialog.svelte`.
   - Selesai jika: dialog tambah/kurangi dengan alasan (restock, koreksi, rusak/hilang) dan catatan; desimal hanya untuk barang meter; menolak hasil negatif; stok awal saat membuat barang tercatat lewat `adjust_stock`.
 

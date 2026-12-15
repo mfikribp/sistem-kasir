@@ -4,8 +4,10 @@
   import { page } from '$app/state';
   import { getProduk, updateProduk } from '$lib/features/produk/api';
   import ProductForm from '$lib/features/produk/components/ProductForm.svelte';
+  import StockDialog from '$lib/features/produk/components/StockDialog.svelte';
   import { valuesFromProduk } from '$lib/features/produk/form';
   import type { ProdukItem, ProdukPayload } from '$lib/features/produk/types';
+  import Button from '$shared/ui/Button.svelte';
   import EmptyState from '$shared/ui/EmptyState.svelte';
   import ErrorState from '$shared/ui/ErrorState.svelte';
   import Spinner from '$shared/ui/Spinner.svelte';
@@ -19,6 +21,7 @@
   let item = $state<ProdukItem | null>(null);
   let loading = $state(true);
   let error = $state('');
+  let stockOpen = $state(false);
   let generation = 0;
 
   async function load(id: string) {
@@ -43,6 +46,11 @@
     await updateProduk(item.id, payload);
     showToast('Barang disimpan', 'success');
     await goto(resolve('/produk'));
+  }
+
+  function handleStockUpdated(newStockMilli: number) {
+    if (!item) return;
+    item = { ...item, stockMilli: newStockMilli };
   }
 
   $effect(() => {
@@ -97,10 +105,16 @@
 {:else}
   <div class="px-4 py-4">
     <div
-      class="border-line bg-paper mb-4 flex items-center justify-between rounded-lg border px-3 py-2.5"
+      class="border-line bg-paper mb-4 flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5"
     >
-      <span class="text-muted text-sm">Stok saat ini</span>
-      <span class="text-ink text-sm font-semibold">{formatQty(item.stockMilli)} {item.unit}</span>
+      <div class="min-w-0">
+        <p class="text-muted text-sm">Stok saat ini</p>
+        <p class="text-ink text-base font-semibold tabular-nums">
+          {formatQty(item.stockMilli)}
+          {item.unit}
+        </p>
+      </div>
+      <Button variant="secondary" onclick={() => (stockOpen = true)}>Ubah stok</Button>
     </div>
 
     {#key item.id}
@@ -111,4 +125,6 @@
       />
     {/key}
   </div>
+
+  <StockDialog bind:open={stockOpen} product={item} onupdated={handleStockUpdated} />
 {/if}
