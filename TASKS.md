@@ -206,7 +206,7 @@ Wilayah: `src/routes/produk/**`, `src/lib/features/produk/**`.
   - Berkas: `src/routes/produk/+page.svelte`, `src/lib/features/produk/components/ProductList.svelte`, `api.ts`.
   - Selesai jika: pencarian nama/SKU, filter aktif/arsip, infinite scroll, menampilkan stok dan satuan.
 
-- [ ] **T-302 — Form tambah dan ubah barang** · M · Butuh: T-301, T-007
+- [x] **T-302 — Form tambah dan ubah barang** · M · Butuh: T-301, T-007
   - Berkas: `src/routes/produk/baru/*`, `src/routes/produk/[id]/*`.
   - Selesai jika: nama, SKU opsional, satuan (pcs/meter, desimal otomatis untuk meter), harga; validasi sisi klien selaras constraint database; pesan error SKU ganda jelas.
 
