@@ -29,19 +29,13 @@ if (generated) password = generatePassword();
 const admin = adminClient();
 const email = usernameToEmail(username);
 
-const { data, error } = await admin.auth.admin.createUser({
+const { error } = await admin.auth.admin.createUser({
   email,
   password,
   email_confirm: true,
   user_metadata: { display_name: name }
 });
 if (error) fail(`Gagal membuat akun: ${error.message}`);
-
-// Pastikan profil ada (trigger seharusnya sudah membuatnya).
-const { error: pErr } = await admin
-  .from('profiles')
-  .upsert({ id: data.user.id, display_name: name }, { onConflict: 'id' });
-if (pErr) fail(`Akun dibuat tetapi profil gagal diisi: ${pErr.message}`);
 
 console.log(`Akun dibuat.\n  username : ${username}\n  email    : ${email}\n  nama     : ${name}`);
 if (generated)
