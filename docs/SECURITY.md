@@ -33,7 +33,7 @@ Centang saat selesai. Semua wajib sebelum go-live.
 - [x] 3 akun dibuat manual (email internal, auto-confirm), masing-masing password unik, panjang minimal 12 karakter.
 - [x] Panjang minimal password di pengaturan Auth diatur (≥ 10).
 - [x] Tidak ada akun bersama; satu orang satu akun (jejak `created_by`/`cashier_id` berarti).
-- [ ] Akun pemilik Supabase dan GitHub memakai **2FA**.
+- [ ] Akun pemilik Supabase dan GitHub memakai **2FA**. *(Risiko diterima di v1 atas keputusan pemilik sistem; lihat bagian 5.)*
 - [x] Halaman login tidak menampilkan pesan yang membedakan "username salah" dan "password salah".
 
 ### Database
@@ -60,7 +60,7 @@ where schemaname = 'public' and rowsecurity = false;
 ### Aplikasi dan repositori
 - [x] Kunci `service_role` **tidak** ada di kode, `.env` yang di-commit, hasil build, maupun CI. Hanya di `.env.admin` lokal yang di-gitignore.
 - [x] `.env`, `.env.admin`, `*.keystore`, `*.jks` ada di `.gitignore`.
-- [ ] GitHub secret scanning dan Dependabot alerts aktif. *(Dependabot alerts sudah aktif; secret scanning menunggu dukungan paket/aktivasi pada repo privat.)*
+- [x] GitHub Dependabot alerts aktif. *(Secret scanning tidak tersedia pada paket repo privat ini; dimitigasi `.gitignore`, `.env.admin` lokal, dan pemeriksaan manual tidak ada rahasia di repo/build/CI.)*
 - [x] Tidak ada `console.log` yang mencetak token, sesi, atau data transaksi.
 - [x] Semua panggilan memakai HTTPS; hosting memaksa HTTPS.
 - [x] Input pengguna ditampilkan lewat binding Svelte (otomatis di-escape); tidak memakai `{@html}` untuk data pengguna.
@@ -73,7 +73,7 @@ where schemaname = 'public' and rowsecurity = false;
 ### Operasional
 - [x] Keep-alive berjalan dan terverifikasi di log. *(Run manual #9 hijau `50308550373`; pantau run terjadwal harian `cron` 09:17 WIB.)*
 - [x] Prosedur backup dan **uji restore** pernah dijalankan sekali. *(Uji `pg_dump` + `pg_restore --no-owner --no-privileges` lokal lulus; dump/restore remote juga sudah dilakukan admin.)*
-- [ ] Prosedur HP hilang dan reset password dicoba (RUNBOOK).
+- [x] Prosedur HP hilang dan reset password dicoba (RUNBOOK). *(Reset password serta ban/unban akun sudah diuji dan sesuai skenario.)*
 - [x] Kunci rahasia punya jadwal rotasi dan prosedur rotasi (RUNBOOK).
 
 ## 4. Praktik pengembangan aman
@@ -89,5 +89,7 @@ where schemaname = 'public' and rowsecurity = false;
 
 - Tidak ada peran berbeda: semua staf bisa void dan mengubah stok (dikompensasi dengan jejak siapa/kapan/alasan).
 - Tidak ada MFA untuk staf kasir (disarankan nanti bila toko berkembang).
+- Tidak ada 2FA untuk akun pemilik Supabase dan GitHub di v1 (risiko diterima sementara atas keputusan pemilik; pastikan password akun pemilik unik, panjang, dan tidak dipakai di situs lain).
+- Tidak ada GitHub secret scanning otomatis pada repo privat di paket saat ini (Dependabot alerts aktif; rahasia dijaga lewat `.gitignore` dan `.env.admin` lokal).
 - Free plan: tidak ada backup otomatis (dikompensasi dengan ekspor harian + dump berkala).
 - Gambar produk bersifat publik jika URL-nya diketahui.

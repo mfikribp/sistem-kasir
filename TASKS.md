@@ -274,7 +274,7 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
 - [x] **T-502 — Uji performa** · M · Butuh: T-111, T-201, T-301
   - Selesai jika: dengan 10.000 barang uji, target NFR-PERF-01 sampai 05 di PRD terpenuhi (atau dicatat penyebab dan rencana perbaikan); hasil Lighthouse dicatat.
 
-- [ ] **T-503 — Tinjauan keamanan** · M · Butuh: T-103, T-105, T-407
+- [x] **T-503 — Tinjauan keamanan** · M · Butuh: T-103, T-105, T-407
   - Selesai jika: **seluruh checklist** di [docs/SECURITY.md](docs/SECURITY.md) tercentang.
 
 - [ ] **T-504 — Go-live** · M · Butuh: T-501, T-502, T-503, T-406

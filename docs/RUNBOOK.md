@@ -108,7 +108,7 @@ Memakai skrip admin lokal (membutuhkan `.env.admin` berisi `SUPABASE_URL` dan `S
 |---|---|
 | Buat akun baru | `node scripts/create-user.mjs --username kasir1 --name "Andi"` (membuat email internal, auto-confirm, dan profil) |
 | Reset password | `node scripts/reset-password.mjs --username kasir1` |
-| Nonaktifkan akun | Lewat dashboard Supabase (Authentication → Users) atau Admin API (`updateUserById` dengan ban) |
+| Nonaktifkan akun | `node scripts/ban-user.mjs --username kasir1` (atau tambah `--unban` untuk mengaktifkan kembali) |
 | Hapus akun | Hindari bila akun sudah punya transaksi; nonaktifkan saja (data riwayat memerlukan profil) |
 
 ### HP hilang atau dicuri
