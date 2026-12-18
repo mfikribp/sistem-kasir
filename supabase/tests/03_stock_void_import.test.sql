@@ -90,7 +90,10 @@ create temp table imp2 as
       {"sku":"I2","name":"Kain","unit":"meter","price":9000,"stock":2.5},
       {"name":"Tanpa SKU","unit":"pcs","price":500}]') as j;
 select is((select (j->>'inserted')::int from imp2), 3, '12c. batch valid tersimpan');
-select is((select count(*) from public.stock_movements where reason = 'initial_import'), 2::bigint,
+select is((select count(*) from public.stock_movements m
+              join public.products p on p.id = m.product_id
+             where m.reason = 'initial_import'
+               and (p.sku in ('I1', 'I2') or p.name = 'Tanpa SKU')), 2::bigint,
   '12d. stok awal tercatat initial_import (hanya yang stoknya > 0)');
 
 select * from finish();
