@@ -5,7 +5,7 @@
 
 ## Cara memakai berkas ini
 
-- `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai.
+- `[ ]` belum dikerjakan · `[~]` sedang dikerjakan · `[x]` selesai · `[N/A]` dikeluarkan dari v1.
 - Saat mengambil tugas, tulis `(@namaGitHub)` di sebelah judulnya dan ubah `[ ]` menjadi `[~]`. **Ubah hanya baris tugas Anda.**
 - Satu tugas = satu branch (`feat/T-xxx-singkat`) = satu PR. Centang tugas di PR yang sama.
 - **Butuh** = tugas yang harus selesai (atau punya kontraknya) dulu. **Ukuran** = perkiraan kasar: **S** < ½ hari · **M** ½–1 hari · **L** 1–2 hari.
@@ -23,7 +23,7 @@ Alasannya: kode sistem ini kecil (puluhan berkas). Dengan lebih dari 4 orang, wa
 |---|---|
 | **1 orang** | Urutan: Fase 0 → Track A gelombang 1 → B dan C → Track A gelombang 2 → D → Fase 5 |
 | **2 orang** | **P1:** Track A + Track C (database, barang, stok). **P2:** Fase 0 + Track B + Track D |
-| **3 orang (disarankan)** | **P1:** Track A + T-403 + T-406 (database, keep-alive, backup). **P2:** Fase 0 + Track B (Integrator + Kasir). **P3:** Track C + sisa Track D (Produk & Stok, Laporan, PWA, APK, deploy) |
+| **3 orang (disarankan)** | **P1:** Track A + T-403 + T-406 (database, keep-alive, backup). **P2:** Fase 0 + Track B (Integrator + Kasir). **P3:** Track C + sisa Track D (Produk & Stok, Laporan, PWA, deploy) |
 | **4 orang (maksimal)** | **P1:** Track A. **P2:** Fase 0 + Track B. **P3:** Track C. **P4:** Track D |
 | **> 4 orang** | Tidak disarankan untuk menulis kode. Jadikan penguji (T-501), penyiap data barang untuk impor (T-504), atau penulis panduan pengguna |
 
@@ -232,9 +232,9 @@ Wilayah: `src/routes/produk/**`, `src/lib/features/produk/**`.
 
 ---
 
-## Track D — Laporan, Infrastruktur, dan Mobile
+## Track D — Laporan, Infrastruktur, dan PWA
 
-Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workflows/**`, `android/**`, `static/` (ikon/manifest), `docs/RUNBOOK.md`.
+Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workflows/**`, `static/` (ikon/manifest), `docs/RUNBOOK.md`.
 
 - [x] **T-401 — Halaman laporan harian** · L · Butuh: T-006, T-108 (atau mock)
   - Berkas: `src/routes/laporan/+page.svelte`, `src/lib/features/laporan/*`.
@@ -242,9 +242,9 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
 
 - [x] **T-402 — Ekspor CSV dan bagikan** · M · Butuh: T-401
   - Berkas: `src/lib/features/laporan/export-csv.ts` + tes.
-  - Selesai jika: kolom dan nama berkas sesuai DATABASE.md bagian 4.5; UTF-8 dengan BOM; sel berawalan `=`, `+`, `-`, `@` diamankan; tombol Bagikan memakai Web Share API (dan plugin Share di APK) agar bisa disimpan ke Google Drive.
+  - Selesai jika: kolom dan nama berkas sesuai DATABASE.md bagian 4.5; UTF-8 dengan BOM; sel berawalan `=`, `+`, `-`, `@` diamankan; tombol Bagikan memakai Web Share API agar bisa disimpan ke Google Drive.
 
-- [ ] **T-403 — Keep-alive harian** · S · Butuh: T-109
+- [x] **T-403 — Keep-alive harian** · S · Butuh: T-109
   - Berkas: `.github/workflows/keepalive.yml`, bagian terkait di `docs/RUNBOOK.md`.
   - Selesai jika: workflow terjadwal harian + `workflow_dispatch`; secrets terisi; run manual hijau dan terlihat aktivitasnya; notifikasi kegagalan aktif.
 
@@ -252,11 +252,10 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
   - Berkas: `static/manifest.webmanifest`, ikon, konfigurasi `@vite-pwa/sveltekit`.
   - Selesai jika: bisa dipasang ke layar utama; app shell dan thumbnail di-cache; pembaruan versi tidak membuat halaman macet pada versi lama.
 
-- [ ] **T-405 — Capacitor Android** · L · Butuh: T-404
-  - Berkas: `capacitor.config.ts`, `android/**`, bagian di RUNBOOK.
-  - Selesai jika: APK debug berjalan di HP; ikon dan splash terpasang; hanya HTTPS; build rilis bertanda tangan terdokumentasi (keystore **tidak** di repositori); plugin Share berfungsi.
+- [N/A] **T-405 — APK Android native** · Dikeluarkan dari v1
+  - Keputusan produk: v1 didistribusikan sebagai PWA melalui Chrome; scaffold Capacitor yang tersisa tidak dirilis atau didukung.
 
-- [ ] **T-406 — Prosedur backup** · S · Butuh: T-101
+- [x] **T-406 — Prosedur backup** · S · Butuh: T-101
   - Berkas: `scripts/backup.sh`, `docs/RUNBOOK.md` bagian 3.
   - Selesai jika: skrip dump database bekerja dari komputer admin; uji restore pertama berhasil dan dicatat.
 
@@ -279,7 +278,7 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
   - Selesai jika: **seluruh checklist** di [docs/SECURITY.md](docs/SECURITY.md) tercentang.
 
 - [ ] **T-504 — Go-live** · M · Butuh: T-501, T-502, T-503, T-406
-  - Selesai jika: barang nyata diimpor (stok awal sesuai hitung fisik); 3 staf punya akun dan APK; satu sesi pelatihan singkat dilakukan; dump database pertama dibuat; admin memegang RUNBOOK.
+  - Selesai jika: barang nyata diimpor (stok awal sesuai hitung fisik); 3 staf punya akun dan PWA terpasang di layar utama Chrome; satu sesi pelatihan singkat dilakukan; dump database pertama dibuat; admin memegang RUNBOOK.
 
 ---
 
@@ -291,5 +290,5 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
 | A — Database | 14 | Paling berisiko; tinjauan berlapis |
 | B — Kasir | 7 | Jalur utama pengguna |
 | C — Produk & Stok | 7 | Termasuk gambar dan impor |
-| D — Laporan, Infra, Mobile | 7 | Banyak yang bisa paralel |
+| D — Laporan, Infra, PWA | 6 aktif + 1 N/A | Banyak yang bisa paralel |
 | Fase 5 | 4 | Seluruh tim |

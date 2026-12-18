@@ -37,7 +37,7 @@ Nama branch: `feat/T-xxx-singkat`, `fix/T-xxx-singkat`, `chore/singkat`, `docs/s
 | `supabase/**`, `docs/DATABASE.md` | **Track A** | Satu-satunya pembuat migrasi |
 | `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir/**` | **Track B** | |
 | `src/routes/produk/**`, `src/lib/features/produk/**` | **Track C** | |
-| `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workflows/**`, `android/**`, `docs/RUNBOOK.md` | **Track D** | |
+| `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workflows/**`, `docs/RUNBOOK.md` | **Track D** | |
 | `src/lib/shared/**`, `src/routes/+layout*`, `src/routes/login/**`, `src/lib/supabase/client.ts` | **Integrator** | Perubahan lewat PR kecil dan diumumkan di chat tim |
 | `package.json`, `package-lock.json` | Siapa pun | Lihat bagian 4 |
 | `*.md` di root | Pemilik proyek | Perubahan lewat PR |
