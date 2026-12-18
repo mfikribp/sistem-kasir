@@ -128,7 +128,7 @@ Wilayah: `supabase/**`, `docs/DATABASE.md`, `src/lib/supabase/database.types.ts`
   - Berkas: `src/lib/supabase/database.types.ts`, skrip `npm run db:types`.
   - Selesai jika: tipe dihasilkan otomatis dan di-commit; tim diberi tahu untuk `rebase`.
 
-- [ ] **T-114 — Akun dan skrip admin** · M · Butuh: T-101
+- [x] **T-114 — Akun dan skrip admin** · M · Butuh: T-101
   - Berkas: `scripts/create-user.mjs`, `scripts/reset-password.mjs`, `.env.admin.example`.
   - Selesai jika: pendaftaran publik dimatikan di dashboard; 3 akun dibuat (email internal, auto-confirm, `display_name` terisi) lewat skrip atau dashboard; skrip memakai `service_role` hanya dari `.env.admin` lokal; reset password teruji.
 
