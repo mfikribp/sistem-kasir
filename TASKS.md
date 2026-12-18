@@ -260,7 +260,7 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
   - Berkas: `scripts/backup.sh`, `docs/RUNBOOK.md` bagian 3.
   - Selesai jika: skrip dump database bekerja dari komputer admin; uji restore pertama berhasil dan dicatat.
 
-- [ ] **T-407 — Deploy hosting statis** · M · Butuh: T-002
+- [x] **T-407 — Deploy hosting statis** · M · Butuh: T-002
   - Berkas: konfigurasi hosting, variabel lingkungan, header keamanan.
   - Selesai jika: PWA online lewat HTTPS dengan `PUBLIC_SUPABASE_URL` dan kunci anon; Content Security Policy terpasang dan aplikasi tetap berfungsi; deploy otomatis dari `main`.
 
