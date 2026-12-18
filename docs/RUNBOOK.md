@@ -92,7 +92,11 @@ Dump di atas hanya schema `public`. Akun di Supabase Auth dibuat ulang lewat `sc
 
 ### 3.3 Uji restore (bulanan)
 1. Buat database kosong (project Supabase uji atau PostgreSQL lokal).
-2. Jalankan migrasi dari `supabase/migrations`, lalu `pg_restore` dump ke database tersebut.
+2. Jika database masih benar-benar kosong (tanpa skema `public`), siapkan ekstensi `pg_trgm` dan skema `auth`, lalu restore skema sekaligus data dengan:
+   ```bash
+   pg_restore --dbname="$TEST_DB_URL" --schema=public --no-owner --no-privileges --exit-on-error kasir-YYYY-MM-DD-HHMMSS.dump
+   ```
+   (Flag `--no-privileges` wajib agar tidak gagal pada `ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin`.) Jika migrasi dari `supabase/migrations` sudah dijalankan lebih dulu, restore datanya saja dengan `--data-only --no-owner --no-privileges --disable-triggers`.
 3. Bandingkan: jumlah barang, jumlah transaksi, dan total omzet satu hari acak dengan laporan CSV di Drive.
 4. Catat hasil uji di catatan admin. **Backup yang belum pernah diuji dianggap belum ada.**
 

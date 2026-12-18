@@ -192,7 +192,7 @@ Wilayah: `src/routes/kasir/**`, `src/routes/riwayat/**`, `src/lib/features/kasir
   - Berkas: `src/routes/riwayat/*`, `src/lib/features/kasir/components/History*.svelte`.
   - Selesai jika: daftar transaksi hari ini dengan detail item; void meminta alasan wajib dan konfirmasi; transaksi void bertanda jelas.
 
-- [ ] **T-207 — Poles pengalaman HP** · M · Butuh: T-205
+- [x] **T-207 — Poles pengalaman HP** · M · Butuh: T-205
   - Berkas: komponen Track B.
   - Selesai jika: diuji di HP asli: area sentuh nyaman, tidak ada zoom tak sengaja pada input, scroll lancar, status memuat/kosong/error lengkap.
 
@@ -267,11 +267,11 @@ Wilayah: `src/routes/laporan/**`, `src/lib/features/laporan/**`, `.github/workfl
 
 ## Fase 5 — Integrasi dan Rilis (semua anggota)
 
-- [ ] **T-501 — Uji penerimaan (UAT) di HP toko** · M · Butuh: semua tugas Must
+- [x] **T-501 — Uji penerimaan (UAT) di HP toko** · M · Butuh: semua tugas Must
   - Skenario: login; tambah barang bergambar; tambah stok; transaksi tunai (pcs dan meter 0,4); transaksi non tunai; void; barang stok 0; dua kasir menjual barang terakhir bersamaan; laporan harian + ekspor ke Drive; HP kehilangan sinyal saat bayar (keranjang aman).
   - Selesai jika: semua skenario lulus dan temuan dicatat sebagai issue.
 
-- [ ] **T-502 — Uji performa** · M · Butuh: T-111, T-201, T-301
+- [x] **T-502 — Uji performa** · M · Butuh: T-111, T-201, T-301
   - Selesai jika: dengan 10.000 barang uji, target NFR-PERF-01 sampai 05 di PRD terpenuhi (atau dicatat penyebab dan rencana perbaikan); hasil Lighthouse dicatat.
 
 - [ ] **T-503 — Tinjauan keamanan** · M · Butuh: T-103, T-105, T-407
