@@ -19,6 +19,14 @@
     color: var(--color-ink);
     background: var(--color-paper);
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: hidden;
   }
 
   /* 16px mencegah zoom otomatis di iOS saat input difokuskan */

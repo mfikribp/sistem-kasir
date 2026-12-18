@@ -13,7 +13,7 @@
 
 ```mermaid
 flowchart LR
-    HP["HP kasir<br/>PWA atau APK Capacitor"] -->|HTTPS| API["Supabase API"]
+    HP["HP kasir<br/>PWA di Chrome"] -->|HTTPS| API["Supabase API"]
     API --> AUTH["Supabase Auth"]
     API --> DB[("Postgres<br/>tabel, RLS, fungsi RPC")]
     API --> ST["Storage<br/>gambar barang"]
@@ -34,7 +34,6 @@ Tidak ada backend buatan sendiri. "Backend" adalah Postgres: tabel, aturan akses
 | Data klien | `@supabase/supabase-js` + TanStack Query (Svelte) | Cache, "tampilkan data lama dulu lalu perbarui", dedup permintaan |
 | Backend | Supabase: Postgres, Auth, Storage | Dipilih pengguna |
 | PWA | `@vite-pwa/sveltekit` (service worker, manifest) | Bisa dipasang di layar utama, cache app shell dan thumbnail |
-| APK | Capacitor (Android) | Pembungkus WebView, memuat aset lokal sehingga cepat dibuka |
 | Kompres gambar | `browser-image-compression` (atau canvas manual) | Resize Storage Supabase hanya di paket Pro ke atas |
 | CSV | `papaparse` | Parsing CSV impor di sisi klien |
 | Tes | Vitest (unit), Playwright (e2e ringan), pgTAP via `supabase test db` (database) | Lihat bagian 11 |
@@ -42,6 +41,8 @@ Tidak ada backend buatan sendiri. "Backend" adalah Postgres: tabel, aturan akses
 | Hosting statis | Cloudflare Pages / Netlify / Vercel (pilih saat T-407) | Gratis, HTTPS otomatis |
 
 Versi paket dipasang saat setup (T-002) dan dikunci lewat `package-lock.json`; gunakan `npm ci` di CI.
+
+V1 hanya mendukung PWA. Scaffold Capacitor (`android/` dan `capacitor.config.ts`) dipertahankan sebagai kode lama, tetapi tidak dibangun, diuji, atau dirilis sebagai APK v1.
 
 ## 4. Struktur repositori
 
@@ -72,7 +73,7 @@ kasir-toko/
 │  ├─ migrations/                  # Berkas SQL bertimestamp, tidak diedit setelah merge
 │  ├─ tests/                       # Tes pgTAP
 │  └─ seed.sql                     # Data contoh untuk pengembangan
-├─ android/                        # Dibuat Capacitor (Track D)
+├─ android/                        # Scaffold Capacitor lama, di luar v1
 ├─ scripts/                        # Skrip admin lokal (reset password, backup)
 ├─ docs/                           # DATABASE.md, SECURITY.md, RUNBOOK.md
 ├─ .github/
@@ -199,9 +200,8 @@ Disarankan memisahkan project **dev** dan **prod** di Supabase. Periksa batas ju
 ## 13. Deployment
 
 1. **Web/PWA:** `npm run build` menghasilkan folder statis, dideploy ke hosting statis.
-2. **APK:** `npx cap sync android`, build di Android Studio (debug untuk uji, release bertanda tangan untuk dipakai).
-3. **Database:** migrasi dijalankan manual oleh pemilik Track A dengan `supabase db push` setelah PR migrasi di-merge.
-4. **Keep-alive:** workflow GitHub Actions terjadwal harian.
+2. **Database:** migrasi dijalankan manual oleh pemilik Track A dengan `supabase db push` setelah PR migrasi di-merge.
+3. **Keep-alive:** workflow GitHub Actions terjadwal harian.
 
 ## 14. Catatan keputusan arsitektur (ADR singkat)
 
@@ -223,7 +223,7 @@ Disarankan memisahkan project **dev** dan **prod** di Supabase. Periksa batas ju
 | `supabase/**`, `docs/DATABASE.md` | A — Database & Backend | Satu-satunya yang membuat migrasi |
 | `src/routes/kasir`, `riwayat`, `lib/features/kasir` | B — Kasir | |
 | `src/routes/produk`, `lib/features/produk` | C — Produk & Stok | |
-| `src/routes/laporan`, `lib/features/laporan`, `.github/workflows`, `android/`, PWA, `docs/RUNBOOK.md` | D — Laporan, Infra, Mobile | |
+| `src/routes/laporan`, `lib/features/laporan`, `.github/workflows`, PWA, `docs/RUNBOOK.md` | D — Laporan, Infra, PWA | |
 | `src/lib/shared/**`, `src/routes/+layout*`, `src/routes/login` | Integrator | Biasanya dipegang Track B |
 
 Pembagian dan aturan kolaborasi selengkapnya ada di [TASKS.md](TASKS.md) dan [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -67,11 +67,8 @@ where schemaname = 'public' and rowsecurity = false;
 - [ ] Impor CSV memvalidasi tipe dan panjang setiap kolom; tidak mengeksekusi isi sel (waspadai sel berawalan `=`, `+`, `-`, `@` saat **mengekspor** CSV: awali dengan tanda kutip tunggal agar tidak dijalankan sebagai rumus di Excel).
 - [ ] Content Security Policy dipasang pada hosting web (batasi sumber skrip dan koneksi ke domain sendiri dan domain Supabase).
 
-### Aplikasi Android (Capacitor)
-- [ ] Hanya memuat aset lokal dan koneksi HTTPS; tidak mengizinkan cleartext (HTTP).
-- [ ] Keystore rilis disimpan aman di luar repositori dan dicadangkan terpisah.
-- [ ] Tidak ada URL navigasi eksternal yang diizinkan selain yang diperlukan.
-- [ ] APK hanya dibagikan ke 3 staf (bukan dipublikasikan umum).
+### Distribusi PWA
+- [ ] Staf memasang PWA dari domain HTTPS resmi melalui Chrome; APK sideload bukan jalur distribusi v1.
 
 ### Operasional
 - [ ] Keep-alive berjalan dan terverifikasi di log.

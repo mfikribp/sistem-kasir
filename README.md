@@ -13,13 +13,15 @@ Aplikasi kasir (point of sale) untuk toko, dipakai 3 orang lewat HP. Mengelola b
 - Transaksi atomik: stok tidak pernah negatif; transaksi bisa dibatalkan (void) dengan alasan
 - Laporan harian seluruh transaksi + ekspor CSV (untuk disimpan ke Google Drive)
 - Impor barang dari CSV
-- Bisa dipasang sebagai PWA dan dibuat menjadi APK
+- Bisa dipasang sebagai PWA dari Chrome di HP
 
 Tidak termasuk di v1: cetak struk, barcode, diskon, offline, banyak cabang (lihat [PRD.md](PRD.md)).
 
 ## Teknologi
 
-Svelte 5 + SvelteKit (mode SPA) + Vite · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage) · Capacitor (Android) · GitHub Actions.
+Svelte 5 + SvelteKit (mode SPA) + Vite · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage) · GitHub Actions.
+
+V1 didistribusikan sebagai PWA; APK Android native tidak termasuk. Scaffold Capacitor yang masih ada di repo adalah kode lama di luar dukungan v1.
 
 ## Dokumen
 
@@ -35,7 +37,7 @@ Svelte 5 + SvelteKit (mode SPA) + Vite · TypeScript · Tailwind CSS · Supabase
 
 ## Mulai (untuk developer)
 
-Prasyarat: Node.js LTS, Git, akun Supabase, dan (opsional) Supabase CLI + Docker untuk database lokal. Android Studio hanya diperlukan untuk membuat APK.
+Prasyarat: Node.js LTS, Git, akun Supabase, dan (opsional) Supabase CLI + Docker untuk database lokal. Android Studio tidak diperlukan untuk v1.
 
 ```bash
 git clone <url-repositori>

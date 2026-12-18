@@ -78,10 +78,11 @@ Dari komputer admin yang sudah memasang klien PostgreSQL (`pg_dump`). Ambil conn
 
 ```bash
 # DB_URL = connection string database (jangan di-commit, simpan di .env.admin)
+# Format: DB_URL='postgresql://postgres.PROJECT:KATA_SANDI@HOST:5432/postgres'
 ./scripts/backup.sh
 # atau langsung:
 pg_dump "$DB_URL" --schema=public --format=custom --no-owner \
-  --file="kasir-$(date +%F).dump"
+  --file="kasir-$(date '+%F-%H%M%S').dump"
 ```
 
 Simpan hasilnya di tempat aman di luar repositori (Drive pribadi atau disk eksternal), minimal 4 minggu terakhir.
@@ -116,9 +117,9 @@ Memakai skrip admin lokal (membutuhkan `.env.admin` berisi `SUPABASE_URL` dan `S
 
 Lakukan bila kunci diduga bocor, ada orang keluar dari tim, atau setiap 6–12 bulan.
 
-1. Buat kunci baru di dashboard Supabase (Settings → API). Mengganti rahasia JWT atau kunci anon dapat membuat semua sesi berakhir dan **membuat APK lama tidak berfungsi** karena kunci tertanam di aplikasi.
+1. Buat kunci baru di dashboard Supabase (Settings → API). Mengganti rahasia JWT atau kunci anon dapat membuat semua sesi berakhir; PWA memakai nilai baru setelah deploy selesai.
 2. Perbarui nilai di: variabel lingkungan hosting, GitHub Secrets (`SUPABASE_URL`, `SUPABASE_ANON_KEY`), dan `.env`/`.env.admin` lokal.
-3. Build ulang web dan APK, bagikan APK baru ke 3 staf.
+3. Build dan deploy ulang web/PWA, lalu pastikan ketiga HP memuat versi baru dari domain HTTPS resmi.
 4. Ganti password database dan token akses CLI bila ikut bocor.
 5. Jalankan keep-alive manual dan uji login serta satu transaksi.
 
@@ -128,13 +129,7 @@ Lakukan bila kunci diduga bocor, ada orang keluar dari tim, atau setiap 6–12 b
 - Hubungkan repositori ke hosting statis (Cloudflare Pages atau Netlify) dengan branch produksi `main`, perintah build `npm run build`, dan direktori output `build`.
 - Isi variabel lingkungan di dashboard hosting: `PUBLIC_SUPABASE_URL` dan `PUBLIC_SUPABASE_ANON_KEY` (jangan pernah mengisi `service_role`).
 - Header keamanan (`static/_headers`) dan Content Security Policy (`svelte.config.js`) otomatis ikut terpasang; setiap merge ke `main` memicu deploy otomatis lewat HTTPS.
-
-**APK (Capacitor Android):**
-- Build debug untuk uji di HP: `npm run build && npx cap sync android`, lalu jalankan dari Android Studio atau `cd android && ./gradlew assembleDebug`.
-- Build rilis bertanda tangan:
-  1. Buat keystore sekali di luar repositori (misalnya `~/kasir-keys/kasir-release.jks` dengan `keytool -genkey -v -keystore ...`) dan cadangkan ke tempat terpisah; **jangan pernah commit `*.jks`/`*.keystore`**.
-  2. Di Android Studio pilih **Build → Generate Signed Bundle / APK**, pilih APK dan arahkan ke keystore tersebut (atau pakai konfigurasi `signingConfig` lokal di luar git), naikkan `versionCode` dan `versionName` di `android/app/build.gradle`.
-  3. Uji APK rilis di 1 HP terlebih dahulu (login, transaksi, kamera, bagikan CSV), lalu bagikan langsung ke 3 staf (jangan publikasikan ke store umum).
+- Untuk memasang di Android, buka domain produksi HTTPS melalui Chrome lalu pilih **Install app** atau **Add to Home screen**. PWA adalah satu-satunya jalur distribusi v1; APK dan keystore tidak diperlukan.
 
 **Database:** setelah PR migrasi di-merge, pemilik Track A menjalankan `supabase db push` ke project produksi **setelah** membuat dump. Migrasi yang sudah dijalankan tidak diedit; koreksi dibuat sebagai migrasi baru.
 
@@ -148,12 +143,11 @@ Lakukan bila kunci diduga bocor, ada orang keluar dari tim, atau setiap 6–12 b
 | Salah input transaksi | Barang atau jumlah keliru | Void transaksi dengan alasan, lalu buat transaksi baru |
 | Laporan harian tanggalnya bergeser | Zona waktu | Pastikan fungsi memakai `Asia/Jakarta`; periksa tes #13 di DATABASE.md |
 | Workflow keep-alive gagal | Secret salah atau fungsi belum dibuat | Periksa secrets, jalankan manual, lihat log |
-| APK tidak bisa login setelah rotasi kunci | APK lama membawa kunci lama | Pasang APK baru |
+| PWA belum memuat konfigurasi setelah rotasi kunci | Deploy belum selesai atau PWA masih memakai versi lama | Pastikan deploy sukses, lalu tutup dan buka kembali PWA atau muat ulang dari Chrome |
 
 ## 8. Kontak dan catatan admin (isi sendiri)
 
 - Pemilik sistem / admin teknis: `…`
 - Lokasi dump database: `…`
-- Lokasi keystore APK dan cadangannya: `…`
 - Daftar username staf: `…`
 - Tanggal uji restore terakhir: `…`

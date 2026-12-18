@@ -21,10 +21,19 @@ fi
 BACKUP_DIR="${1:-../kasir-backups}"
 mkdir -p "$BACKUP_DIR"
 
-STAMP="$(date +%F)"
+STAMP="$(date '+%F-%H%M%S')"
 OUT_FILE="$BACKUP_DIR/kasir-${STAMP}.dump"
 
+cleanup_partial() {
+  if [ -f "$OUT_FILE" ] && [ ! -s "$OUT_FILE" ]; then
+    rm -f "$OUT_FILE"
+  fi
+}
+trap cleanup_partial EXIT
+
 pg_dump "$DB_URL" --schema=public --format=custom --no-owner --file="$OUT_FILE"
+
+trap - EXIT
 
 echo "Backup selesai: $OUT_FILE"
 echo "Simpan di tempat aman di luar repositori (minimal 4 minggu terakhir)."

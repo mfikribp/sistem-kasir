@@ -7,7 +7,7 @@
 |---|---|
 | Versi dokumen | 1.0 (draf awal) |
 | Status | Disetujui untuk mulai pengerjaan |
-| Platform | Web/PWA di HP, dibungkus menjadi APK (Capacitor) |
+| Platform | Web/PWA di HP, dipasang dari Chrome ke layar utama |
 | Database | Supabase (paket Free) |
 | Pengguna | 3 orang (pemilik/pegawai toko) |
 
@@ -34,6 +34,7 @@ Aplikasi kasir untuk toko sungguhan yang dipakai lewat HP. Fungsi inti: mengelol
 - Mode offline
 - Banyak cabang atau banyak toko
 - Peran/hak akses berbeda (semua akun setara)
+- APK Android native dan distribusi melalui Capacitor (v1 menggunakan PWA saja)
 
 ## 3. Pengguna
 
@@ -131,7 +132,7 @@ Prioritas: **M** = Must (wajib v1) · **S** = Should · **C** = Could
 | ID | Kebutuhan | Prio |
 |---|---|---|
 | FR-SYS-01 | Keep-alive harian agar project Supabase Free tidak dijeda karena tidak aktif. | M |
-| FR-SYS-02 | Dapat dipasang di layar utama (PWA) dan dibuat APK (Capacitor). | S |
+| FR-SYS-02 | Dapat dipasang di layar utama sebagai PWA melalui Chrome di Android. | S |
 
 ## 6. Aturan bisnis
 
