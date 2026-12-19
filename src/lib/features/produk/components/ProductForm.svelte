@@ -7,6 +7,7 @@
     MAX_NAME_LENGTH,
     MSG_UNIT_LOCKED,
     mapSaveError,
+    validateInitialStock,
     validateProduk,
     type ProdukFormErrors,
     type ProdukFormField
@@ -21,11 +22,13 @@
     initialValues: ProdukFormValues;
     initialImageUrl?: string | null;
     unitLockedTo?: ProductUnit;
+    showInitialStock?: boolean;
     submitLabel?: string;
     onsubmit: (
       payload: ProdukPayload,
       imageAction: ProdukImageAction,
-      onProgress: UploadProgressFn
+      onProgress: UploadProgressFn,
+      initialStockMilli: number
     ) => Promise<void>;
   }
 
@@ -38,6 +41,7 @@
     initialValues,
     initialImageUrl = null,
     unitLockedTo,
+    showInitialStock = false,
     submitLabel = 'Simpan',
     onsubmit
   }: Props = $props();
@@ -46,16 +50,22 @@
   let sku = $state(untrack(() => initialValues.sku));
   let unit = $state<ProductUnit>(untrack(() => initialValues.unit));
   let price = $state(untrack(() => initialValues.price));
+  let initialStock = $state('');
+  let initialStockError = $state('');
   let imageAction = $state<ProdukImageAction>({ type: 'none' });
   let uploadProgress = $state<number | null>(null);
   let uploadLabel = $state('');
 
   let errors = $state<ProdukFormErrors>({});
   let lastInvalidPrice = $state<string | null>(null);
+  let lastInvalidStock = $state<string | null>(null);
   let saveError = $state('');
   let submitting = $state(false);
 
   const priceError = $derived(errors.price && price === lastInvalidPrice ? errors.price : '');
+  const shownStockError = $derived(
+    initialStockError && initialStock === lastInvalidStock ? initialStockError : ''
+  );
 
   function clearError(field: ProdukFormField) {
     saveError = '';
@@ -67,6 +77,8 @@
   function selectUnit(nextUnit: ProductUnit) {
     if (unitLockedTo !== undefined) return;
     unit = nextUnit;
+    initialStockError = '';
+    lastInvalidStock = null;
     clearError('unit');
   }
 
@@ -76,22 +88,35 @@
 
     saveError = '';
     const result = validateProduk({ name, sku, unit, price }, { unitLockedTo });
-    if (!result.ok) {
-      errors = result.errors;
-      lastInvalidPrice = result.errors.price ? price : null;
+    const stockResult = showInitialStock
+      ? validateInitialStock(initialStock, unit === 'meter')
+      : { ok: true as const, milli: 0 };
+
+    if (!result.ok || !stockResult.ok) {
+      errors = result.ok ? {} : result.errors;
+      lastInvalidPrice = !result.ok && result.errors.price ? price : null;
+      initialStockError = stockResult.ok ? '' : stockResult.error;
+      lastInvalidStock = stockResult.ok ? null : initialStock;
       return;
     }
 
     errors = {};
     lastInvalidPrice = null;
+    initialStockError = '';
+    lastInvalidStock = null;
     submitting = true;
     uploadProgress = null;
     uploadLabel = '';
     try {
-      await onsubmit(result.payload, imageAction, (percent, label) => {
-        uploadProgress = percent;
-        uploadLabel = label;
-      });
+      await onsubmit(
+        result.payload,
+        imageAction,
+        (percent, label) => {
+          uploadProgress = percent;
+          uploadLabel = label;
+        },
+        stockResult.milli
+      );
     } catch (err) {
       const info = mapSaveError(err);
       if (info.field === 'sku') {
@@ -131,7 +156,7 @@
 
   <div class="flex flex-col gap-1.5">
     <span class="text-ink text-sm font-medium">Satuan</span>
-    <div class="flex gap-2" role="group" aria-label="Pilih satuan barang">
+    <div class="segment-track flex gap-1" role="group" aria-label="Pilih satuan barang">
       {#each UNIT_OPTIONS as option (option.value)}
         {@const selected = unit === option.value}
         <button
@@ -139,9 +164,9 @@
           aria-pressed={selected}
           disabled={unitLockedTo !== undefined}
           onclick={() => selectUnit(option.value)}
-          class="min-h-11 flex-1 rounded-lg border text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60 {selected
-            ? 'bg-brand border-brand text-white'
-            : 'border-line text-ink bg-white'}"
+          class="min-h-10 flex-1 rounded-[10px] text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-60 {selected
+            ? 'segment-pill-active'
+            : 'text-muted hover:text-ink'}"
         >
           {option.label}
         </button>
@@ -150,9 +175,9 @@
     {#if errors.unit}
       <p role="alert" class="text-danger text-sm">{errors.unit}</p>
     {:else if unitLockedTo !== undefined}
-      <p class="text-muted text-sm">{MSG_UNIT_LOCKED}</p>
+      <p class="text-muted text-xs">{MSG_UNIT_LOCKED}</p>
     {:else}
-      <p class="text-muted text-sm">Satuan meter otomatis mendukung jumlah desimal.</p>
+      <p class="text-muted text-xs">Satuan meter otomatis mendukung jumlah desimal.</p>
     {/if}
   </div>
 
@@ -163,6 +188,23 @@
     error={priceError}
     placeholder="0"
   />
+
+  {#if showInitialStock}
+    <InputAngka
+      label="Stok awal (opsional)"
+      mode="qty"
+      allowDecimal={unit === 'meter'}
+      suffix={unit}
+      bind:value={initialStock}
+      error={shownStockError}
+      placeholder="0"
+      hint={unit === 'meter'
+        ? 'Kosongkan atau isi 0 bila stok belum ada. Boleh desimal (maks 3 angka).'
+        : 'Kosongkan atau isi 0 bila stok belum ada. Bilangan bulat.'}
+      disabled={submitting}
+      enterkeyhint="next"
+    />
+  {/if}
 
   <ProductImagePicker
     initialUrl={initialImageUrl}
@@ -175,7 +217,7 @@
   {#if saveError}
     <div
       role="alert"
-      class="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2.5 text-sm"
+      class="bg-danger-soft text-danger rounded-2xl px-3.5 py-3 text-sm font-medium"
     >
       {saveError}
     </div>

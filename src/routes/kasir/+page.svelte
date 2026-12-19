@@ -17,7 +17,7 @@
   import Button from '$shared/ui/Button.svelte';
   import EmptyState from '$shared/ui/EmptyState.svelte';
   import ErrorState from '$shared/ui/ErrorState.svelte';
-  import Input from '$shared/ui/Input.svelte';
+  import SearchBar from '$shared/ui/SearchBar.svelte';
   import Spinner from '$shared/ui/Spinner.svelte';
   import { showToast } from '$shared/ui/toast.svelte';
   import { getErrorMessage, MSG_NETWORK, MSG_UNKNOWN } from '$shared/utils/errors';
@@ -172,26 +172,16 @@
   <title>Kasir · Kasir Toko</title>
 </svelte:head>
 
-<div class="border-line sticky top-0 z-10 border-b bg-white px-4 py-3">
-  <div class="flex items-end gap-2">
-    <div class="min-w-0 flex-1">
-      <Input
-        label="Cari barang"
-        bind:value={search}
-        placeholder="Nama atau SKU"
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck={false}
-        enterkeyhint="search"
-      />
-    </div>
-    {#if search}
-      <Button variant="secondary" aria-label="Hapus pencarian" onclick={clearSearch}>Hapus</Button>
-    {/if}
-  </div>
+<div class="topbar-glass sticky top-0 z-10 px-3.5 py-2.5">
+  <SearchBar
+    bind:value={search}
+    placeholder="Cari nama atau SKU..."
+    label="Cari barang"
+    onclear={clearSearch}
+  />
 </div>
 
-<section aria-label="Daftar barang" aria-busy={loading} class={cart.count > 0 ? 'pb-24' : ''}>
+<section aria-label="Daftar barang" aria-busy={loading} class={cart.count > 0 ? 'pb-28' : ''}>
   {#if loading && items.length === 0}
     <div class="flex justify-center py-16">
       <Spinner size={28} label="Memuat barang" />

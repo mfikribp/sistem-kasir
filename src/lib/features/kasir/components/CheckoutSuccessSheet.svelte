@@ -17,14 +17,32 @@
   {#if receipt}
     <div class="flex flex-col gap-4">
       <div
-        class="border-brand/30 bg-brand-soft flex flex-col items-center gap-1 rounded-xl border px-4 py-5 text-center"
+        class="bg-brand-soft flex flex-col items-center gap-1.5 rounded-2xl px-4 py-6 text-center"
       >
-        <p class="text-brand text-sm font-medium">Pembayaran berhasil</p>
-        <p class="text-ink text-2xl font-bold tabular-nums">Transaksi #{receipt.trxNo}</p>
+        <span
+          class="bg-brand mb-1 flex size-12 items-center justify-center rounded-full text-white shadow-xs"
+          aria-hidden="true"
+        >
+          <svg
+            class="size-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <p class="text-brand text-sm font-semibold">Pembayaran berhasil</p>
+        <p class="text-ink text-2xl font-bold tracking-tight tabular-nums">
+          Transaksi #{receipt.trxNo}
+        </p>
         <p class="text-muted text-xs">{formatDateTimeId(receipt.createdAt)}</p>
       </div>
 
-      <div class="border-line flex flex-col gap-2 rounded-lg border bg-white p-4 text-sm">
+      <div class="card-surface flex flex-col gap-2.5 rounded-2xl p-4 text-sm">
         <div class="flex items-center justify-between gap-2">
           <span class="text-muted">Metode bayar</span>
           <span class="text-ink font-medium">

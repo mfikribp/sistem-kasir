@@ -130,15 +130,15 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-2 gap-2" role="group" aria-label="Arah perubahan stok">
+    <div class="segment-track grid grid-cols-2 gap-1" role="group" aria-label="Arah perubahan stok">
       <button
         type="button"
         aria-pressed={direction === 'add'}
         disabled={submitting}
         onclick={() => setDirection('add')}
-        class="min-h-11 rounded-lg border text-sm font-medium transition-colors {direction === 'add'
-          ? 'border-brand bg-brand-soft text-brand'
-          : 'border-line text-ink bg-white'}"
+        class="min-h-10 rounded-[10px] text-sm font-semibold transition-all {direction === 'add'
+          ? 'segment-pill-active'
+          : 'text-muted hover:text-ink'}"
       >
         + Tambah stok
       </button>
@@ -147,12 +147,12 @@
         aria-pressed={direction === 'subtract'}
         disabled={submitting}
         onclick={() => setDirection('subtract')}
-        class="min-h-11 rounded-lg border text-sm font-medium transition-colors {direction ===
+        class="min-h-10 rounded-[10px] text-sm font-semibold transition-all {direction ===
         'subtract'
-          ? 'border-brand bg-brand-soft text-brand'
-          : 'border-line text-ink bg-white'}"
+          ? 'segment-pill-active'
+          : 'text-muted hover:text-ink'}"
       >
-        - Kurangi stok
+        − Kurangi stok
       </button>
     </div>
 

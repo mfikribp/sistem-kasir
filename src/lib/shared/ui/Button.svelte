@@ -26,12 +26,12 @@
   }: Props = $props();
 
   const base =
-    'inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-lg px-4 text-base font-medium select-none transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50';
+    'inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold select-none transition-[background-color,transform,box-shadow,opacity] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100';
 
   const variants: Record<Variant, string> = {
-    primary: 'bg-brand text-paper hover:bg-brand/90 active:bg-brand/80',
-    secondary: 'border border-line bg-paper text-ink hover:bg-brand-soft active:bg-brand-soft',
-    danger: 'bg-danger text-paper hover:bg-danger/90 active:bg-danger/80'
+    primary: 'bg-brand text-white shadow-xs hover:bg-brand-hover active:bg-brand-hover',
+    secondary: 'border border-line bg-surface text-ink hover:bg-paper active:bg-paper',
+    danger: 'bg-danger text-white shadow-xs hover:bg-danger/90 active:bg-danger/85'
   };
 
   // Saat loading tombol ikut nonaktif, jadi klik ganda tidak mungkin.

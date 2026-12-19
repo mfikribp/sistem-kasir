@@ -99,48 +99,93 @@
 
 {#if showShell}
   <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
-    <header class="border-line flex h-12 items-center justify-between border-b bg-white px-4">
-      <span class="truncate text-sm font-semibold">{username}</span>
+    <header class="topbar-glass flex h-13 items-center justify-between px-4">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <span
+          class="bg-brand flex size-8 shrink-0 items-center justify-center rounded-xl text-white"
+          aria-hidden="true"
+        >
+          <svg
+            class="size-4.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9l1.5-5h13L20 9" />
+            <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+            <path d="M9 14h6" />
+          </svg>
+        </span>
+        <div class="min-w-0 leading-tight">
+          <p class="text-ink truncate text-sm font-bold tracking-tight">Kasir Toko</p>
+          {#if username}
+            <p class="text-muted truncate text-xs">{username}</p>
+          {/if}
+        </div>
+      </div>
       <button
         type="button"
-        class="text-brand min-h-11 min-w-11 px-3 text-sm font-medium"
+        class="text-muted hover:text-ink hover:bg-paper inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors"
         onclick={handleSignOut}
       >
-        Keluar
+        <span>Keluar</span>
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="M16 17l5-5-5-5" />
+          <path d="M21 12H9" />
+        </svg>
       </button>
     </header>
 
-    <main class="flex-1 pb-[calc(3.5rem+env(safe-area-inset-bottom))]">
+    <main class="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
       {@render children()}
     </main>
 
     <nav
-      class="border-line fixed inset-x-0 bottom-0 border-t bg-white pb-[env(safe-area-inset-bottom)]"
+      class="nav-glass fixed inset-x-0 bottom-0 z-30 pb-[env(safe-area-inset-bottom)]"
       aria-label="Menu utama"
     >
-      <ul class="mx-auto grid max-w-xl grid-cols-4">
+      <ul class="mx-auto grid max-w-xl grid-cols-4 px-2 py-1.5">
         {#each tabs as tab (tab.href)}
           {@const active = isActive(tab.href)}
           <li>
             <a
               href={resolve(tab.href)}
               aria-current={active ? 'page' : undefined}
-              class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium {active
-                ? 'bg-brand-soft text-brand'
-                : 'text-muted'}"
+              class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-xs transition-colors {active
+                ? 'text-brand font-semibold'
+                : 'text-muted hover:text-ink font-medium'}"
             >
-              <svg
-                class="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+              <span
+                class="flex h-7 w-12 items-center justify-center rounded-full transition-colors {active
+                  ? 'bg-brand-soft'
+                  : 'bg-transparent'}"
               >
-                <path d={tab.d} />
-              </svg>
+                <svg
+                  class="size-5.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width={active ? '2.2' : '1.9'}
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={tab.d} />
+                </svg>
+              </span>
               <span>{tab.label}</span>
             </a>
           </li>

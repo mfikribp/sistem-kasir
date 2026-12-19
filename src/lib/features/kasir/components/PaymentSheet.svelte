@@ -71,20 +71,22 @@
 
 <BottomSheet bind:open title="Pembayaran" dismissible={!submitting}>
   <div class="flex flex-col gap-4">
-    <div class="border-line flex items-center justify-between rounded-lg border bg-white px-4 py-3">
-      <span class="text-muted text-sm font-medium">Total belanja</span>
-      <span class="text-ink text-xl font-bold tabular-nums">{formatRupiah(total)}</span>
+    <div
+      class="bg-brand flex items-center justify-between rounded-2xl px-4 py-3.5 text-white shadow-xs"
+    >
+      <span class="text-sm font-medium text-white/85">Total belanja</span>
+      <span class="text-2xl font-bold tracking-tight tabular-nums">{formatRupiah(total)}</span>
     </div>
 
-    <div class="grid grid-cols-2 gap-2" role="group" aria-label="Metode pembayaran">
+    <div class="segment-track grid grid-cols-2 gap-1" role="group" aria-label="Metode pembayaran">
       <button
         type="button"
         aria-pressed={method === 'cash'}
         disabled={submitting}
-        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors disabled:opacity-50 {method ===
+        class="min-h-11 rounded-[10px] px-3 text-sm font-semibold transition-all disabled:opacity-50 {method ===
         'cash'
-          ? 'border-brand bg-brand-soft text-brand'
-          : 'border-line text-ink bg-white'}"
+          ? 'segment-pill-active'
+          : 'text-muted hover:text-ink'}"
         onclick={() => selectMethod('cash')}
       >
         Tunai
@@ -93,10 +95,10 @@
         type="button"
         aria-pressed={method === 'non_cash'}
         disabled={submitting}
-        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors disabled:opacity-50 {method ===
+        class="min-h-11 rounded-[10px] px-3 text-sm font-semibold transition-all disabled:opacity-50 {method ===
         'non_cash'
-          ? 'border-brand bg-brand-soft text-brand'
-          : 'border-line text-ink bg-white'}"
+          ? 'segment-pill-active'
+          : 'text-muted hover:text-ink'}"
         onclick={() => selectMethod('non_cash')}
       >
         Non tunai
@@ -110,10 +112,10 @@
           <button
             type="button"
             disabled={total <= 0 || submitting}
-            class="min-h-11 rounded-lg border px-2 text-sm font-medium transition-colors disabled:opacity-50 {receivedText !==
+            class="min-h-11 rounded-xl border px-2 text-sm font-semibold transition-colors disabled:opacity-50 {receivedText !==
               '' && receivedText === exactCashText
               ? 'border-brand bg-brand-soft text-brand'
-              : 'border-line text-ink bg-white'}"
+              : 'border-line text-ink bg-surface hover:bg-paper'}"
             onclick={() => selectQuickCash(total)}
           >
             Uang pas
@@ -123,10 +125,10 @@
             <button
               type="button"
               disabled={submitting}
-              class="min-h-11 rounded-lg border px-2 text-sm font-medium tabular-nums transition-colors disabled:opacity-50 {receivedText ===
+              class="min-h-11 rounded-xl border px-2 text-sm font-semibold tabular-nums transition-colors disabled:opacity-50 {receivedText ===
               quickText
                 ? 'border-brand bg-brand-soft text-brand'
-                : 'border-line text-ink bg-white'}"
+                : 'border-line text-ink bg-surface hover:bg-paper'}"
               onclick={() => selectQuickCash(amount)}
             >
               {formatRupiah(amount)}
@@ -146,17 +148,15 @@
       />
 
       {#if summary.change !== null}
-        <div
-          class="border-brand/30 bg-brand-soft flex items-center justify-between rounded-lg border px-4 py-3"
-        >
-          <span class="text-ink text-sm font-medium">Kembalian</span>
-          <span class="text-brand text-lg font-bold tabular-nums">
+        <div class="bg-brand-soft flex items-center justify-between rounded-2xl px-4 py-3.5">
+          <span class="text-ink text-sm font-semibold">Kembalian</span>
+          <span class="text-brand text-xl font-bold tracking-tight tabular-nums">
             {formatRupiah(summary.change)}
           </span>
         </div>
       {/if}
     {:else}
-      <p class="border-line text-muted rounded-lg border bg-white px-4 py-3 text-sm">
+      <p class="card-surface text-muted rounded-2xl px-4 py-3.5 text-sm leading-relaxed">
         Pembayaran non tunai sesuai total belanja, tanpa kembalian.
       </p>
     {/if}
@@ -170,7 +170,7 @@
     {#if error}
       <div
         role="alert"
-        class="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2.5 text-sm font-medium"
+        class="bg-danger-soft text-danger rounded-2xl px-3.5 py-3 text-sm font-medium"
       >
         {error}
       </div>

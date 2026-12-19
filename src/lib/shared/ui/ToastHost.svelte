@@ -4,9 +4,15 @@
   import { dismissToast, toastState, type ToastKind } from './toast.svelte';
 
   const kindClass: Record<ToastKind, string> = {
-    success: 'bg-brand text-paper',
-    error: 'bg-danger text-paper',
-    info: 'bg-ink text-paper'
+    success: 'bg-ink text-white',
+    error: 'bg-danger text-white',
+    info: 'bg-ink text-white'
+  };
+
+  const iconTint: Record<ToastKind, string> = {
+    success: 'bg-brand text-white',
+    error: 'bg-white/20 text-white',
+    info: 'bg-white/20 text-white'
   };
 
   // Ikon berbeda per jenis supaya maknanya tidak hanya bergantung pada warna.
@@ -19,41 +25,45 @@
 
 <div
   aria-live="polite"
-  class="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4"
+  class="pointer-events-none fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4"
 >
   {#each toastState.items as toast (toast.id)}
     <div
       role={toast.kind === 'error' ? 'alert' : undefined}
-      class="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-lg py-1 pr-1 pl-4 text-base {kindClass[
+      class="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl py-1.5 pr-1.5 pl-3 text-sm font-medium shadow-lg {kindClass[
         toast.kind
       ]}"
-      transition:fly={{ y: 12, duration: motionDuration(150) }}
+      transition:fly={{ y: 12, duration: motionDuration(160) }}
     >
-      <svg
-        class="size-5 shrink-0"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+      <span
+        class="flex size-7 shrink-0 items-center justify-center rounded-full {iconTint[toast.kind]}"
         aria-hidden="true"
       >
-        <path d={kindIcon[toast.kind]} />
-      </svg>
-      <p class="min-w-0 flex-1 py-2">{toast.message}</p>
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d={kindIcon[toast.kind]} />
+        </svg>
+      </span>
+      <p class="min-w-0 flex-1 py-1.5">{toast.message}</p>
       <button
         type="button"
-        class="flex size-11 shrink-0 items-center justify-center rounded-lg"
+        class="flex size-10 shrink-0 items-center justify-center rounded-xl text-white/80 hover:bg-white/10 hover:text-white"
         aria-label="Tutup pemberitahuan"
         onclick={() => dismissToast(toast.id)}
       >
         <svg
-          class="size-5"
+          class="size-4"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          stroke-width="2.2"
           stroke-linecap="round"
           aria-hidden="true"
         >

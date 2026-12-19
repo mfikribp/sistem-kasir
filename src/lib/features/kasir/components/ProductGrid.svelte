@@ -10,7 +10,7 @@
   let { items, onselect }: Props = $props();
 </script>
 
-<ul class="grid grid-cols-2 gap-3 p-4">
+<ul class="grid grid-cols-2 gap-2.5 p-3.5">
   {#each items as product (product.id)}
     <li class="flex">
       <ProductCard {product} {onselect} />
