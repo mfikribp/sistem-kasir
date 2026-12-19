@@ -31,9 +31,9 @@
 
   const inputClass = $derived(
     [
-      'h-12 w-full rounded-lg border bg-paper px-3 text-base text-ink',
-      'placeholder:text-muted disabled:opacity-50',
-      error ? 'border-danger' : 'border-line',
+      'h-12 w-full rounded-xl border bg-surface px-3.5 text-base text-ink transition-[border-color,box-shadow]',
+      'placeholder:text-muted focus:border-brand focus:ring-brand-ring focus:ring-3 focus:outline-none disabled:bg-paper disabled:opacity-60',
+      error ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-line',
       className
     ]
       .filter(Boolean)

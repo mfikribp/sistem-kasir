@@ -13,12 +13,14 @@
   const tones: Record<Tone, string> = {
     neutral: 'border border-line bg-paper text-muted',
     brand: 'bg-brand-soft text-brand',
-    danger: 'bg-danger/10 text-danger'
+    danger: 'bg-danger-soft text-danger'
   };
 </script>
 
 <span
-  class="inline-flex min-h-6 items-center rounded-full px-2.5 text-sm font-medium {tones[tone]}"
+  class="inline-flex min-h-6 items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-tight {tones[
+    tone
+  ]}"
 >
   {@render children()}
 </span>

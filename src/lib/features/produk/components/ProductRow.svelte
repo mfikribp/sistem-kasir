@@ -21,12 +21,12 @@
 
 <a
   href={resolve('/produk/[id]', { id: product.id })}
-  class="hover:bg-brand-soft/40 active:bg-brand-soft/60 flex min-h-16 items-center gap-3 px-4 py-3 {product.isActive
+  class="card-surface hover:bg-brand-soft/25 active:bg-brand-soft/45 flex min-h-17 items-center gap-3 rounded-2xl p-2.5 transition-[transform,background-color] active:scale-[0.99] motion-reduce:transition-none {product.isActive
     ? ''
     : 'opacity-70'}"
 >
   <div
-    class="bg-brand-soft flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg"
+    class="bg-brand-soft flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl"
   >
     {#if showImage}
       <img
@@ -36,24 +36,26 @@
         height="48"
         loading="lazy"
         decoding="async"
-        class="h-full w-full object-cover"
+        class="h-full w-full rounded-xl object-cover outline-1 -outline-offset-1 outline-black/10"
         onerror={() => (imageFailed = true)}
       />
     {:else}
-      <span class="text-brand text-lg font-semibold" aria-hidden="true">{initial}</span>
+      <span class="text-brand/75 text-lg font-bold" aria-hidden="true">{initial}</span>
     {/if}
   </div>
 
   <div class="min-w-0 flex-1">
-    <p class="text-ink line-clamp-2 text-sm leading-5 font-medium">{product.name}</p>
-    {#if product.sku}
-      <p class="text-muted truncate text-xs">SKU {product.sku}</p>
-    {/if}
-    <p class="text-muted text-sm">{stockText}</p>
+    <p class="text-ink line-clamp-2 text-sm leading-5 font-semibold tracking-tight">
+      {product.name}
+    </p>
+    <p class="text-muted truncate text-xs tabular-nums">
+      {#if product.sku}SKU {product.sku} ·
+      {/if}{stockText}
+    </p>
   </div>
 
   <div class="flex shrink-0 flex-col items-end gap-1">
-    <p class="text-ink text-base font-semibold">{formatRupiah(product.price)}</p>
+    <p class="text-brand text-sm font-bold tabular-nums">{formatRupiah(product.price)}</p>
     {#if !product.isActive}
       <Badge tone="neutral">Arsip</Badge>
     {/if}

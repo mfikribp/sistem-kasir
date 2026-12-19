@@ -38,13 +38,13 @@
   }
 </script>
 
-<li class="border-line flex flex-col gap-2 border-b py-3">
+<li class="flex flex-col gap-2.5 py-3">
   <div class="flex items-start justify-between gap-3">
     <div class="min-w-0">
-      <p class="text-ink line-clamp-2 text-base leading-5 font-medium">{item.name}</p>
-      <p class="text-muted text-sm">{formatRupiah(item.price)} / {item.unit}</p>
+      <p class="text-ink line-clamp-2 text-sm leading-5 font-semibold">{item.name}</p>
+      <p class="text-muted text-xs tabular-nums">{formatRupiah(item.price)} / {item.unit}</p>
     </div>
-    <p class="text-ink shrink-0 text-base font-semibold tabular-nums">
+    <p class="text-ink shrink-0 text-base font-bold tabular-nums">
       {formatRupiah(itemSubtotal(item))}
     </p>
   </div>
@@ -56,7 +56,7 @@
         disabled={!canDecrement}
         aria-label={`Kurangi ${item.name}`}
         onclick={() => stepQty(-wholeStep)}
-        class="border-line text-ink hover:bg-brand-soft/40 flex h-12 w-11 shrink-0 items-center justify-center rounded-lg border bg-white text-lg font-semibold disabled:opacity-40"
+        class="border-line text-ink hover:bg-brand-soft/40 flex h-12 w-11 shrink-0 items-center justify-center rounded-xl border bg-white text-lg font-semibold transition-colors active:scale-[0.96] disabled:opacity-40"
       >
         −
       </button>
@@ -82,7 +82,7 @@
         disabled={!canIncrement}
         aria-label={`Tambah ${item.name}`}
         onclick={() => stepQty(wholeStep)}
-        class="border-line text-ink hover:bg-brand-soft/40 flex h-12 w-11 shrink-0 items-center justify-center rounded-lg border bg-white text-lg font-semibold disabled:opacity-40"
+        class="border-line text-ink hover:bg-brand-soft/40 flex h-12 w-11 shrink-0 items-center justify-center rounded-xl border bg-white text-lg font-semibold transition-colors active:scale-[0.96] disabled:opacity-40"
       >
         +
       </button>

@@ -9,7 +9,7 @@
   let { items }: Props = $props();
 </script>
 
-<ul class="divide-line divide-y">
+<ul class="flex flex-col gap-2 p-3.5">
   {#each items as product (product.id)}
     <li>
       <ProductRow {product} />

@@ -60,11 +60,11 @@
 
   const inputClass = $derived(
     [
-      'h-12 w-full rounded-lg border bg-paper text-base text-ink tabular-nums',
-      'placeholder:text-muted disabled:opacity-50',
-      mode === 'rupiah' ? 'pl-10' : 'pl-3',
-      suffix ? 'pr-16' : 'pr-3',
-      shownError ? 'border-danger' : 'border-line',
+      'h-12 w-full rounded-xl border bg-surface text-base text-ink tabular-nums transition-[border-color,box-shadow]',
+      'placeholder:text-muted focus:border-brand focus:ring-brand-ring focus:ring-3 focus:outline-none disabled:bg-paper disabled:opacity-60',
+      mode === 'rupiah' ? 'pl-10' : 'pl-3.5',
+      suffix ? 'pr-16' : 'pr-3.5',
+      shownError ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-line',
       className
     ]
       .filter(Boolean)

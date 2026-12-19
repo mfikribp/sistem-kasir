@@ -57,12 +57,10 @@
   <title>Riwayat · Kasir Toko</title>
 </svelte:head>
 
-<div
-  class="border-line sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-white px-4 py-3"
->
+<div class="topbar-glass sticky top-0 z-10 flex items-center justify-between gap-3 px-4 py-3">
   <div class="min-w-0">
-    <h1 class="text-ink text-lg font-semibold">Riwayat hari ini</h1>
-    <p class="text-muted truncate text-sm">
+    <h1 class="text-ink text-lg font-bold tracking-tight">Riwayat hari ini</h1>
+    <p class="text-muted truncate text-xs font-medium">
       {todayLabel}
       {#if transactions.length > 0}
         · {summary.completedCount} selesai{#if summary.voidedCount > 0}

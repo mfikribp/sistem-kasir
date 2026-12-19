@@ -4,6 +4,7 @@ import {
   MSG_UNIT_LOCKED,
   emptyFormValues,
   mapSaveError,
+  validateInitialStock,
   validateProduk,
   valuesFromProduk
 } from './form';
@@ -182,5 +183,32 @@ describe('mapSaveError', () => {
       message: 'Terjadi kesalahan. Coba lagi.',
       field: null
     });
+  });
+});
+
+describe('validateInitialStock', () => {
+  it('kosong atau nol mengembalikan 0', () => {
+    expect(validateInitialStock('', false)).toEqual({ ok: true, milli: 0 });
+    expect(validateInitialStock('   ', true)).toEqual({ ok: true, milli: 0 });
+    expect(validateInitialStock('0', false)).toEqual({ ok: true, milli: 0 });
+    expect(validateInitialStock('0,0', true)).toEqual({ ok: true, milli: 0 });
+  });
+
+  it('pcs bulat valid, desimal ditolak', () => {
+    expect(validateInitialStock('25', false)).toEqual({ ok: true, milli: 25000 });
+    expect(validateInitialStock('2,5', false)).toEqual({
+      ok: false,
+      error: 'Stok awal satuan pcs harus bilangan bulat'
+    });
+  });
+
+  it('meter desimal hingga 3 angka valid', () => {
+    expect(validateInitialStock('12,375', true)).toEqual({ ok: true, milli: 12375 });
+  });
+
+  it('lebih dari 3 desimal atau negatif ditolak', () => {
+    expect(validateInitialStock('1,2345', true).ok).toBe(false);
+    expect(validateInitialStock('-5', false).ok).toBe(false);
+    expect(validateInitialStock('abc', false).ok).toBe(false);
   });
 });

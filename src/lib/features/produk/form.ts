@@ -5,6 +5,7 @@
 import { rupiahErrorMessage } from '$shared/ui/angka-input';
 import { ERROR_MESSAGES, MSG_UNKNOWN, getErrorMessage } from '$shared/utils/errors';
 import { formatRupiah, parseRupiah } from '$shared/utils/money';
+import { MAX_QTY_MILLI, parseQty } from '$shared/utils/qty';
 import type { ProductUnit, ProdukFormValues, ProdukItem, ProdukPayload } from './types';
 
 /** Sama dengan `length(btrim(name)) between 1 and 200`; dihitung per karakter, bukan per unit UTF-16. */
@@ -91,6 +92,33 @@ export function validateProduk(
       price
     }
   };
+}
+
+export type InitialStockValidation = { ok: true; milli: number } | { ok: false; error: string };
+
+/** Validasi input stok awal opsional saat membuat barang baru (0 / kosong = tanpa adjust_stock). */
+export function validateInitialStock(
+  rawText: string,
+  allowDecimal: boolean
+): InitialStockValidation {
+  const trimmed = rawText.trim();
+  if (trimmed === '' || trimmed === '0' || (allowDecimal && /^0([.,]0{1,3})?$/.test(trimmed))) {
+    return { ok: true, milli: 0 };
+  }
+  const parsed = parseQty(trimmed, { allowDecimal });
+  if (!parsed.ok) {
+    return {
+      ok: false,
+      error:
+        parsed.error === 'NOT_INTEGER'
+          ? 'Stok awal satuan pcs harus bilangan bulat'
+          : 'Stok awal tidak valid'
+    };
+  }
+  if (parsed.milli > MAX_QTY_MILLI) {
+    return { ok: false, error: 'Stok awal terlalu besar' };
+  }
+  return { ok: true, milli: parsed.milli };
 }
 
 /**

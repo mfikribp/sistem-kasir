@@ -87,7 +87,7 @@
       type="button"
       tabindex="-1"
       aria-hidden="true"
-      class="absolute inset-0 cursor-default bg-ink/40"
+      class="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-[2px]"
       onclick={close}
       transition:fade={{ duration: motionDuration(150) }}
     ></button>
@@ -97,19 +97,35 @@
       aria-modal="true"
       aria-labelledby={titleId}
       tabindex="-1"
-      class="relative flex max-h-[85dvh] w-full max-w-xl flex-col rounded-t-2xl bg-paper focus:outline-none"
-      transition:fly={{ y: 48, duration: motionDuration(200) }}
+      class="relative flex max-h-[88dvh] w-full max-w-xl flex-col rounded-t-3xl bg-paper shadow-[var(--shadow-sheet)] focus:outline-none"
+      transition:fly={{ y: 56, duration: motionDuration(220) }}
     >
-      <div class="flex items-center justify-between gap-3 border-b border-line py-1 pr-2 pl-4">
-        <h2 id={titleId} class="text-lg font-semibold text-ink">{title}</h2>
-        <button
-          type="button"
-          disabled={!dismissible}
-          class="text-brand h-11 min-w-11 rounded-lg px-3 text-base font-medium disabled:opacity-50"
-          onclick={close}
-        >
-          Tutup
-        </button>
+      <div class="flex shrink-0 flex-col bg-surface rounded-t-3xl border-b border-line">
+        <div class="flex justify-center pt-2.5 pb-1" aria-hidden="true">
+          <span class="h-1 w-10 rounded-full bg-line-strong"></span>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-0.5 pb-2 pr-2 pl-5">
+          <h2 id={titleId} class="text-lg font-bold tracking-tight text-ink">{title}</h2>
+          <button
+            type="button"
+            disabled={!dismissible}
+            aria-label="Tutup panel"
+            class="text-muted hover:text-ink hover:bg-paper flex size-11 items-center justify-center rounded-full transition-colors disabled:opacity-50"
+            onclick={close}
+          >
+            <svg
+              class="size-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
       </div>
       <div
         class="overflow-y-auto overscroll-contain px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]"

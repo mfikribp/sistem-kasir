@@ -28,20 +28,22 @@
       description="Ketuk barang di daftar untuk menambahkannya."
     />
   {:else}
-    <ul>
+    <ul class="divide-line divide-y">
       {#each cart.items as item (item.productId)}
         <CartItemRow {item} onqty={handleQty} onremove={(id) => cart.remove(id)} />
       {/each}
     </ul>
     <div
-      class="border-line bg-paper sticky bottom-0 -mx-4 flex items-center justify-between gap-3 border-t px-4 py-3"
+      class="border-line bg-surface sticky bottom-0 -mx-4 mt-2 flex items-center justify-between gap-3 border-t px-4 py-3.5"
     >
-      <div class="min-w-0">
-        <p class="text-muted text-sm">Total</p>
-        <p class="text-ink text-xl font-bold tabular-nums">{formatRupiah(cart.total)}</p>
+      <div class="min-w-0 leading-tight">
+        <p class="text-muted text-xs font-medium">Total belanja</p>
+        <p class="text-ink text-xl font-bold tracking-tight tabular-nums">
+          {formatRupiah(cart.total)}
+        </p>
       </div>
       {#if onpay}
-        <Button onclick={onpay}>Bayar</Button>
+        <Button class="px-6" onclick={onpay}>Bayar</Button>
       {/if}
     </div>
   {/if}

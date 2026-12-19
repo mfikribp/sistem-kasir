@@ -6,7 +6,7 @@
   import Button from '$shared/ui/Button.svelte';
   import EmptyState from '$shared/ui/EmptyState.svelte';
   import ErrorState from '$shared/ui/ErrorState.svelte';
-  import Input from '$shared/ui/Input.svelte';
+  import SearchBar from '$shared/ui/SearchBar.svelte';
   import Spinner from '$shared/ui/Spinner.svelte';
   import { getErrorMessage, MSG_NETWORK, MSG_UNKNOWN } from '$shared/utils/errors';
   import { untrack } from 'svelte';
@@ -122,34 +122,29 @@
   <title>Produk · Kasir Toko</title>
 </svelte:head>
 
-<div class="border-line sticky top-0 z-10 border-b bg-white px-4 py-3">
-  <div class="flex items-end gap-2">
-    <div class="min-w-0 flex-1">
-      <Input
-        label="Cari barang"
-        bind:value={search}
-        placeholder="Nama atau SKU"
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck={false}
-        enterkeyhint="search"
-      />
-    </div>
-    {#if search}
-      <Button variant="secondary" aria-label="Hapus pencarian" onclick={clearSearch}>Hapus</Button>
-    {/if}
-  </div>
+<div class="topbar-glass sticky top-0 z-10 flex flex-col gap-2.5 px-3.5 py-2.5">
+  <SearchBar
+    bind:value={search}
+    placeholder="Cari nama atau SKU..."
+    label="Cari barang"
+    onclear={clearSearch}
+  />
 
-  <div class="mt-3 flex items-center gap-2">
-    <div class="flex min-w-0 flex-1 gap-2" role="group" aria-label="Filter status barang">
+  <div class="flex items-center gap-2">
+    <div
+      class="segment-track flex min-w-0 flex-1 gap-1"
+      role="group"
+      aria-label="Filter status barang"
+    >
       {#each STATUS_OPTIONS as option (option.value)}
         <button
           type="button"
           aria-pressed={status === option.value}
           onclick={() => (status = option.value)}
-          class="min-h-11 flex-1 rounded-xl border text-sm font-medium {status === option.value
-            ? 'bg-brand border-brand text-white'
-            : 'border-line text-ink bg-white'}"
+          class="min-h-10 flex-1 rounded-[10px] text-sm font-semibold transition-all {status ===
+          option.value
+            ? 'segment-pill-active'
+            : 'text-muted hover:text-ink'}"
         >
           {option.label}
         </button>
@@ -157,15 +152,26 @@
     </div>
     <a
       href={resolve('/produk/impor')}
-      class="border-line text-ink hover:bg-brand-soft/40 inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border bg-white px-3 text-sm font-medium"
+      class="border-line text-ink hover:bg-paper inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border bg-surface px-3 text-sm font-semibold transition-colors"
     >
-      Impor CSV
+      Impor
     </a>
     <a
       href={resolve('/produk/baru')}
-      class="bg-brand text-paper hover:bg-brand/90 inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-4 text-sm font-medium"
+      class="bg-brand hover:bg-brand-hover inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-xl px-3.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] active:scale-[0.98]"
     >
-      + Tambah
+      <svg
+        class="size-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Tambah</span>
     </a>
   </div>
 </div>

@@ -88,11 +88,11 @@
   <title>Laporan · Kasir Toko</title>
 </svelte:head>
 
-<div class="border-line sticky top-0 z-10 flex flex-col gap-3 border-b bg-white px-4 py-3">
+<div class="topbar-glass sticky top-0 z-10 flex flex-col gap-2.5 px-3.5 py-3">
   <div class="flex items-center justify-between gap-2">
     <div class="min-w-0">
-      <h1 class="text-ink text-lg font-semibold">Laporan harian</h1>
-      <p class="text-muted truncate text-xs">{formattedDate} (WIB)</p>
+      <h1 class="text-ink text-lg font-bold tracking-tight">Laporan harian</h1>
+      <p class="text-muted truncate text-xs font-medium">{formattedDate} (WIB)</p>
     </div>
     <Button
       variant="primary"
@@ -109,28 +109,50 @@
       type="button"
       aria-label="Hari sebelumnya"
       onclick={() => shiftDate(-1)}
-      class="border-line text-ink hover:bg-brand-soft/40 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border bg-white text-base font-semibold"
+      class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96]"
     >
-      ←
+      <svg
+        class="size-4.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
     </button>
     <input
       type="date"
       aria-label="Pilih tanggal laporan"
       bind:value={selectedDate}
-      class="border-line bg-paper text-ink h-11 min-w-0 flex-1 rounded-lg border px-3 text-base"
+      class="border-line bg-surface text-ink focus:border-brand focus:ring-brand-ring h-11 min-w-0 flex-1 rounded-xl border px-3 text-base font-medium focus:ring-3 focus:outline-none"
     />
     <button
       type="button"
       aria-label="Hari berikutnya"
       onclick={() => shiftDate(1)}
-      class="border-line text-ink hover:bg-brand-soft/40 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border bg-white text-base font-semibold"
+      class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96]"
     >
-      →
+      <svg
+        class="size-4.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 18l6-6-6-6" />
+      </svg>
     </button>
   </div>
 </div>
 
-<section aria-label="Ringkasan dan detail laporan" aria-busy={loading} class="p-4">
+<section aria-label="Ringkasan dan detail laporan" aria-busy={loading} class="p-3.5">
   {#if loading && !report}
     <div class="flex justify-center py-16">
       <Spinner size={28} label="Memuat laporan" />
@@ -143,52 +165,53 @@
       retrying={loading}
     />
   {:else if report}
-    <div class="flex flex-col gap-4 {loading ? 'opacity-60' : ''}">
+    <div class="flex flex-col gap-3.5 {loading ? 'opacity-60' : ''}">
       {#if error}
         <p role="alert" class="text-danger text-sm">{error}</p>
       {/if}
 
-      <div class="border-line rounded-xl border bg-white p-4">
-        <p class="text-muted text-xs font-medium">Total omzet (selesai)</p>
-        <p class="text-ink mt-1 text-2xl font-bold tabular-nums">
+      <div class="bg-brand rounded-2xl p-4 text-white shadow-[var(--shadow-float)]">
+        <p class="text-xs font-medium text-white/80">Total omzet (selesai)</p>
+        <p class="mt-1 text-3xl font-bold tracking-tight tabular-nums">
           {formatRupiah(report.summary.total)}
         </p>
-        <div class="border-line mt-3 grid grid-cols-3 gap-2 border-t pt-3 text-sm">
-          <div>
-            <p class="text-muted text-xs">Transaksi</p>
-            <p class="text-ink font-semibold tabular-nums">
+        <div class="mt-3.5 grid grid-cols-3 gap-2 border-t border-white/20 pt-3 text-sm">
+          <div class="min-w-0">
+            <p class="text-xs text-white/75">Transaksi</p>
+            <p class="font-bold tabular-nums">
               {report.summary.transactionCount}
               {#if report.summary.voidedCount > 0}
-                <span class="text-danger text-xs font-normal">
-                  ({report.summary.voidedCount} void)
+                <span class="block text-xs font-medium text-amber-200">
+                  {report.summary.voidedCount} void
                 </span>
               {/if}
             </p>
           </div>
-          <div>
-            <p class="text-muted text-xs">Tunai</p>
-            <p class="text-ink font-semibold tabular-nums">
+          <div class="min-w-0">
+            <p class="text-xs text-white/75">Tunai</p>
+            <p class="truncate font-bold tabular-nums">
               {formatRupiah(report.summary.cashTotal)}
             </p>
           </div>
-          <div>
-            <p class="text-muted text-xs">Non tunai</p>
-            <p class="text-ink font-semibold tabular-nums">
+          <div class="min-w-0">
+            <p class="text-xs text-white/75">Non tunai</p>
+            <p class="truncate font-bold tabular-nums">
               {formatRupiah(report.summary.nonCashTotal)}
             </p>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="Bagian laporan">
+      <div class="segment-track grid grid-cols-2 gap-1" role="tablist" aria-label="Bagian laporan">
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === 'transactions'}
           onclick={() => (activeTab = 'transactions')}
-          class="min-h-11 rounded-xl border text-sm font-medium {activeTab === 'transactions'
-            ? 'border-brand bg-brand text-white'
-            : 'border-line text-ink bg-white'}"
+          class="min-h-10 rounded-[10px] text-sm font-semibold transition-all {activeTab ===
+          'transactions'
+            ? 'segment-pill-active'
+            : 'text-muted hover:text-ink'}"
         >
           Transaksi ({report.transactions.length})
         </button>
@@ -197,9 +220,9 @@
           role="tab"
           aria-selected={activeTab === 'recap'}
           onclick={() => (activeTab = 'recap')}
-          class="min-h-11 rounded-xl border text-sm font-medium {activeTab === 'recap'
-            ? 'border-brand bg-brand text-white'
-            : 'border-line text-ink bg-white'}"
+          class="min-h-10 rounded-[10px] text-sm font-semibold transition-all {activeTab === 'recap'
+            ? 'segment-pill-active'
+            : 'text-muted hover:text-ink'}"
         >
           Rekap barang ({report.productRecap.length})
         </button>
@@ -219,13 +242,13 @@
                 <button
                   type="button"
                   onclick={() => openDetail(trx)}
-                  class="border-line hover:bg-brand-soft/40 flex w-full flex-col gap-1.5 rounded-lg border bg-white p-3 text-left transition-colors {isVoided
-                    ? 'opacity-75'
+                  class="card-surface hover:bg-brand-soft/30 flex w-full flex-col gap-1.5 rounded-2xl p-3.5 text-left transition-[transform,background-color] active:scale-[0.99] motion-reduce:transition-none {isVoided
+                    ? 'opacity-70'
                     : ''}"
                 >
                   <div class="flex items-center justify-between gap-2">
-                    <p class="text-muted min-w-0 truncate text-sm">
-                      <span class="text-ink font-semibold">#{trx.trxNo}</span>
+                    <p class="text-muted min-w-0 truncate text-xs font-medium">
+                      <span class="text-ink text-sm font-bold tabular-nums">#{trx.trxNo}</span>
                       <span> · {trx.time} · {trx.cashierName}</span>
                     </p>
                     <Badge tone={isVoided ? 'danger' : 'brand'}>
@@ -246,7 +269,7 @@
                     </span>
                   </div>
                   {#if isVoided && trx.voidReason}
-                    <p class="text-danger truncate text-xs">Alasan: {trx.voidReason}</p>
+                    <p class="text-danger truncate text-xs font-medium">Alasan: {trx.voidReason}</p>
                   {/if}
                 </button>
               </li>
@@ -259,17 +282,19 @@
           description="Rekap barang hanya menghitung transaksi yang selesai (tidak dibatalkan)."
         />
       {:else}
-        <ul class="border-line divide-line divide-y rounded-lg border bg-white">
+        <ul class="card-surface divide-line divide-y overflow-hidden rounded-2xl">
           {#each report.productRecap as row (row.productId)}
-            <li class="flex items-center justify-between gap-3 px-4 py-3">
+            <li class="flex items-center justify-between gap-3 px-4 py-3.5">
               <div class="min-w-0">
-                <p class="text-ink truncate text-sm font-medium">{row.productName}</p>
+                <p class="text-ink truncate text-sm font-semibold tracking-tight">
+                  {row.productName}
+                </p>
                 <p class="text-muted text-xs tabular-nums">
                   Terjual: {formatQty(row.qtyTotalMilli)}
                   {row.unit}
                 </p>
               </div>
-              <span class="text-ink shrink-0 text-sm font-semibold tabular-nums">
+              <span class="text-brand shrink-0 text-sm font-bold tabular-nums">
                 {formatRupiah(row.revenue)}
               </span>
             </li>
