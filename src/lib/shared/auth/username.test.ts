@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emailToUsername, usernameToEmail } from './username';
+import { emailToUsername, identifierToEmail, usernameToEmail } from './username';
 
 describe('usernameToEmail', () => {
   it('memetakan username ke email internal', () => {
@@ -27,6 +27,23 @@ describe('usernameToEmail', () => {
   it('menolak kosong atau spasi saja', () => {
     expect(usernameToEmail('')).toBeNull();
     expect(usernameToEmail('   ')).toBeNull();
+  });
+});
+
+describe('identifierToEmail', () => {
+  it('menerima username maupun email', () => {
+    expect(identifierToEmail('kasir1')).toBe('kasir1@biban.com');
+    expect(identifierToEmail('  KASIR1  ')).toBe('kasir1@biban.com');
+    expect(identifierToEmail('Fikri@Gmail.com')).toBe('fikri@gmail.com');
+    expect(identifierToEmail('kasir1@biban.com')).toBe('kasir1@biban.com');
+  });
+
+  it('menolak email atau username yang tidak valid', () => {
+    expect(identifierToEmail('')).toBeNull();
+    expect(identifierToEmail('ab')).toBeNull();
+    expect(identifierToEmail('salah@')).toBeNull();
+    expect(identifierToEmail('@domain.com')).toBeNull();
+    expect(identifierToEmail('a b@domain.com')).toBeNull();
   });
 });
 
