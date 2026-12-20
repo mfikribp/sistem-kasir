@@ -2,7 +2,7 @@ import { supabase } from '$lib/supabase/client';
 import type { Session } from '@supabase/supabase-js';
 import { getErrorMessage } from '../utils/errors';
 import { loginFailedMessage } from './messages';
-import { usernameToEmail } from './username';
+import { identifierToEmail } from './username';
 
 class AuthStore {
   /** true setelah sesi tersimpan selesai dibaca (aman dipakai untuk guard). */
@@ -39,8 +39,8 @@ async function start(): Promise<void> {
 
 export type SignInResult = { ok: true } | { ok: false; message: string };
 
-export async function signIn(username: string, password: string): Promise<SignInResult> {
-  const email = usernameToEmail(username);
+export async function signIn(identifier: string, password: string): Promise<SignInResult> {
+  const email = identifierToEmail(identifier);
   if (!email || password === '') {
     return { ok: false, message: loginFailedMessage() };
   }

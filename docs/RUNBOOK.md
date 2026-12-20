@@ -107,9 +107,12 @@ Memakai skrip admin lokal (membutuhkan `.env.admin` berisi `SUPABASE_URL` dan `S
 | Kebutuhan | Cara |
 |---|---|
 | Buat akun baru | `node scripts/create-user.mjs --username kasir1 --name "Andi"` (membuat email internal, auto-confirm, dan profil) |
+| Ubah username login | `node scripts/rename-username.mjs --username kasir1 --new-username kasir_andi` (mengubah email internal tanpa mengubah UUID maupun riwayat transaksi; `display_name` tetap terpisah di `profiles`) |
 | Reset password | `node scripts/reset-password.mjs --username kasir1` |
 | Nonaktifkan akun | `node scripts/ban-user.mjs --username kasir1` (atau tambah `--unban` untuk mengaktifkan kembali) |
 | Hapus akun | Hindari bila akun sudah punya transaksi; nonaktifkan saja (data riwayat memerlukan profil) |
+
+Catatan: halaman login menerima **username** (dipetakan ke `<username>@biban.com`) maupun **email** lengkap.
 
 ### HP hilang atau dicuri
 1. **Segera** nonaktifkan akun pemilik HP (tabel di atas), lalu buat ulang akun dengan password baru bila orangnya perlu lanjut bekerja.

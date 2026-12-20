@@ -18,7 +18,7 @@
     errorMessage = null;
 
     if (username.trim() === '' || password === '') {
-      errorMessage = 'Isi username dan password.';
+      errorMessage = 'Isi username atau email dan password.';
       return;
     }
 
@@ -85,16 +85,19 @@
         {signingOut ? 'Keluar...' : 'Keluar'}
       </button>
     {:else}
-      <p class="text-muted mt-1.5 text-sm">Masuk dengan username dan password.</p>
+      <p class="text-muted mt-1.5 text-sm">Masuk dengan username atau email dan password.</p>
 
       <form class="mt-6 flex flex-col gap-4" onsubmit={handleSubmit} novalidate>
         <div>
-          <label for="username" class="text-ink mb-1.5 block text-sm font-medium">Username</label>
+          <label for="username" class="text-ink mb-1.5 block text-sm font-medium"
+            >Username atau email</label
+          >
           <input
             id="username"
             name="username"
             type="text"
             bind:value={username}
+            placeholder="kasir1 atau email@domain.com"
             autocomplete="username"
             autocapitalize="none"
             autocorrect="off"
