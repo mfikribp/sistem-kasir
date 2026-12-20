@@ -97,7 +97,7 @@
             name="username"
             type="text"
             bind:value={username}
-            placeholder="kasir1 atau email@domain.com"
+            placeholder="username atau email@domain.com"
             autocomplete="username"
             autocapitalize="none"
             autocorrect="off"
