@@ -330,6 +330,21 @@ keepalive() returns boolean
 
 - `supabase/seed.sql`: ±60 barang contoh, termasuk ±10 barang `meter` dengan stok desimal.
 - Skrip terpisah (`supabase/seed_perf.sql`) membuat 10.000 barang dengan `generate_series` khusus uji performa (T-502). **Jangan dijalankan di project produksi.**
+- Untuk menghapus seluruh barang dummy beserta transaksi dan pergerakan stok:
+  di Supabase Dashboard > SQL Editor, jalankan dalam satu batch:
+  ```sql
+  set app.allow_dummy_cleanup = 'yes';
+  -- lanjutkan dengan seluruh isi supabase/cleanup_dummy.sql
+  ```
+  Atau melalui PowerShell:
+  ```bash
+  $sql = "set app.allow_dummy_cleanup = 'yes';`n" + (Get-Content -Raw supabase/cleanup_dummy.sql)
+  $sql | supabase db query --remote=xdfcnwpdwnzakhxdywuz --yes
+  ```
+  Skrip hanya menghapus SKU berawalan `SEED-` atau `PERF-`; akun pengguna dan skema database tidak dihapus.
+  Penghapusan objek Storage dilakukan terpisah karena Supabase melarang `DELETE` langsung pada tabel `storage.objects`.
+  Setelah SQL selesai, hasil `storage_path` dapat digunakan untuk menghapus berkas di Dashboard Supabase
+  > Storage > `product-images`, atau melalui Storage API.
 
 ## 8. Daftar tes pgTAP minimal (T-112)
 
