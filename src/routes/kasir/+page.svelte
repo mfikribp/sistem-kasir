@@ -172,16 +172,18 @@
   <title>Kasir · Kasir Toko</title>
 </svelte:head>
 
-<div class="topbar-glass sticky top-0 z-10 px-3.5 py-2.5">
-  <SearchBar
-    bind:value={search}
-    placeholder="Cari nama atau SKU..."
-    label="Cari barang"
-    onclear={clearSearch}
-  />
+<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
+  <div class="pointer-events-auto">
+    <SearchBar
+      bind:value={search}
+      placeholder="Cari nama atau SKU..."
+      label="Cari barang"
+      onclear={clearSearch}
+    />
+  </div>
 </div>
 
-<section aria-label="Daftar barang" aria-busy={loading} class={cart.count > 0 ? 'pb-28' : ''}>
+<section aria-label="Daftar barang" aria-busy={loading} class={cart.count > 0 ? 'pb-20' : ''}>
   {#if loading && items.length === 0}
     <div class="flex justify-center py-16">
       <Spinner size={28} label="Memuat barang" />

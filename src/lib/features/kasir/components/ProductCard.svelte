@@ -72,8 +72,12 @@
     <div class="mt-auto flex items-baseline justify-between gap-1 pt-0.5">
       <p class="text-brand text-base font-bold tabular-nums">{formatRupiah(product.price)}</p>
     </div>
-    <p class="text-muted text-xs tabular-nums">
+    <span
+      class="mt-0.5 inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums {outOfStock
+        ? 'bg-danger-soft text-danger'
+        : 'bg-stock-bg text-ink'}"
+    >
       {outOfStock ? 'Stok habis' : `Stok ${stockText}`}
-    </p>
+    </span>
   </div>
 </button>

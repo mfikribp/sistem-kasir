@@ -26,10 +26,12 @@
   }
 </script>
 
-<div class="relative flex items-center">
+<div
+  class="search-glass relative flex items-center rounded-full transition-[background-color,border-color,box-shadow]"
+>
   <label for={inputId} class="sr-only">{label}</label>
   <svg
-    class="text-muted pointer-events-none absolute left-3.5 size-5"
+    class="text-brand-strong pointer-events-none absolute left-4 size-5"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -50,14 +52,14 @@
     autocapitalize="off"
     spellcheck={false}
     enterkeyhint="search"
-    class="border-line bg-paper text-ink placeholder:text-muted focus:border-brand focus:ring-brand-ring h-12 w-full rounded-2xl border py-0 pr-12 pl-11 text-base transition-[border-color,background-color,box-shadow] focus:bg-white focus:ring-3 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+    class="text-ink placeholder:text-muted h-12 w-full rounded-full border-0 bg-transparent py-0 pr-12 pl-11.5 text-base focus:outline-none [&::-webkit-search-cancel-button]:hidden"
   />
   {#if value}
     <button
       type="button"
       aria-label="Hapus pencarian"
       onclick={clear}
-      class="text-muted hover:text-ink absolute right-1 flex size-10 items-center justify-center rounded-xl transition-colors"
+      class="text-muted hover:text-ink hover:bg-brand-soft/60 absolute right-1 flex size-10 items-center justify-center rounded-full transition-colors"
     >
       <svg
         class="size-4"

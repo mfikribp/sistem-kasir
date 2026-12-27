@@ -48,10 +48,18 @@
     <p class="text-ink line-clamp-2 text-sm leading-5 font-semibold tracking-tight">
       {product.name}
     </p>
-    <p class="text-muted truncate text-xs tabular-nums">
-      {#if product.sku}SKU {product.sku} ·
-      {/if}{stockText}
-    </p>
+    <div class="mt-1 flex flex-wrap items-center gap-1.5">
+      <span
+        class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums {outOfStock
+          ? 'bg-danger-soft text-danger'
+          : 'bg-stock-bg text-ink'}"
+      >
+        {stockText}
+      </span>
+      {#if product.sku}
+        <span class="text-muted truncate text-xs">SKU {product.sku}</span>
+      {/if}
+    </div>
   </div>
 
   <div class="flex shrink-0 flex-col items-end gap-1">

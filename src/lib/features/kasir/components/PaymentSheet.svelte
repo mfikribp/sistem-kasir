@@ -114,7 +114,7 @@
             disabled={total <= 0 || submitting}
             class="min-h-11 rounded-xl border px-2 text-sm font-semibold transition-colors disabled:opacity-50 {receivedText !==
               '' && receivedText === exactCashText
-              ? 'border-brand bg-brand-soft text-brand'
+              ? 'border-brand bg-brand-soft text-brand-strong'
               : 'border-line text-ink bg-surface hover:bg-paper'}"
             onclick={() => selectQuickCash(total)}
           >
@@ -127,7 +127,7 @@
               disabled={submitting}
               class="min-h-11 rounded-xl border px-2 text-sm font-semibold tabular-nums transition-colors disabled:opacity-50 {receivedText ===
               quickText
-                ? 'border-brand bg-brand-soft text-brand'
+                ? 'border-brand bg-brand-soft text-brand-strong'
                 : 'border-line text-ink bg-surface hover:bg-paper'}"
               onclick={() => selectQuickCash(amount)}
             >
@@ -150,7 +150,7 @@
       {#if summary.change !== null}
         <div class="bg-brand-soft flex items-center justify-between rounded-2xl px-4 py-3.5">
           <span class="text-ink text-sm font-semibold">Kembalian</span>
-          <span class="text-brand text-xl font-bold tracking-tight tabular-nums">
+          <span class="text-brand-strong text-xl font-bold tracking-tight tabular-nums">
             {formatRupiah(summary.change)}
           </span>
         </div>

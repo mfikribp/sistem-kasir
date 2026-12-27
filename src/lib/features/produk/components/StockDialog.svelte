@@ -180,7 +180,7 @@
             onclick={() => (reason = item.value)}
             class="min-h-11 rounded-lg border px-3 text-sm font-medium transition-colors {reason ===
             item.value
-              ? 'border-brand bg-brand-soft text-brand'
+              ? 'border-brand bg-brand-soft text-brand-strong'
               : 'border-line text-ink bg-white'}"
           >
             {item.label}

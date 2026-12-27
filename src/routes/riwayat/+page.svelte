@@ -57,25 +57,29 @@
   <title>Riwayat · Kasir Toko</title>
 </svelte:head>
 
-<div class="topbar-glass sticky top-0 z-10 flex items-center justify-between gap-3 px-4 py-3">
-  <div class="min-w-0">
-    <h1 class="text-ink text-lg font-bold tracking-tight">Riwayat hari ini</h1>
-    <p class="text-muted truncate text-xs font-medium">
-      {todayLabel}
-      {#if transactions.length > 0}
-        · {summary.completedCount} selesai{#if summary.voidedCount > 0}
-          · {summary.voidedCount} dibatalkan
-        {/if}
-      {/if}
-    </p>
-  </div>
-  <Button
-    variant="secondary"
-    loading={loading && transactions.length > 0}
-    onclick={() => void loadTransactions()}
+<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
+  <div
+    class="glass-bar pointer-events-auto flex items-center justify-between gap-3 rounded-[22px] px-3.5 py-2.5"
   >
-    Muat ulang
-  </Button>
+    <div class="min-w-0">
+      <h1 class="text-ink text-lg font-bold tracking-tight">Riwayat hari ini</h1>
+      <p class="text-muted truncate text-xs font-medium">
+        {todayLabel}
+        {#if transactions.length > 0}
+          · {summary.completedCount} selesai{#if summary.voidedCount > 0}
+            · {summary.voidedCount} dibatalkan
+          {/if}
+        {/if}
+      </p>
+    </div>
+    <Button
+      variant="secondary"
+      loading={loading && transactions.length > 0}
+      onclick={() => void loadTransactions()}
+    >
+      Muat ulang
+    </Button>
+  </div>
 </div>
 
 <section aria-label="Daftar transaksi hari ini" aria-busy={loading}>

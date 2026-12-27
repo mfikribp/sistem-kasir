@@ -4,9 +4,9 @@
   import { dismissToast, toastState, type ToastKind } from './toast.svelte';
 
   const kindClass: Record<ToastKind, string> = {
-    success: 'bg-ink text-white',
-    error: 'bg-danger text-white',
-    info: 'bg-ink text-white'
+    success: 'glass-toast-dark text-white',
+    error: 'glass-toast-danger text-white',
+    info: 'glass-toast-dark text-white'
   };
 
   const iconTint: Record<ToastKind, string> = {
@@ -25,7 +25,7 @@
 
 <div
   aria-live="polite"
-  class="pointer-events-none fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4"
+  class="pointer-events-none fixed inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4"
 >
   {#each toastState.items as toast (toast.id)}
     <div

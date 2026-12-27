@@ -77,26 +77,28 @@
   <title>Tambah barang · Kasir Toko</title>
 </svelte:head>
 
-<div class="topbar-glass sticky top-0 z-10 flex items-center gap-2 px-3 py-2">
-  <a
-    href={resolve('/produk')}
-    class="text-brand hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 items-center gap-1 rounded-xl px-2.5 text-sm font-semibold transition-colors"
-  >
-    <svg
-      class="size-4.5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
+<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
+  <div class="glass-bar pointer-events-auto flex items-center gap-2 rounded-full px-2 py-1">
+    <a
+      href={resolve('/produk')}
+      class="text-brand-strong hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 items-center gap-1 rounded-full px-2.5 text-sm font-semibold transition-colors"
     >
-      <path d="M15 18l-6-6 6-6" />
-    </svg>
-    <span>Kembali</span>
-  </a>
-  <h1 class="text-ink text-base font-bold tracking-tight">Tambah barang</h1>
+      <svg
+        class="size-4.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      <span>Kembali</span>
+    </a>
+    <h1 class="text-ink text-base font-bold tracking-tight">Tambah barang</h1>
+  </div>
 </div>
 
 <div class="p-3.5">

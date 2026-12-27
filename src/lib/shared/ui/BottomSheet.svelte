@@ -97,10 +97,10 @@
       aria-modal="true"
       aria-labelledby={titleId}
       tabindex="-1"
-      class="relative flex max-h-[88dvh] w-full max-w-xl flex-col rounded-t-3xl bg-paper shadow-[var(--shadow-sheet)] focus:outline-none"
+      class="glass-sheet relative flex max-h-[88dvh] w-full max-w-xl flex-col rounded-t-3xl focus:outline-none"
       transition:fly={{ y: 56, duration: motionDuration(220) }}
     >
-      <div class="flex shrink-0 flex-col bg-surface rounded-t-3xl border-b border-line">
+      <div class="border-line bg-surface flex shrink-0 flex-col rounded-t-3xl border-b">
         <div class="flex justify-center pt-2.5 pb-1" aria-hidden="true">
           <span class="h-1 w-10 rounded-full bg-line-strong"></span>
         </div>

@@ -49,7 +49,7 @@
 </svelte:head>
 
 <main class="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-5 py-10">
-  <div class="card-surface rounded-3xl p-6">
+  <div class="glass-bar rounded-3xl p-6">
     <div
       class="bg-brand mb-4 flex size-12 items-center justify-center rounded-2xl text-white shadow-xs"
       aria-hidden="true"

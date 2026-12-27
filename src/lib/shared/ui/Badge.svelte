@@ -12,7 +12,7 @@
 
   const tones: Record<Tone, string> = {
     neutral: 'border border-line bg-paper text-muted',
-    brand: 'bg-brand-soft text-brand',
+    brand: 'bg-brand-soft text-brand-strong',
     danger: 'bg-danger-soft text-danger'
   };
 </script>

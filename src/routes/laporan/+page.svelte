@@ -88,67 +88,69 @@
   <title>Laporan · Kasir Toko</title>
 </svelte:head>
 
-<div class="topbar-glass sticky top-0 z-10 flex flex-col gap-2.5 px-3.5 py-3">
-  <div class="flex items-center justify-between gap-2">
-    <div class="min-w-0">
-      <h1 class="text-ink text-lg font-bold tracking-tight">Laporan harian</h1>
-      <p class="text-muted truncate text-xs font-medium">{formattedDate} (WIB)</p>
+<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
+  <div class="glass-bar pointer-events-auto flex flex-col gap-2.5 rounded-[22px] p-3">
+    <div class="flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-ink text-lg font-bold tracking-tight">Laporan harian</h1>
+        <p class="text-muted truncate text-xs font-medium">{formattedDate} (WIB)</p>
+      </div>
+      <Button
+        variant="primary"
+        loading={exporting}
+        disabled={loading || !report || report.transactions.length === 0}
+        onclick={handleExport}
+      >
+        Bagikan CSV
+      </Button>
     </div>
-    <Button
-      variant="primary"
-      loading={exporting}
-      disabled={loading || !report || report.transactions.length === 0}
-      onclick={handleExport}
-    >
-      Bagikan CSV
-    </Button>
-  </div>
 
-  <div class="flex items-center gap-2">
-    <button
-      type="button"
-      aria-label="Hari sebelumnya"
-      onclick={() => shiftDate(-1)}
-      class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96]"
-    >
-      <svg
-        class="size-4.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        aria-label="Hari sebelumnya"
+        onclick={() => shiftDate(-1)}
+        class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96]"
       >
-        <path d="M15 18l-6-6 6-6" />
-      </svg>
-    </button>
-    <input
-      type="date"
-      aria-label="Pilih tanggal laporan"
-      bind:value={selectedDate}
-      class="border-line bg-surface text-ink focus:border-brand focus:ring-brand-ring h-11 min-w-0 flex-1 rounded-xl border px-3 text-base font-medium focus:ring-3 focus:outline-none"
-    />
-    <button
-      type="button"
-      aria-label="Hari berikutnya"
-      onclick={() => shiftDate(1)}
-      class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96]"
-    >
-      <svg
-        class="size-4.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+        <svg
+          class="size-4.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <input
+        type="date"
+        aria-label="Pilih tanggal laporan"
+        bind:value={selectedDate}
+        class="border-line bg-surface text-ink focus:border-brand focus:ring-brand-ring h-11 min-w-0 flex-1 rounded-xl border px-3 text-base font-medium focus:ring-3 focus:outline-none"
+      />
+      <button
+        type="button"
+        aria-label="Hari berikutnya"
+        onclick={() => shiftDate(1)}
+        class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96]"
       >
-        <path d="M9 18l6-6-6-6" />
-      </svg>
-    </button>
+        <svg
+          class="size-4.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -170,7 +172,7 @@
         <p role="alert" class="text-danger text-sm">{error}</p>
       {/if}
 
-      <div class="bg-brand rounded-2xl p-4 text-white shadow-[var(--shadow-float)]">
+      <div class="glass-primary rounded-2xl p-4 text-white">
         <p class="text-xs font-medium text-white/80">Total omzet (selesai)</p>
         <p class="mt-1 text-3xl font-bold tracking-tight tabular-nums">
           {formatRupiah(report.summary.total)}

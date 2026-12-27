@@ -4,27 +4,30 @@
   /* Performa dulu: tanpa web font, pakai font sistem HP. */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  --color-ink: #111c17;
-  --color-muted: #52615a;
-  --color-paper: #f3f5f3;
+  --color-ink: #03045e;
+  --color-muted: #3d5475;
+  --color-paper: #f2f9fc;
   --color-surface: #ffffff;
-  --color-line: #e2e7e4;
-  --color-line-strong: #cdd5d0;
-  --color-brand: #0b6e4f;
-  --color-brand-hover: #095a41;
-  --color-brand-soft: #e6f4ee;
-  --color-brand-ring: #0b6e4f33;
+  --color-line: #d6ecf3;
+  --color-line-strong: #90e0ef;
+  --color-brand: #0077b6;
+  --color-brand-hover: #005f92;
+  --color-brand-strong: #005f92;
+  --color-brand-accent: #00b4d8;
+  --color-brand-soft: #caf0f8;
+  --color-stock-bg: #e3f6fc;
+  --color-brand-ring: #00b4d84d;
   --color-danger: #b42318;
   --color-danger-soft: #fef2f2;
   --color-warn: #b45309;
   --color-warn-soft: #fef3c7;
 
-  /* Elevasi lembut tanpa halo dekoratif */
-  --shadow-card: 0 1px 2px rgba(17, 28, 23, 0.05), 0 0 0 1px rgba(17, 28, 23, 0.04);
-  --shadow-card-active: 0 1px 2px rgba(17, 28, 23, 0.08);
-  --shadow-float: 0 10px 28px -8px rgba(11, 110, 79, 0.38), 0 2px 6px rgba(17, 28, 23, 0.08);
-  --shadow-sheet: 0 -10px 32px -6px rgba(17, 28, 23, 0.16);
-  --shadow-nav: 0 -1px 0 rgba(17, 28, 23, 0.06), 0 -6px 20px -12px rgba(17, 28, 23, 0.12);
+  /* Elevasi bernuansa navy & ocean blue tanpa halo berlebihan */
+  --shadow-card: 0 1px 2px rgba(3, 4, 94, 0.05), 0 0 0 1px rgba(3, 4, 94, 0.05);
+  --shadow-card-active: 0 1px 3px rgba(3, 4, 94, 0.1);
+  --shadow-float: 0 12px 28px -8px rgba(0, 119, 182, 0.42), 0 4px 10px -2px rgba(3, 4, 94, 0.1);
+  --shadow-sheet: 0 -10px 32px -6px rgba(3, 4, 94, 0.18);
+  --shadow-nav: 0 10px 28px -8px rgba(3, 4, 94, 0.16), 0 2px 8px -2px rgba(0, 119, 182, 0.1);
 }
 
 @layer base {
@@ -47,7 +50,7 @@
 
   ::selection {
     background: var(--color-brand-soft);
-    color: var(--color-brand);
+    color: var(--color-ink);
   }
 
   /* 16px mencegah zoom otomatis di iOS saat input difokuskan */
@@ -76,21 +79,98 @@
 }
 
 .topbar-glass {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-line);
 }
 
+/* Material iOS: blur kuat + tint setengah pekat, isi di belakang jadi kabur warna tanpa terbaca. */
+.glass-ios {
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
 .nav-glass {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-nav);
+  background-color: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    var(--shadow-nav),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(3, 4, 94, 0.05);
+  --glass-fallback: var(--color-surface);
+}
+
+.search-glass {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 8px 20px -8px rgba(3, 4, 94, 0.14),
+    0 2px 6px -2px rgba(0, 119, 182, 0.08);
+}
+
+.search-glass:focus-within {
+  background: var(--color-surface);
+  border-color: var(--color-brand);
+  box-shadow:
+    0 0 0 3px var(--color-brand-ring),
+    0 8px 22px -8px rgba(0, 119, 182, 0.2);
+}
+
+.glass-bar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 8px 22px -10px rgba(3, 4, 94, 0.14),
+    0 2px 6px -2px rgba(0, 119, 182, 0.08);
+}
+
+.glass-sheet {
+  background: var(--color-paper);
+  border-top: 1px solid var(--color-line);
+  box-shadow: var(--shadow-sheet);
+}
+
+.glass-primary {
+  background: var(--color-brand);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-float);
+}
+
+.glass-primary:hover {
+  background: var(--color-brand-hover);
+}
+
+.glass-float-brand {
+  background-color: rgba(0, 119, 182, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(3, 4, 94, 0.12);
+  --glass-fallback: var(--color-brand);
+}
+
+.glass-float-brand:hover {
+  background-color: rgba(0, 95, 146, 0.84);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass-ios {
+    background-color: var(--glass-fallback);
+  }
+}
+
+.glass-toast-dark {
+  background: var(--color-ink);
+  border: 1px solid transparent;
+}
+
+.glass-toast-danger {
+  background: var(--color-danger);
+  border: 1px solid transparent;
 }
 
 .segment-track {
-  background: #e9edeb;
+  background: #e1f2f8;
   padding: 4px;
   border-radius: 14px;
 }
@@ -99,6 +179,6 @@
   background: var(--color-surface);
   color: var(--color-ink);
   box-shadow:
-    0 1px 3px rgba(17, 28, 23, 0.1),
-    0 0 0 1px rgba(17, 28, 23, 0.03);
+    0 1px 3px rgba(3, 4, 94, 0.1),
+    0 0 0 1px rgba(3, 4, 94, 0.04);
 }

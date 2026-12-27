@@ -122,15 +122,17 @@
   <title>Produk · Kasir Toko</title>
 </svelte:head>
 
-<div class="topbar-glass sticky top-0 z-10 flex flex-col gap-2.5 px-3.5 py-2.5">
-  <SearchBar
-    bind:value={search}
-    placeholder="Cari nama atau SKU..."
-    label="Cari barang"
-    onclear={clearSearch}
-  />
+<div class="pointer-events-none sticky top-0 z-10 flex flex-col gap-2 px-3.5 pt-2.5 pb-1.5">
+  <div class="pointer-events-auto">
+    <SearchBar
+      bind:value={search}
+      placeholder="Cari nama atau SKU..."
+      label="Cari barang"
+      onclear={clearSearch}
+    />
+  </div>
 
-  <div class="flex items-center gap-2">
+  <div class="glass-bar pointer-events-auto flex items-center gap-2 rounded-[20px] p-1.5">
     <div
       class="segment-track flex min-w-0 flex-1 gap-1"
       role="group"

@@ -114,19 +114,23 @@
   <title>Ubah barang · Kasir Toko</title>
 </svelte:head>
 
-<div class="border-line flex items-center justify-between gap-2 border-b bg-white px-4 py-2">
-  <div class="flex min-w-0 items-center gap-2">
-    <a
-      href={resolve('/produk')}
-      class="text-brand inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-lg px-2 text-sm font-medium"
-    >
-      ← Kembali
-    </a>
-    <h1 class="text-ink truncate text-base font-semibold">Ubah barang</h1>
+<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
+  <div
+    class="glass-bar pointer-events-auto flex items-center justify-between gap-2 rounded-full px-2 py-1 pr-3.5"
+  >
+    <div class="flex min-w-0 items-center gap-2">
+      <a
+        href={resolve('/produk')}
+        class="text-brand-strong hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-full px-2.5 text-sm font-semibold transition-colors"
+      >
+        ← Kembali
+      </a>
+      <h1 class="text-ink truncate text-base font-bold tracking-tight">Ubah barang</h1>
+    </div>
+    {#if item && !item.isActive}
+      <Badge tone="neutral">Arsip</Badge>
+    {/if}
   </div>
-  {#if item && !item.isActive}
-    <Badge tone="neutral">Arsip</Badge>
-  {/if}
 </div>
 
 {#if loading}
@@ -159,7 +163,7 @@
 {:else}
   <div class="px-4 py-4">
     <div
-      class="border-line bg-paper mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-2.5"
+      class="border-line-strong/60 bg-stock-bg mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5"
     >
       <div class="min-w-0">
         <p class="text-muted text-sm">Stok saat ini</p>

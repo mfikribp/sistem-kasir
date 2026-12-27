@@ -105,14 +105,16 @@
   <title>Riwayat stok · Kasir Toko</title>
 </svelte:head>
 
-<div class="border-line sticky top-0 z-10 flex items-center gap-2 border-b bg-white px-4 py-2">
-  <a
-    href={resolve('/produk/[id]', { id: productId })}
-    class="text-brand inline-flex min-h-11 min-w-11 items-center rounded-lg px-2 text-sm font-medium"
-  >
-    ← Kembali
-  </a>
-  <h1 class="text-ink truncate text-base font-semibold">Riwayat stok</h1>
+<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
+  <div class="glass-bar pointer-events-auto flex items-center gap-2 rounded-full px-2 py-1">
+    <a
+      href={resolve('/produk/[id]', { id: productId })}
+      class="text-brand-strong hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 items-center rounded-full px-2.5 text-sm font-semibold transition-colors"
+    >
+      ← Kembali
+    </a>
+    <h1 class="text-ink truncate text-base font-bold tracking-tight">Riwayat stok</h1>
+  </div>
 </div>
 
 {#if loading}

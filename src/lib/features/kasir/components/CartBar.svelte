@@ -12,12 +12,12 @@
 
 {#if count > 0}
   <div
-    class="pointer-events-none fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 px-3.5"
+    class="pointer-events-none fixed inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-20 px-3.5"
   >
     <button
       type="button"
       onclick={onopen}
-      class="bg-brand hover:bg-brand-hover pointer-events-auto mx-auto flex min-h-14 w-full max-w-xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-left text-white shadow-[var(--shadow-float)] transition-[transform,background-color] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100"
+      class="glass-float-brand glass-ios pointer-events-auto mx-auto flex min-h-14 w-full max-w-xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-left text-white transition-[transform,background-color] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100"
     >
       <div class="flex min-w-0 items-center gap-3">
         <span
