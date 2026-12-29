@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addQuickCashInput,
   buildPaymentConfirm,
   evaluatePayment,
   formatQuickCashInput,
@@ -117,6 +118,48 @@ describe('formatQuickCashInput & QUICK_CASH_AMOUNTS', () => {
 
     expect(formatQuickCashInput(Number.NaN)).toBe('');
     expect(formatQuickCashInput(-1)).toBe('');
+  });
+});
+
+describe('addQuickCashInput', () => {
+  it('menambah nominal cepat ke input kosong maupun yang sudah terisi', () => {
+    const first = addQuickCashInput('', 100_000);
+    expect(first).toBe('100.000');
+
+    const second = addQuickCashInput(first, 100_000);
+    expect(second).toBe('200.000');
+
+    expect(addQuickCashInput(second, 50_000)).toBe('250.000');
+  });
+
+  it('menambah nominal cepat ke angka yang diketik manual', () => {
+    expect(addQuickCashInput('29.000', 100_000)).toBe('129.000');
+    expect(addQuickCashInput('15.000', 50_000)).toBe('65.000');
+  });
+
+  it('skenario total Rp129.000: 1x Rp100.000 kurang Rp29.000, 2x kembalian Rp71.000, kosongkan nonaktif', () => {
+    const once = addQuickCashInput('', 100_000);
+    expect(once).toBe('100.000');
+    const evalOnce = evaluatePayment(129_000, 'cash', once);
+    expect(evalOnce.canSubmit).toBe(false);
+    expect(evalOnce.shortfall).toBe(29_000);
+    expect(paymentErrorMessage('AMOUNT_TOO_LOW', evalOnce.shortfall)).toBe('Uang kurang Rp29.000');
+
+    const twice = addQuickCashInput(once, 100_000);
+    expect(twice).toBe('200.000');
+    const evalTwice = evaluatePayment(129_000, 'cash', twice);
+    expect(evalTwice.canSubmit).toBe(true);
+    expect(evalTwice.change).toBe(71_000);
+
+    const cleared = evaluatePayment(129_000, 'cash', '');
+    expect(cleared.canSubmit).toBe(false);
+    expect(cleared.change).toBeNull();
+    expect(cleared.error).toBe('AMOUNT_REQUIRED');
+  });
+
+  it('nilai tambahan tidak valid mempertahankan teks saat ini', () => {
+    expect(addQuickCashInput('50.000', -1)).toBe('50.000');
+    expect(addQuickCashInput('50.000', Number.NaN)).toBe('50.000');
   });
 });
 
