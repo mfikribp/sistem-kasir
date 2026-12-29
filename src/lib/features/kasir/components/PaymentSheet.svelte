@@ -5,6 +5,7 @@
   import { formatRupiah } from '$shared/utils/money';
   import type { PaymentConfirmPayload, PaymentMethod } from '../payment';
   import {
+    addQuickCashInput,
     buildPaymentConfirm,
     evaluatePayment,
     formatQuickCashInput,
@@ -15,30 +16,21 @@
   interface Props {
     open?: boolean;
     total: number;
-    submitting?: boolean;
-    error?: string;
     onconfirm?: (payload: PaymentConfirmPayload) => void;
-    onclearerror?: () => void;
   }
 
-  let {
-    open = $bindable(false),
-    total,
-    submitting = false,
-    error = '',
-    onconfirm,
-    onclearerror
-  }: Props = $props();
+  let { open = $bindable(false), total, onconfirm }: Props = $props();
 
   let method = $state<PaymentMethod>('cash');
   let receivedText = $state('');
+  let tapCounts = $state<Record<number, number>>({});
 
-  // Reset pilihan dan input tiap kali panel pembayaran dibuka ulang.
+  // Reset pilihan, input, dan hitungan ketukan saat panel dibuka maupun ditutup.
   $effect(() => {
-    if (open) {
-      method = 'cash';
-      receivedText = '';
-    }
+    void open;
+    method = 'cash';
+    receivedText = '';
+    tapCounts = {};
   });
 
   const summary = $derived(evaluatePayment(total, method, receivedText));
@@ -48,58 +40,64 @@
       : ''
   );
   const exactCashText = $derived(formatQuickCashInput(total));
+  const hasTapCounts = $derived(Object.values(tapCounts).some((count) => count > 0));
 
-  function selectMethod(next: PaymentMethod) {
-    if (submitting) return;
-    method = next;
-    onclearerror?.();
+  function selectExactCash() {
+    receivedText = formatQuickCashInput(total);
+    tapCounts = {};
   }
 
-  function selectQuickCash(amount: number) {
-    if (submitting) return;
-    receivedText = formatQuickCashInput(amount);
-    onclearerror?.();
+  function addQuickCash(amount: number) {
+    receivedText = addQuickCashInput(receivedText, amount);
+    tapCounts = { ...tapCounts, [amount]: (tapCounts[amount] ?? 0) + 1 };
+  }
+
+  function clearReceived() {
+    receivedText = '';
+    tapCounts = {};
+  }
+
+  function handleManualInput(next: string) {
+    if (next !== receivedText) {
+      receivedText = next;
+      tapCounts = {};
+    }
   }
 
   function handleConfirm() {
-    if (submitting) return;
     const payload = buildPaymentConfirm(total, method, receivedText);
     if (!payload) return;
     onconfirm?.(payload);
   }
 </script>
 
-<BottomSheet bind:open title="Pembayaran" dismissible={!submitting}>
+<BottomSheet bind:open title="Pembayaran">
   <div class="flex flex-col gap-4">
-    <div
-      class="bg-brand flex items-center justify-between rounded-2xl px-4 py-3.5 text-white shadow-xs"
-    >
-      <span class="text-sm font-medium text-white/85">Total belanja</span>
-      <span class="text-2xl font-bold tracking-tight tabular-nums">{formatRupiah(total)}</span>
+    <div class="border-line flex items-center justify-between rounded-lg border bg-white px-4 py-3">
+      <span class="text-muted text-sm font-medium">Total belanja</span>
+      <span class="text-ink text-xl font-bold tabular-nums">{formatRupiah(total)}</span>
     </div>
 
-    <div class="segment-track grid grid-cols-2 gap-1" role="group" aria-label="Metode pembayaran">
+    <div class="grid grid-cols-2 gap-2" role="group" aria-label="Metode pembayaran">
       <button
         type="button"
         aria-pressed={method === 'cash'}
-        disabled={submitting}
-        class="min-h-11 rounded-[10px] px-3 text-sm font-semibold transition-all disabled:opacity-50 {method ===
+        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors {method ===
         'cash'
-          ? 'segment-pill-active'
-          : 'text-muted hover:text-ink'}"
-        onclick={() => selectMethod('cash')}
+          ? 'border-brand bg-brand-soft text-brand'
+          : 'border-line text-ink bg-white'}"
+        onclick={() => (method = 'cash')}
       >
         Tunai
       </button>
       <button
         type="button"
         aria-pressed={method === 'non_cash'}
-        disabled={submitting}
-        class="min-h-11 rounded-[10px] px-3 text-sm font-semibold transition-all disabled:opacity-50 {method ===
+        class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors {method ===
         'non_cash'
-          ? 'segment-pill-active'
-          : 'text-muted hover:text-ink'}"
-        onclick={() => selectMethod('non_cash')}
+          ? 'border-brand bg-brand-soft text-brand'
+          : 'border-line text-ink bg-white'}"
+        onclick={() => (method = 'non_cash')}
       >
         Non tunai
       </button>
@@ -111,52 +109,69 @@
         <div class="grid grid-cols-3 gap-2">
           <button
             type="button"
-            disabled={total <= 0 || submitting}
-            class="min-h-11 rounded-xl border px-2 text-sm font-semibold transition-colors disabled:opacity-50 {receivedText !==
-              '' && receivedText === exactCashText
-              ? 'border-brand bg-brand-soft text-brand-strong'
-              : 'border-line text-ink bg-surface hover:bg-paper'}"
-            onclick={() => selectQuickCash(total)}
+            disabled={total <= 0}
+            class="min-h-11 rounded-lg border px-2 text-sm font-medium transition-colors disabled:opacity-50 {receivedText !==
+              '' &&
+            receivedText === exactCashText &&
+            !hasTapCounts
+              ? 'border-brand bg-brand-soft text-brand'
+              : 'border-line text-ink bg-white'}"
+            onclick={selectExactCash}
           >
             Uang pas
           </button>
           {#each QUICK_CASH_AMOUNTS as amount (amount)}
-            {@const quickText = formatQuickCashInput(amount)}
+            {@const count = tapCounts[amount] ?? 0}
             <button
               type="button"
-              disabled={submitting}
-              class="min-h-11 rounded-xl border px-2 text-sm font-semibold tabular-nums transition-colors disabled:opacity-50 {receivedText ===
-              quickText
-                ? 'border-brand bg-brand-soft text-brand-strong'
-                : 'border-line text-ink bg-surface hover:bg-paper'}"
-              onclick={() => selectQuickCash(amount)}
+              class="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border px-1.5 text-sm font-medium tabular-nums transition-colors {count >
+              0
+                ? 'border-brand bg-brand-soft text-brand'
+                : 'border-line text-ink bg-white'}"
+              onclick={() => addQuickCash(amount)}
             >
-              {formatRupiah(amount)}
+              <span>{formatRupiah(amount)}</span>
+              {#if count >= 2}
+                <span class="text-xs font-semibold">{count}×</span>
+              {/if}
             </button>
           {/each}
         </div>
       </div>
 
-      <InputAngka
-        label="Uang diterima"
-        mode="rupiah"
-        bind:value={receivedText}
-        error={amountError}
-        disabled={submitting}
-        placeholder="0"
-        enterkeyhint="done"
-      />
+      <div class="relative">
+        <InputAngka
+          label="Uang diterima"
+          mode="rupiah"
+          bind:value={() => receivedText, handleManualInput}
+          error={amountError}
+          placeholder="0"
+          enterkeyhint="done"
+          class="pr-12"
+        />
+        <button
+          type="button"
+          aria-label="Kosongkan uang diterima"
+          disabled={receivedText === ''}
+          onclick={clearReceived}
+          class="text-muted hover:text-ink absolute top-7 right-0.5 flex min-h-11 min-w-11 items-center justify-center rounded-lg text-base transition-colors disabled:pointer-events-none disabled:opacity-30"
+        >
+          ✕
+        </button>
+      </div>
 
       {#if summary.change !== null}
-        <div class="bg-brand-soft flex items-center justify-between rounded-2xl px-4 py-3.5">
-          <span class="text-ink text-sm font-semibold">Kembalian</span>
-          <span class="text-brand-strong text-xl font-bold tracking-tight tabular-nums">
+        <div
+          class="border-brand/30 bg-brand-soft flex items-center justify-between rounded-lg border px-4 py-3"
+        >
+          <span class="text-ink text-sm font-medium">Kembalian</span>
+          <span class="text-brand text-lg font-bold tabular-nums">
             {formatRupiah(summary.change)}
           </span>
         </div>
       {/if}
     {:else}
-      <p class="card-surface text-muted rounded-2xl px-4 py-3.5 text-sm leading-relaxed">
+      <p class="border-line text-muted rounded-lg border bg-white px-4 py-3 text-sm">
         Pembayaran non tunai sesuai total belanja, tanpa kembalian.
       </p>
     {/if}
@@ -166,20 +181,9 @@
         {paymentErrorMessage('EMPTY_CART')}
       </p>
     {/if}
-
-    {#if error}
-      <div
-        role="alert"
-        class="bg-danger-soft text-danger rounded-2xl px-3.5 py-3 text-sm font-medium"
-      >
-        {error}
-      </div>
-    {/if}
   </div>
 
   <div class="border-line bg-paper sticky bottom-0 -mx-4 mt-4 border-t px-4 pt-3 pb-1">
-    <Button fullWidth loading={submitting} disabled={!summary.canSubmit} onclick={handleConfirm}>
-      Selesai
-    </Button>
+    <Button fullWidth disabled={!summary.canSubmit} onclick={handleConfirm}>Selesai</Button>
   </div>
 </BottomSheet>

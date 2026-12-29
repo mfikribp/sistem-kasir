@@ -31,6 +31,16 @@ export function formatQuickCashInput(amount: number): string {
   return formatRupiah(amount).slice(2);
 }
 
+/** Tambah nominal cepat ke teks uang diterima saat ini ("100.000" + 100000 -> "200.000"). */
+export function addQuickCashInput(currentText: string, amount: number): string {
+  if (!Number.isSafeInteger(amount) || amount < 0) return currentText;
+  const trimmed = currentText.trim();
+  const base = trimmed === '' ? 0 : (parseRupiah(trimmed) ?? 0);
+  const next = base + amount;
+  if (!Number.isSafeInteger(next)) return currentText;
+  return formatQuickCashInput(next);
+}
+
 /**
  * Hitung status validasi, uang diterima, kembalian, atau kekurangan bayar.
  * Memakai `parseRupiah` dan `changeFor` dari money.ts (BR-04, BR-05).
