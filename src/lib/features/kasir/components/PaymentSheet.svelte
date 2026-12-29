@@ -16,10 +16,20 @@
   interface Props {
     open?: boolean;
     total: number;
+    submitting?: boolean;
+    error?: string;
     onconfirm?: (payload: PaymentConfirmPayload) => void;
+    onclearerror?: () => void;
   }
 
-  let { open = $bindable(false), total, onconfirm }: Props = $props();
+  let {
+    open = $bindable(false),
+    total,
+    submitting = false,
+    error = '',
+    onconfirm,
+    onclearerror
+  }: Props = $props();
 
   let method = $state<PaymentMethod>('cash');
   let receivedText = $state('');
@@ -42,36 +52,51 @@
   const exactCashText = $derived(formatQuickCashInput(total));
   const hasTapCounts = $derived(Object.values(tapCounts).some((count) => count > 0));
 
+  function selectMethod(next: PaymentMethod) {
+    if (submitting) return;
+    method = next;
+    onclearerror?.();
+  }
+
   function selectExactCash() {
+    if (submitting) return;
     receivedText = formatQuickCashInput(total);
     tapCounts = {};
+    onclearerror?.();
   }
 
   function addQuickCash(amount: number) {
+    if (submitting) return;
     receivedText = addQuickCashInput(receivedText, amount);
     tapCounts = { ...tapCounts, [amount]: (tapCounts[amount] ?? 0) + 1 };
+    onclearerror?.();
   }
 
   function clearReceived() {
+    if (submitting) return;
     receivedText = '';
     tapCounts = {};
+    onclearerror?.();
   }
 
   function handleManualInput(next: string) {
+    if (submitting) return;
     if (next !== receivedText) {
       receivedText = next;
       tapCounts = {};
+      onclearerror?.();
     }
   }
 
   function handleConfirm() {
+    if (submitting) return;
     const payload = buildPaymentConfirm(total, method, receivedText);
     if (!payload) return;
     onconfirm?.(payload);
   }
 </script>
 
-<BottomSheet bind:open title="Pembayaran">
+<BottomSheet bind:open title="Pembayaran" dismissible={!submitting}>
   <div class="flex flex-col gap-4">
     <div class="border-line flex items-center justify-between rounded-lg border bg-white px-4 py-3">
       <span class="text-muted text-sm font-medium">Total belanja</span>
@@ -82,22 +107,24 @@
       <button
         type="button"
         aria-pressed={method === 'cash'}
+        disabled={submitting}
         class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors {method ===
         'cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'cash')}
+        onclick={() => selectMethod('cash')}
       >
         Tunai
       </button>
       <button
         type="button"
         aria-pressed={method === 'non_cash'}
+        disabled={submitting}
         class="min-h-12 rounded-lg border px-3 text-base font-medium transition-colors {method ===
         'non_cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'non_cash')}
+        onclick={() => selectMethod('non_cash')}
       >
         Non tunai
       </button>
@@ -109,7 +136,7 @@
         <div class="grid grid-cols-3 gap-2">
           <button
             type="button"
-            disabled={total <= 0}
+            disabled={total <= 0 || submitting}
             class="min-h-11 rounded-lg border px-2 text-sm font-medium transition-colors disabled:opacity-50 {receivedText !==
               '' &&
             receivedText === exactCashText &&
@@ -124,6 +151,7 @@
             {@const count = tapCounts[amount] ?? 0}
             <button
               type="button"
+              disabled={submitting}
               class="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border px-1.5 text-sm font-medium tabular-nums transition-colors {count >
               0
                 ? 'border-brand bg-brand-soft text-brand'
@@ -145,6 +173,7 @@
           mode="rupiah"
           bind:value={() => receivedText, handleManualInput}
           error={amountError}
+          disabled={submitting}
           placeholder="0"
           enterkeyhint="done"
           class="pr-12"
@@ -152,7 +181,7 @@
         <button
           type="button"
           aria-label="Kosongkan uang diterima"
-          disabled={receivedText === ''}
+          disabled={receivedText === '' || submitting}
           onclick={clearReceived}
           class="text-muted hover:text-ink absolute top-7 right-0.5 flex min-h-11 min-w-11 items-center justify-center rounded-lg text-base transition-colors disabled:pointer-events-none disabled:opacity-30"
         >
@@ -181,9 +210,20 @@
         {paymentErrorMessage('EMPTY_CART')}
       </p>
     {/if}
+
+    {#if error}
+      <div
+        role="alert"
+        class="border-danger/30 bg-danger-soft text-danger rounded-lg border px-3 py-2.5 text-sm font-medium"
+      >
+        {error}
+      </div>
+    {/if}
   </div>
 
   <div class="border-line bg-paper sticky bottom-0 -mx-4 mt-4 border-t px-4 pt-3 pb-1">
-    <Button fullWidth disabled={!summary.canSubmit} onclick={handleConfirm}>Selesai</Button>
+    <Button fullWidth loading={submitting} disabled={!summary.canSubmit} onclick={handleConfirm}
+      >Selesai</Button
+    >
   </div>
 </BottomSheet>
