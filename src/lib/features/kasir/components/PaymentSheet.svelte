@@ -3,6 +3,7 @@
   import Button from '$shared/ui/Button.svelte';
   import InputAngka from '$shared/ui/InputAngka.svelte';
   import { formatRupiah } from '$shared/utils/money';
+  import { untrack } from 'svelte';
   import type { PaymentConfirmPayload, PaymentMethod } from '../payment';
   import {
     addQuickCashInput,
@@ -16,21 +17,41 @@
   interface Props {
     open?: boolean;
     total: number;
-    onconfirm?: (payload: PaymentConfirmPayload) => void;
+    submitting?: boolean;
+    error?: string;
+    onclearerror?: () => void;
+    onconfirm?: (payload: PaymentConfirmPayload) => void | Promise<void>;
   }
 
-  let { open = $bindable(false), total, onconfirm }: Props = $props();
+  let {
+    open = $bindable(false),
+    total,
+    submitting = false,
+    error = '',
+    onclearerror,
+    onconfirm
+  }: Props = $props();
 
   let method = $state<PaymentMethod>('cash');
   let receivedText = $state('');
   let tapCounts = $state<Record<number, number>>({});
+  let wasOpen = false;
 
-  // Reset pilihan, input, dan hitungan ketukan saat panel dibuka maupun ditutup.
+  // Reset pilihan dan input saat panel dibuka/ditutup; bersihkan error hanya saat panel ditutup.
+  // Error atau submitting yang berubah saat panel tetap terbuka tidak mereset uang diterima.
   $effect(() => {
-    void open;
-    method = 'cash';
-    receivedText = '';
-    tapCounts = {};
+    const isOpen = open;
+    if (isOpen && !wasOpen) {
+      method = 'cash';
+      receivedText = '';
+      tapCounts = {};
+    } else if (!isOpen && wasOpen) {
+      method = 'cash';
+      receivedText = '';
+      tapCounts = {};
+      untrack(() => onclearerror?.());
+    }
+    wasOpen = isOpen;
   });
 
   const summary = $derived(evaluatePayment(total, method, receivedText));
@@ -42,29 +63,40 @@
   const exactCashText = $derived(formatQuickCashInput(total));
   const hasTapCounts = $derived(Object.values(tapCounts).some((count) => count > 0));
 
+  function selectMethod(nextMethod: PaymentMethod) {
+    if (method === nextMethod) return;
+    method = nextMethod;
+    onclearerror?.();
+  }
+
   function selectExactCash() {
     receivedText = formatQuickCashInput(total);
     tapCounts = {};
+    onclearerror?.();
   }
 
   function addQuickCash(amount: number) {
     receivedText = addQuickCashInput(receivedText, amount);
     tapCounts = { ...tapCounts, [amount]: (tapCounts[amount] ?? 0) + 1 };
+    onclearerror?.();
   }
 
   function clearReceived() {
     receivedText = '';
     tapCounts = {};
+    onclearerror?.();
   }
 
   function handleManualInput(next: string) {
     if (next !== receivedText) {
       receivedText = next;
       tapCounts = {};
+      onclearerror?.();
     }
   }
 
   function handleConfirm() {
+    if (submitting) return;
     const payload = buildPaymentConfirm(total, method, receivedText);
     if (!payload) return;
     onconfirm?.(payload);
@@ -86,7 +118,7 @@
         'cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'cash')}
+        onclick={() => selectMethod('cash')}
       >
         Tunai
       </button>
@@ -97,7 +129,7 @@
         'non_cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'non_cash')}
+        onclick={() => selectMethod('non_cash')}
       >
         Non tunai
       </button>
@@ -181,9 +213,20 @@
         {paymentErrorMessage('EMPTY_CART')}
       </p>
     {/if}
+
+    {#if error}
+      <p role="alert" class="text-danger text-sm font-medium">{error}</p>
+    {/if}
   </div>
 
   <div class="border-line bg-paper sticky bottom-0 -mx-4 mt-4 border-t px-4 pt-3 pb-1">
-    <Button fullWidth disabled={!summary.canSubmit} onclick={handleConfirm}>Selesai</Button>
+    <Button
+      fullWidth
+      loading={submitting}
+      disabled={!summary.canSubmit || submitting}
+      onclick={handleConfirm}
+    >
+      Selesai
+    </Button>
   </div>
 </BottomSheet>
