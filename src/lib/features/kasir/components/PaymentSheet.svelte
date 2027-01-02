@@ -16,10 +16,22 @@
   interface Props {
     open?: boolean;
     total: number;
+    /** true selama checkout dikirim ke server. */
+    submitting?: boolean;
+    /** Pesan gagal checkout dari server. */
+    error?: string;
+    onclearerror?: () => void;
     onconfirm?: (payload: PaymentConfirmPayload) => void;
   }
 
-  let { open = $bindable(false), total, onconfirm }: Props = $props();
+  let {
+    open = $bindable(false),
+    total,
+    submitting = false,
+    error = '',
+    onclearerror,
+    onconfirm
+  }: Props = $props();
 
   let method = $state<PaymentMethod>('cash');
   let receivedText = $state('');
@@ -33,6 +45,13 @@
     tapCounts = {};
   });
 
+  // Pesan error lama dibersihkan begitu pengguna mengubah metode atau nominal.
+  function pickMethod(next: PaymentMethod) {
+    if (method === next) return;
+    method = next;
+    onclearerror?.();
+  }
+
   const summary = $derived(evaluatePayment(total, method, receivedText));
   const amountError = $derived(
     summary.error === 'AMOUNT_TOO_LOW'
@@ -45,22 +64,26 @@
   function selectExactCash() {
     receivedText = formatQuickCashInput(total);
     tapCounts = {};
+    onclearerror?.();
   }
 
   function addQuickCash(amount: number) {
     receivedText = addQuickCashInput(receivedText, amount);
     tapCounts = { ...tapCounts, [amount]: (tapCounts[amount] ?? 0) + 1 };
+    onclearerror?.();
   }
 
   function clearReceived() {
     receivedText = '';
     tapCounts = {};
+    onclearerror?.();
   }
 
   function handleManualInput(next: string) {
     if (next !== receivedText) {
       receivedText = next;
       tapCounts = {};
+      onclearerror?.();
     }
   }
 
@@ -73,7 +96,7 @@
 
 <BottomSheet bind:open title="Pembayaran">
   <div class="flex flex-col gap-4">
-    <div class="border-line flex items-center justify-between rounded-lg border bg-white px-4 py-3">
+    <div class="card-surface flex items-center justify-between rounded-2xl px-4 py-3.5">
       <span class="text-muted text-sm font-medium">Total belanja</span>
       <span class="text-ink text-xl font-bold tabular-nums">{formatRupiah(total)}</span>
     </div>
@@ -86,7 +109,8 @@
         'cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'cash')}
+        disabled={submitting}
+        onclick={() => pickMethod('cash')}
       >
         Tunai
       </button>
@@ -97,7 +121,8 @@
         'non_cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
-        onclick={() => (method = 'non_cash')}
+        disabled={submitting}
+        onclick={() => pickMethod('non_cash')}
       >
         Non tunai
       </button>
@@ -162,7 +187,7 @@
 
       {#if summary.change !== null}
         <div
-          class="border-brand/30 bg-brand-soft flex items-center justify-between rounded-lg border px-4 py-3"
+          class="border-brand/30 bg-brand-soft flex items-center justify-between rounded-xl border px-4 py-3"
         >
           <span class="text-ink text-sm font-medium">Kembalian</span>
           <span class="text-brand text-lg font-bold tabular-nums">
@@ -171,7 +196,7 @@
         </div>
       {/if}
     {:else}
-      <p class="border-line text-muted rounded-lg border bg-white px-4 py-3 text-sm">
+      <p class="card-surface text-muted rounded-2xl px-4 py-3.5 text-sm">
         Pembayaran non tunai sesuai total belanja, tanpa kembalian.
       </p>
     {/if}
@@ -181,9 +206,25 @@
         {paymentErrorMessage('EMPTY_CART')}
       </p>
     {/if}
+
+    {#if error}
+      <p
+        role="alert"
+        class="border-danger/30 bg-danger/10 text-danger rounded-xl border px-3.5 py-3 text-sm font-medium"
+      >
+        {error}
+      </p>
+    {/if}
   </div>
 
   <div class="border-line bg-paper sticky bottom-0 -mx-4 mt-4 border-t px-4 pt-3 pb-1">
-    <Button fullWidth disabled={!summary.canSubmit} onclick={handleConfirm}>Selesai</Button>
+    <Button
+      fullWidth
+      loading={submitting}
+      disabled={!summary.canSubmit || submitting}
+      onclick={handleConfirm}
+    >
+      Selesai
+    </Button>
   </div>
 </BottomSheet>

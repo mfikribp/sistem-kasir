@@ -13,6 +13,7 @@
   import Button from '$shared/ui/Button.svelte';
   import EmptyState from '$shared/ui/EmptyState.svelte';
   import ErrorState from '$shared/ui/ErrorState.svelte';
+  import PageHeader from '$shared/ui/PageHeader.svelte';
   import Spinner from '$shared/ui/Spinner.svelte';
   import { formatDateTimeId } from '$shared/utils/date';
   import { getErrorMessage, MSG_NETWORK, MSG_UNKNOWN } from '$shared/utils/errors';
@@ -105,17 +106,7 @@
   <title>Riwayat stok · Kasir Toko</title>
 </svelte:head>
 
-<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
-  <div class="glass-bar pointer-events-auto flex items-center gap-2 rounded-full px-2 py-1">
-    <a
-      href={resolve('/produk/[id]', { id: productId })}
-      class="text-brand-strong hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 items-center rounded-full px-2.5 text-sm font-semibold transition-colors"
-    >
-      ← Kembali
-    </a>
-    <h1 class="text-ink truncate text-base font-bold tracking-tight">Riwayat stok</h1>
-  </div>
-</div>
+<PageHeader title="Riwayat stok" backHref={resolve('/produk/[id]', { id: productId })} />
 
 {#if loading}
   <div class="flex justify-center py-16">
@@ -144,9 +135,7 @@
   </EmptyState>
 {:else}
   <div class="flex flex-col gap-4 p-4">
-    <div
-      class="border-line flex items-center justify-between gap-3 rounded-lg border bg-white px-3 py-2.5"
-    >
+    <div class="card-surface flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3">
       <div class="min-w-0">
         <p class="text-ink truncate text-sm font-semibold">{product.name}</p>
         <p class="text-muted text-sm tabular-nums">
@@ -160,6 +149,7 @@
 
     {#if movements.length === 0}
       <EmptyState
+        icon="clock"
         title="Belum ada pergerakan stok"
         description="Penambahan, pengurangan, penjualan, dan void akan tercatat di sini."
       />
@@ -167,7 +157,7 @@
       <ul class="flex flex-col gap-2">
         {#each movements as item (item.id)}
           {@const isPositive = item.deltaMilli > 0}
-          <li class="border-line flex flex-col gap-1.5 rounded-lg border bg-white p-3">
+          <li class="card-surface flex flex-col gap-1.5 rounded-2xl p-3.5">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <Badge tone={isPositive ? 'brand' : 'neutral'}>

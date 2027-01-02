@@ -206,6 +206,7 @@
       </EmptyState>
     {:else}
       <EmptyState
+        icon="box"
         title="Belum ada barang"
         description="Barang yang ditambahkan lewat menu Produk akan muncul di sini."
       />

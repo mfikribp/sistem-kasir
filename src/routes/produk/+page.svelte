@@ -143,7 +143,7 @@
           type="button"
           aria-pressed={status === option.value}
           onclick={() => (status = option.value)}
-          class="min-h-10 flex-1 rounded-[10px] text-sm font-semibold transition-all {status ===
+          class="min-h-11 flex-1 rounded-[10px] text-sm font-semibold transition-all {status ===
           option.value
             ? 'segment-pill-active'
             : 'text-muted hover:text-ink'}"
@@ -154,13 +154,13 @@
     </div>
     <a
       href={resolve('/produk/impor')}
-      class="border-line text-ink hover:bg-paper inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border bg-surface px-3 text-sm font-semibold transition-colors"
+      class="border-line text-ink hover:bg-paper inline-flex min-h-13 shrink-0 items-center justify-center rounded-xl border bg-surface px-3 text-sm font-semibold transition-colors"
     >
       Impor
     </a>
     <a
       href={resolve('/produk/baru')}
-      class="bg-brand hover:bg-brand-hover inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-xl px-3.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] active:scale-[0.98]"
+      class="bg-brand hover:bg-brand-hover inline-flex min-h-13 shrink-0 items-center justify-center gap-1 rounded-xl px-3.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] active:scale-[0.98]"
     >
       <svg
         class="size-4"
@@ -201,11 +201,13 @@
       </EmptyState>
     {:else if status === 'archived'}
       <EmptyState
+        icon="box"
         title="Belum ada barang arsip"
         description="Barang yang diarsipkan tampil di sini."
       />
     {:else}
       <EmptyState
+        icon="box"
         title="Belum ada barang"
         description="Tambahkan barang pertama untuk mulai berjualan."
       >

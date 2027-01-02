@@ -117,7 +117,7 @@
 
 <BottomSheet bind:open title="Ubah stok">
   <form class="flex flex-col gap-4" novalidate onsubmit={handleSubmit}>
-    <div class="border-line rounded-lg border bg-white px-3 py-2.5">
+    <div class="card-surface rounded-2xl px-3.5 py-3">
       <p class="text-ink truncate text-sm font-semibold">{product.name}</p>
       <p class="text-muted text-sm tabular-nums">
         Stok saat ini: <strong class="text-ink"
@@ -200,7 +200,7 @@
     {#if submitError}
       <div
         role="alert"
-        class="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2.5 text-sm"
+        class="border-danger/30 bg-danger/10 text-danger rounded-xl border px-3.5 py-3 text-sm"
       >
         {submitError}
       </div>

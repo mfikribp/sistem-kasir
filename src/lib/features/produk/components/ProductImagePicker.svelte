@@ -94,9 +94,9 @@
 <div class="flex flex-col gap-2">
   <span class="text-ink text-sm font-medium">Foto barang (opsional)</span>
 
-  <div class="border-line flex items-center gap-3 rounded-lg border bg-white p-3">
+  <div class="card-surface flex items-center gap-3 rounded-2xl p-3">
     <div
-      class="border-line bg-paper flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border"
+      class="border-line bg-paper flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border"
     >
       {#if displayedUrl}
         <img src={displayedUrl} alt="Pratinjau barang" class="h-full w-full object-cover" />

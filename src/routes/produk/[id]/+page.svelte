@@ -21,6 +21,7 @@
   import Button from '$shared/ui/Button.svelte';
   import EmptyState from '$shared/ui/EmptyState.svelte';
   import ErrorState from '$shared/ui/ErrorState.svelte';
+  import PageHeader from '$shared/ui/PageHeader.svelte';
   import Spinner from '$shared/ui/Spinner.svelte';
   import { showToast } from '$shared/ui/toast.svelte';
   import { getErrorMessage, MSG_NETWORK, MSG_UNKNOWN } from '$shared/utils/errors';
@@ -114,24 +115,11 @@
   <title>Ubah barang · Kasir Toko</title>
 </svelte:head>
 
-<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
-  <div
-    class="glass-bar pointer-events-auto flex items-center justify-between gap-2 rounded-full px-2 py-1 pr-3.5"
-  >
-    <div class="flex min-w-0 items-center gap-2">
-      <a
-        href={resolve('/produk')}
-        class="text-brand-strong hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-full px-2.5 text-sm font-semibold transition-colors"
-      >
-        ← Kembali
-      </a>
-      <h1 class="text-ink truncate text-base font-bold tracking-tight">Ubah barang</h1>
-    </div>
-    {#if item && !item.isActive}
-      <Badge tone="neutral">Arsip</Badge>
-    {/if}
-  </div>
-</div>
+<PageHeader title="Ubah barang" backHref={resolve('/produk')}>
+  {#if item && !item.isActive}
+    <Badge tone="neutral">Arsip</Badge>
+  {/if}
+</PageHeader>
 
 {#if loading}
   <div class="flex justify-center py-16">
@@ -175,7 +163,7 @@
       <div class="flex items-center gap-2">
         <a
           href={resolve('/produk/[id]/stok', { id: item.id })}
-          class="border-line text-ink hover:bg-brand-soft/40 inline-flex min-h-11 items-center justify-center rounded-lg border bg-white px-3 text-sm font-medium"
+          class="border-line text-ink hover:bg-brand-soft/40 inline-flex min-h-11 items-center justify-center rounded-xl border bg-white px-3 text-sm font-medium"
         >
           Riwayat stok
         </a>
