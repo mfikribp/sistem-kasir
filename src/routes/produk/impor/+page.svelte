@@ -10,6 +10,7 @@
     type ParseImportCsvResult
   } from '$lib/features/produk/import';
   import Button from '$shared/ui/Button.svelte';
+  import PageHeader from '$shared/ui/PageHeader.svelte';
   import { showToast } from '$shared/ui/toast.svelte';
   import { getErrorMessage, MSG_UNKNOWN } from '$shared/utils/errors';
   import { formatRupiah } from '$shared/utils/money';
@@ -115,20 +116,10 @@
   <title>Impor CSV · Kasir Toko</title>
 </svelte:head>
 
-<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
-  <div class="glass-bar pointer-events-auto flex items-center gap-2 rounded-full px-2 py-1">
-    <a
-      href={resolve('/produk')}
-      class="text-brand-strong hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 items-center rounded-full px-2.5 text-sm font-semibold transition-colors"
-    >
-      ← Kembali
-    </a>
-    <h1 class="text-ink truncate text-base font-bold tracking-tight">Impor barang (CSV)</h1>
-  </div>
-</div>
+<PageHeader title="Impor barang (CSV)" backHref={resolve('/produk')} />
 
-<div class="flex flex-col gap-4 p-4">
-  <div class="border-line flex flex-col gap-2 rounded-lg border bg-white p-4 text-sm">
+<div class="flex flex-col gap-4 p-3.5">
+  <div class="card-surface flex flex-col gap-2 rounded-2xl p-4 text-sm">
     <p class="text-ink font-semibold">Panduan singkat</p>
     <ul class="text-muted list-disc space-y-1 pl-5">
       <li>
@@ -152,13 +143,13 @@
     </div>
   </div>
 
-  <div class="border-line flex flex-col gap-3 rounded-lg border bg-white p-4">
+  <div class="card-surface flex flex-col gap-3 rounded-2xl p-4">
     <div class="flex items-center justify-between gap-2">
       <div class="min-w-0">
         <p class="text-ink text-sm font-semibold">Pilih file CSV</p>
         <p class="text-muted truncate text-xs">{fileName || 'Belum ada file dipilih'}</p>
       </div>
-      <Button variant="secondary" disabled={importing} onclick={() => fileInput?.click()}>
+      <Button variant="secondary" size="sm" disabled={importing} onclick={() => fileInput?.click()}>
         Pilih CSV
       </Button>
     </div>
@@ -174,7 +165,7 @@
   </div>
 
   {#if parsed}
-    <div class="border-line flex flex-col gap-2 rounded-lg border bg-white p-4 text-sm">
+    <div class="card-surface flex flex-col gap-2 rounded-2xl p-4 text-sm">
       <p class="text-ink font-semibold">Hasil pemeriksaan file</p>
       <div class="flex flex-wrap gap-3 text-sm tabular-nums">
         <span>Total baris data: <strong>{parsed.totalDataRows}</strong></span>
@@ -186,7 +177,7 @@
     </div>
 
     {#if allErrors.length > 0}
-      <div class="border-danger/30 bg-danger/5 flex flex-col gap-2 rounded-lg border p-4">
+      <div class="border-danger/30 bg-danger/5 flex flex-col gap-2 rounded-2xl border p-4">
         <p class="text-danger text-sm font-semibold">Perbaiki baris berikut lalu unggah ulang:</p>
         <ul class="max-h-60 space-y-1 overflow-y-auto text-sm">
           {#each allErrors as err, idx (`${err.lineNumber}-${err.code}-${idx}`)}
@@ -200,7 +191,7 @@
     {/if}
 
     {#if previewRows.length > 0}
-      <div class="border-line flex flex-col gap-2 rounded-lg border bg-white p-4">
+      <div class="card-surface flex flex-col gap-2 rounded-2xl p-4">
         <p class="text-ink text-sm font-semibold">
           Pratinjau ({previewRows.length} dari {parsed.validRows.length} baris valid)
         </p>
@@ -232,7 +223,7 @@
     {#if importError}
       <div
         role="alert"
-        class="border-danger/30 bg-danger/10 text-danger rounded-lg border px-3 py-2.5 text-sm"
+        class="border-danger/30 bg-danger/10 text-danger rounded-xl border px-3.5 py-3 text-sm"
       >
         {importError}
       </div>
@@ -240,7 +231,7 @@
 
     {#if insertedTotal !== null}
       <div
-        class="border-brand/30 bg-brand-soft text-ink rounded-lg border px-4 py-3 text-sm"
+        class="border-brand/30 bg-brand-soft text-ink rounded-xl border px-3.5 py-3 text-sm"
         aria-live="polite"
       >
         Berhasil menyimpan <strong>{insertedTotal}</strong> barang baru.

@@ -8,6 +8,7 @@
   import { emptyFormValues } from '$lib/features/produk/form';
   import type { ProdukImageAction } from '$lib/features/produk/image';
   import type { ProdukPayload } from '$lib/features/produk/types';
+  import PageHeader from '$shared/ui/PageHeader.svelte';
   import { showToast } from '$shared/ui/toast.svelte';
 
   async function handleSubmit(
@@ -77,29 +78,7 @@
   <title>Tambah barang · Kasir Toko</title>
 </svelte:head>
 
-<div class="pointer-events-none sticky top-0 z-10 px-3.5 pt-2.5 pb-1.5">
-  <div class="glass-bar pointer-events-auto flex items-center gap-2 rounded-full px-2 py-1">
-    <a
-      href={resolve('/produk')}
-      class="text-brand-strong hover:bg-brand-soft/60 inline-flex min-h-11 min-w-11 items-center gap-1 rounded-full px-2.5 text-sm font-semibold transition-colors"
-    >
-      <svg
-        class="size-4.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M15 18l-6-6 6-6" />
-      </svg>
-      <span>Kembali</span>
-    </a>
-    <h1 class="text-ink text-base font-bold tracking-tight">Tambah barang</h1>
-  </div>
-</div>
+<PageHeader title="Tambah barang" backHref={resolve('/produk')} />
 
 <div class="p-3.5">
   <div class="card-surface rounded-2xl p-4">

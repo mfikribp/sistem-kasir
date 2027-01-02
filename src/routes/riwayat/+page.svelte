@@ -74,6 +74,7 @@
     </div>
     <Button
       variant="secondary"
+      size="sm"
       loading={loading && transactions.length > 0}
       onclick={() => void loadTransactions()}
     >
@@ -96,6 +97,7 @@
     />
   {:else if transactions.length === 0}
     <EmptyState
+      icon="receipt"
       title="Belum ada transaksi hari ini"
       description="Transaksi yang selesai di halaman Kasir akan muncul di sini."
     />

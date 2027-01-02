@@ -17,7 +17,9 @@
   interface Props {
     open?: boolean;
     total: number;
+    /** true selama checkout dikirim ke server. */
     submitting?: boolean;
+    /** Pesan gagal checkout dari server. */
     error?: string;
     onclearerror?: () => void;
     onconfirm?: (payload: PaymentConfirmPayload) => void | Promise<void>;
@@ -63,6 +65,7 @@
   const exactCashText = $derived(formatQuickCashInput(total));
   const hasTapCounts = $derived(Object.values(tapCounts).some((count) => count > 0));
 
+  // Pesan error lama dibersihkan begitu pengguna mengubah metode atau nominal.
   function selectMethod(nextMethod: PaymentMethod) {
     if (method === nextMethod) return;
     method = nextMethod;
@@ -105,7 +108,7 @@
 
 <BottomSheet bind:open title="Pembayaran">
   <div class="flex flex-col gap-4">
-    <div class="border-line flex items-center justify-between rounded-lg border bg-white px-4 py-3">
+    <div class="card-surface flex items-center justify-between rounded-2xl px-4 py-3.5">
       <span class="text-muted text-sm font-medium">Total belanja</span>
       <span class="text-ink text-xl font-bold tabular-nums">{formatRupiah(total)}</span>
     </div>
@@ -118,6 +121,7 @@
         'cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
+        disabled={submitting}
         onclick={() => selectMethod('cash')}
       >
         Tunai
@@ -129,6 +133,7 @@
         'non_cash'
           ? 'border-brand bg-brand-soft text-brand'
           : 'border-line text-ink bg-white'}"
+        disabled={submitting}
         onclick={() => selectMethod('non_cash')}
       >
         Non tunai
@@ -194,7 +199,7 @@
 
       {#if summary.change !== null}
         <div
-          class="border-brand/30 bg-brand-soft flex items-center justify-between rounded-lg border px-4 py-3"
+          class="border-brand/30 bg-brand-soft flex items-center justify-between rounded-xl border px-4 py-3"
         >
           <span class="text-ink text-sm font-medium">Kembalian</span>
           <span class="text-brand text-lg font-bold tabular-nums">
@@ -203,7 +208,7 @@
         </div>
       {/if}
     {:else}
-      <p class="border-line text-muted rounded-lg border bg-white px-4 py-3 text-sm">
+      <p class="card-surface text-muted rounded-2xl px-4 py-3.5 text-sm">
         Pembayaran non tunai sesuai total belanja, tanpa kembalian.
       </p>
     {/if}
@@ -215,7 +220,12 @@
     {/if}
 
     {#if error}
-      <p role="alert" class="text-danger text-sm font-medium">{error}</p>
+      <p
+        role="alert"
+        class="border-danger/30 bg-danger/10 text-danger rounded-xl border px-3.5 py-3 text-sm font-medium"
+      >
+        {error}
+      </p>
     {/if}
   </div>
 

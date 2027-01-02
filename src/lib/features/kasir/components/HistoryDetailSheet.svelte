@@ -76,7 +76,7 @@
         <span class="text-muted text-sm">{formatDateTimeId(transaction.createdAt)}</span>
       </div>
 
-      <div class="border-line flex flex-col gap-1 rounded-lg border bg-white p-3 text-sm">
+      <div class="card-surface flex flex-col gap-1 rounded-2xl p-3.5 text-sm">
         <div class="flex justify-between gap-2">
           <span class="text-muted">Kasir</span>
           <span class="text-ink font-medium">{transaction.cashierName}</span>
@@ -89,7 +89,7 @@
         </div>
       </div>
 
-      <div class="border-line rounded-lg border bg-white">
+      <div class="card-surface overflow-hidden rounded-2xl">
         <ul class="divide-line divide-y">
           {#each transaction.items as item (item.id)}
             <li class="flex items-start justify-between gap-3 px-3 py-2.5 text-sm">
@@ -108,7 +108,7 @@
         </ul>
       </div>
 
-      <div class="border-line flex flex-col gap-1.5 rounded-lg border bg-white p-3 text-sm">
+      <div class="card-surface flex flex-col gap-1.5 rounded-2xl p-3.5 text-sm">
         <div class="flex items-center justify-between gap-2">
           <span class="text-ink font-semibold">Total</span>
           <span
@@ -133,7 +133,7 @@
 
       {#if isVoided}
         <div
-          class="border-danger/30 bg-danger/10 text-danger flex flex-col gap-1 rounded-lg border p-3 text-sm"
+          class="border-danger/30 bg-danger/10 text-danger flex flex-col gap-1 rounded-2xl border p-3.5 text-sm"
         >
           <p class="font-semibold">Transaksi ini sudah dibatalkan (void)</p>
           {#if transaction.voidedAt}
@@ -149,7 +149,7 @@
           Batalkan transaksi (Void)
         </Button>
       {:else}
-        <div class="border-danger/30 flex flex-col gap-3 rounded-lg border bg-white p-3">
+        <div class="border-danger/30 flex flex-col gap-3 rounded-2xl border bg-white p-3.5">
           <p class="text-ink text-sm font-medium">
             Konfirmasi void: stok barang pada transaksi ini akan dikembalikan.
           </p>

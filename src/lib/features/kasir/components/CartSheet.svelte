@@ -24,6 +24,7 @@
 <BottomSheet bind:open title="Keranjang">
   {#if cart.count === 0}
     <EmptyState
+      icon="box"
       title="Keranjang kosong"
       description="Ketuk barang di daftar untuk menambahkannya."
     />

@@ -28,6 +28,8 @@
   let generation = 0;
 
   const formattedDate = $derived(formatDateId(selectedDate));
+  const today = todayJakarta();
+  const atToday = $derived(selectedDate >= today);
 
   function errorText(err: unknown): string {
     return getErrorMessage(err, err instanceof Error && err.message ? err.message : MSG_UNKNOWN);
@@ -51,6 +53,7 @@
   }
 
   function shiftDate(days: number) {
+    if (days > 0 && atToday) return;
     selectedDate = addDays(selectedDate, days);
   }
 
@@ -97,6 +100,7 @@
       </div>
       <Button
         variant="primary"
+        size="sm"
         loading={exporting}
         disabled={loading || !report || report.transactions.length === 0}
         onclick={handleExport}
@@ -128,14 +132,16 @@
       <input
         type="date"
         aria-label="Pilih tanggal laporan"
+        max={today}
         bind:value={selectedDate}
         class="border-line bg-surface text-ink focus:border-brand focus:ring-brand-ring h-11 min-w-0 flex-1 rounded-xl border px-3 text-base font-medium focus:ring-3 focus:outline-none"
       />
       <button
         type="button"
         aria-label="Hari berikutnya"
+        disabled={atToday}
         onclick={() => shiftDate(1)}
-        class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96]"
+        class="border-line bg-surface text-ink hover:bg-paper flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface disabled:active:scale-100"
       >
         <svg
           class="size-4.5"
@@ -233,6 +239,7 @@
       {#if activeTab === 'transactions'}
         {#if report.transactions.length === 0}
           <EmptyState
+            icon="receipt"
             title="Belum ada transaksi"
             description={`Tidak ada transaksi pada ${formattedDate}.`}
           />
@@ -280,6 +287,7 @@
         {/if}
       {:else if report.productRecap.length === 0}
         <EmptyState
+          icon="box"
           title="Belum ada penjualan barang"
           description="Rekap barang hanya menghitung transaksi yang selesai (tidak dibatalkan)."
         />
@@ -321,7 +329,7 @@
         <span class="text-muted text-sm">{formattedDate}, {selectedTrx.time}</span>
       </div>
 
-      <div class="border-line flex flex-col gap-1 rounded-lg border bg-white p-3 text-sm">
+      <div class="card-surface flex flex-col gap-1 rounded-2xl p-3.5 text-sm">
         <div class="flex justify-between gap-2">
           <span class="text-muted">Kasir</span>
           <span class="text-ink font-medium">{selectedTrx.cashierName}</span>
@@ -334,7 +342,7 @@
         </div>
       </div>
 
-      <div class="border-line rounded-lg border bg-white">
+      <div class="card-surface overflow-hidden rounded-2xl">
         <ul class="divide-line divide-y">
           {#each selectedTrx.items as item, idx (`${item.productName}-${idx}`)}
             <li class="flex items-start justify-between gap-3 px-3 py-2.5 text-sm">
@@ -353,7 +361,7 @@
         </ul>
       </div>
 
-      <div class="border-line flex flex-col gap-1.5 rounded-lg border bg-white p-3 text-sm">
+      <div class="card-surface flex flex-col gap-1.5 rounded-2xl p-3.5 text-sm">
         <div class="flex items-center justify-between gap-2">
           <span class="text-ink font-semibold">Total</span>
           <span
@@ -377,7 +385,7 @@
       </div>
 
       {#if isVoided && selectedTrx.voidReason}
-        <div class="border-danger/30 bg-danger/10 text-danger rounded-lg border p-3 text-sm">
+        <div class="border-danger/30 bg-danger/10 text-danger rounded-2xl border p-3.5 text-sm">
           <p class="font-semibold">Transaksi dibatalkan (void)</p>
           <p>Alasan: {selectedTrx.voidReason}</p>
         </div>

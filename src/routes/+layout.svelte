@@ -4,6 +4,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { auth, emailToUsername, isLoginPath, signOut } from '$shared/auth';
+  import BrandLogo from '$shared/ui/BrandLogo.svelte';
   import ToastHost from '$shared/ui/ToastHost.svelte';
   import { onMount } from 'svelte';
   import '../app.css';
@@ -99,27 +100,10 @@
 
 {#if showShell}
   <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
-    <div class="px-3.5 pt-2.5 pb-1">
+    <div class="px-3.5 pt-[calc(0.625rem+env(safe-area-inset-top))] pb-1">
       <header class="glass-bar flex h-13 items-center justify-between rounded-[22px] px-3">
         <div class="flex min-w-0 items-center gap-2.5">
-          <span
-            class="bg-brand flex size-8 shrink-0 items-center justify-center rounded-xl text-white shadow-xs"
-            aria-hidden="true"
-          >
-            <svg
-              class="size-4.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 9l1.5-5h13L20 9" />
-              <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
-              <path d="M9 14h6" />
-            </svg>
-          </span>
+          <BrandLogo size="sm" />
           <div class="min-w-0 leading-tight">
             <p class="text-ink truncate text-sm font-bold tracking-tight">Kasir Toko</p>
             {#if username}
@@ -129,7 +113,7 @@
         </div>
         <button
           type="button"
-          class="text-muted hover:text-ink hover:bg-brand-soft/60 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors"
+          class="text-muted hover:text-ink hover:bg-brand-soft/60 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors"
           onclick={handleSignOut}
         >
           <span>Keluar</span>

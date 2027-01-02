@@ -4,9 +4,11 @@
   import Spinner from './Spinner.svelte';
 
   type Variant = 'primary' | 'secondary' | 'danger';
+  type Size = 'sm' | 'md';
 
   interface Props extends Omit<HTMLButtonAttributes, 'children' | 'class' | 'disabled'> {
     variant?: Variant;
+    size?: Size;
     loading?: boolean;
     disabled?: boolean;
     fullWidth?: boolean;
@@ -16,6 +18,7 @@
 
   let {
     variant = 'primary',
+    size = 'md',
     type = 'button',
     loading = false,
     disabled = false,
@@ -26,7 +29,12 @@
   }: Props = $props();
 
   const base =
-    'inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold select-none transition-[background-color,transform,box-shadow,opacity] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100';
+    'inline-flex min-w-11 items-center justify-center gap-2 rounded-xl font-semibold select-none transition-[background-color,transform,box-shadow,opacity] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100';
+
+  const sizes: Record<Size, string> = {
+    sm: 'min-h-11 px-3.5 text-sm',
+    md: 'min-h-12 px-4 text-base'
+  };
 
   const variants: Record<Variant, string> = {
     primary: 'bg-brand text-white shadow-xs hover:bg-brand-hover active:bg-brand-hover',
@@ -37,7 +45,9 @@
   // Saat loading tombol ikut nonaktif, jadi klik ganda tidak mungkin.
   const inactive = $derived(disabled || loading);
   const classes = $derived(
-    [base, variants[variant], fullWidth ? 'w-full' : '', className].filter(Boolean).join(' ')
+    [base, sizes[size], variants[variant], fullWidth ? 'w-full' : '', className]
+      .filter(Boolean)
+      .join(' ')
   );
 </script>
 
